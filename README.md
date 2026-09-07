@@ -1,92 +1,55 @@
-# Personal Website
+# Chang Xu Portfolio
 
-A static personal website and portfolio, designed for simple deployment on GitHub Pages.
+A bilingual engineering portfolio built with static HTML, CSS, and JavaScript.
+The 2026-09-07 rebuild presents 18 reviewed projects, 30 photographs, a short
+profile, and existing contact details. No build step or backend is required.
 
-## Live Site
-
-- Website: [https://sanssssssssssssssss.github.io/](https://sanssssssssssssssss.github.io/)
-
-## Overview
-
-This repository contains the current implementation of a personal website with:
-
-- a landing page and hero section
-- profile and achievements sections
-- a project showcase
-- a photography gallery
-- contact links
-
-The current implementation uses plain HTML, CSS, and JavaScript to keep the project simple, lightweight, and easy to deploy.
-
-## Project Structure
-
-- `index.html`: main landing page
-- `project.html`: project detail page
-- `styles.css`: layout, theme, and responsive styles
-- `script.js`: lightweight client-side interactions
-- `assets/`: icons and gallery assets
-- `assets/photos/manifest.json`: photo gallery manifest used by the homepage
-- `scripts/generate-photo-manifest.ps1`: scans supported photo assets and regenerates the gallery manifest
-
-## Local Preview
-
-Because this is a static site, you can preview it locally with any simple file server.
-
-Example with Python:
-
-```bash
-python -m http.server 8000
-```
-
-Then open [http://localhost:8000](http://localhost:8000).
-
-## Photo Gallery Workflow
-
-The `Photo Biome` section now reads from `assets/photos/manifest.json` instead of hardcoded image tags.
-
-Supported photo extensions:
-
-- `.png`
-- `.jpg`
-- `.jpeg`
-- `.heic`
-- `.svg`
-
-When you add or remove gallery files in `assets/photos/`, regenerate the manifest with:
+## Preview
 
 ```powershell
-.\scripts\generate-photo-manifest.ps1
+python -m http.server 8792 --bind 127.0.0.1
 ```
 
-Notes:
+Open http://127.0.0.1:8792/. Use ?lang=en for English.
+HTTP is required because the site loads its local content snapshot with fetch.
 
-- Existing `alt` and `caption` values already present in the manifest are preserved.
-- `.heic` entries are recognized and included in the manifest, but browser rendering depends on client support. Browsers that cannot decode `.heic` will skip those images without breaking the gallery.
+## Files
 
-## Deployment
+- index.html: project index, photography, profile, contact.
+- project.html?project=REPOSITORY&lang=en: reviewed project detail.
+- assets/content.json: approved bilingual copy, GitHub snapshot, and photographs.
+- styles.css and script.js: presentation, navigation, collection expansion, lightbox.
+- assets/projects/sources.json: source URLs and checksums for researched media.
+- assets/icons/lucide/: locally bundled Lucide icons and license.
+- assets/fonts/: local Noto Sans SC subsets and OFL license.
+- CONTENT_REVIEW.md: independent copy review and evidence limitations.
+- PRODUCT.md and DESIGN.md: accepted scope and visual direction.
 
-This repository is structured for GitHub Pages deployment.
+All project summaries and photograph descriptions require an independent copy
+review before they are edited into the site. GitHub descriptions and README text
+are not inserted at runtime. Star counts are a dated snapshot, not live counts.
+For new Chinese copy, regenerate the CJK subset or use a full licensed font.
 
-1. Push the repository to GitHub.
-2. Open repository `Settings`.
-3. Go to `Pages`.
-4. Under `Build and deployment`, choose `Deploy from a branch`.
-5. Select the `main` branch and `/ (root)`.
-6. Save and wait for GitHub Pages to publish the site.
+## Checks
 
-If the repository remains the user site repository (`<username>.github.io`), the published URL is the root GitHub Pages domain for that account.
+```powershell
+node tests/check.mjs
+node --check script.js
+node tests/browser.cjs
+```
 
-## Project Memory
+The browser check requires Playwright and the preview server on port 8792.
+PLAYWRIGHT_MODULE and PLAYWRIGHT_CHROMIUM optionally select an existing local
+Playwright module and browser executable. Results and screenshots go to output/.
 
-To keep work consistent across sessions, project context is stored in:
+## Backup And Deployment
 
-- `PROJECT_BRIEF.md`
-- `REQUIREMENTS.md`
-- `ARCHITECTURE.md`
-- `DECISIONS.md`
-- `TASKS.md`
-- `STATE.md`
+The previous website is preserved on GitHub branch
+codex/archive-personal-page-20260907 at
+1abb439a979271f7d53e8e2667fb21ca09424755. A verified Git bundle is also stored
+locally at output/personal-page-before-rebuild-20260907.bundle.
 
-## License
-
-This project is released under the MIT License. See [LICENSE](LICENSE) for details.
+The rebuild lives on codex/portfolio-rebuild. It has not replaced the public
+website. The existing Cloudflare workflow copies both HTML files, styles.css,
+script.js and assets; its packaging remains sufficient. Publishing is separate
+from local visual approval.

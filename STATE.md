@@ -1,41 +1,39 @@
-# STATE
+# State
 
 ## Current Status
 
-The repository contains a static portfolio oriented toward job seeking. The implementation inspected on 2026-09-07 uses a black grid background, warm dark cards, large display type, pixel accents, and a manifest-driven photography marquee. Earlier descriptions of a warm editorial redesign describe its history, not the full current appearance. The site remains framework-free and deployable as static files.
+The 2026-09-07 rebuild is implemented locally on codex/portfolio-rebuild.
+The owner explicitly approved a restrained, refined engineering portfolio and
+authorized complete replacement of the old visual layout without compatibility
+layers. PRODUCT.md and DESIGN.md describe the accepted direction.
 
-The 2026-09-07 design research, local screenshot findings, five installed design skills, and proposed refinement sequence are recorded in `DESIGN_REVIEW.md`. No page implementation was changed during that research. The proposed visual direction is awaiting the owner's preference; it is not an accepted redesign decision.
+The old website and initial design research were committed and pushed to
+codex/archive-personal-page-20260907 at
+1abb439a979271f7d53e8e2667fb21ca09424755. The local pre-rebuild Git bundle
+was verified. The main branch and public website were not replaced.
 
-## Current Focus
+## Delivered Locally
 
-- Validate the revised content hierarchy against job-seeking goals
-- Refine project selection and wording based on the strongest public work
-- Check responsive behavior and page-to-page consistency after the redesign
-- Continue keeping deployment and repository documentation aligned with the new site direction
+- Open light layout with compact navigation and projects in the first viewport.
+- 18 reviewed projects, ordered by verified GitHub stars, each with an image or icon.
+- Complete Chinese and English project detail content and UI labels.
+- All 30 original photographs, static selection, expansion and keyboard lightbox.
+- Existing identity, neutral education label, technologies and contact details.
+- Independently reviewed website copy and media descriptions.
+- Local media, licensed icons and Chinese font subsets; no live GitHub content insertion.
 
-## Next Step
+## Verification
 
-- Review whether the selected project cards are the best evidence for target roles
-- Replace any remaining generic gallery captions or placeholder-like copy with more intentional wording
-- Re-check live deployment after the next push to ensure GitHub Pages and Cloudflare stay visually consistent
-- Consider adding resume download or role-specific contact framing if explicitly requested
+Node content and syntax checks passed. Browser checks passed for Chinese and
+English at 320, 390, 768, 1440 and 1920 pixels, and all 36 localized detail pages.
+Gallery expansion, keyboard navigation, wraparound, Escape, focus restoration,
+unknown routes, language-preserving detail links and reduced motion were tested.
+Final review and any subsequent corrections are recorded in output/ and summarized
+in the completion message; these local artifacts are not deployment files.
 
-## Risks
+## Remaining Boundary
 
-- Product direction may drift if project documents are not kept updated
-- Some public repositories still have thin descriptions or README coverage, which can weaken the portfolio's strongest sections
-- Visual design changes could expand scope if not tied to confirmed hiring goals
-- Repository documentation can become stale if deployment URL or ownership changes
-- HEIC images may not display in every visitor browser even when the gallery pipeline recognizes them
-
-## Handoff Notes
-
-- At the start of each future session, read:
-  - `PROJECT_BRIEF.md`
-  - `REQUIREMENTS.md`
-  - `ARCHITECTURE.md`
-  - `DECISIONS.md`
-  - `TASKS.md`
-  - `STATE.md`
-- If chat instructions conflict with these files, resolve the conflict explicitly and update the documents after confirmation.
-- Treat the current codebase as the implementation baseline unless a documented decision changes it.
+The owner has not yet visually accepted or published this rebuild. Repository
+screenshots and research figures were inspected, not independently reproduced.
+Two thinly documented projects remain intentionally brief. Future public copy
+must be reviewed before insertion. Star counts remain a dated snapshot.

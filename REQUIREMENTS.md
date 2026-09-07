@@ -1,5 +1,13 @@
 # REQUIREMENTS
 
+## 2026-09-07 Superseding Scope
+
+PRODUCT.md and DESIGN.md record the owner's current approved requirements:
+full restrained redesign, 18 star-sorted reviewed projects with visuals, 30 original
+photographs, whole-page bilingual layouts and independent copy review before insertion.
+The older requirements below are historical context, not instructions to restore
+achievement sections, the previous theme or compatibility behavior.
+
 ## Scope Note
 
 This document captures only currently justified requirements based on the existing project state. Missing items should be added only after confirmation.

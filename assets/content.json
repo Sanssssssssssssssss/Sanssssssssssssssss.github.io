@@ -1,0 +1,1412 @@
+{
+  "reviewedAt": "2026-09-07",
+  "retrievedAt": "2026-09-07T07:56:28.2458515Z",
+  "copy": {
+    "zh": {
+      "title": "Chang Xu",
+      "metaDescription": "Chang Xu 的个人作品集：软硬件系统、工程工具、应用 AI 与摄影。",
+      "discipline": "软硬件系统与应用 AI",
+      "intro": "专注于软硬件协同、工程工具与应用 AI。",
+      "aboutTitle": "关于",
+      "aboutBody": "我的项目涉及 FPGA 图像处理、UDP 图像接收、桌面自动化，以及 RAG 与 Agent 工具。",
+      "education": "剑桥大学 · MPhil in Data Intensive Science",
+      "skills": [
+        "系统设计",
+        "FPGA / RTL",
+        "图像处理",
+        "桌面工具",
+        "AI 应用"
+      ],
+      "technologies": [
+        "Verilog",
+        "VHDL",
+        "Vivado",
+        "C++",
+        "Python",
+        "Qt",
+        "RAG",
+        "Agent"
+      ],
+      "navWork": "项目",
+      "navAbout": "关于",
+      "navPhotography": "摄影",
+      "navContact": "联系",
+      "workTitle": "项目",
+      "selectedWorkTitle": "精选项目",
+      "otherWorkTitle": "更多项目",
+      "allWorkTitle": "全部项目",
+      "photographyTitle": "摄影",
+      "photographyMeta": "摄影作品",
+      "contactTitle": "联系",
+      "contactBody": "欢迎交流系统、工具与 AI 项目。",
+      "emailLabel": "邮箱",
+      "wechatLabel": "微信",
+      "githubLabel": "GitHub",
+      "viewWork": "查看项目",
+      "viewProject": "项目详情",
+      "viewSource": "查看源码",
+      "viewOnGithub": "在 GitHub 查看",
+      "viewReadme": "项目文档",
+      "viewFullImage": "查看原图",
+      "viewAllProjects": "全部项目",
+      "viewMoreProjects": "更多项目",
+      "viewMoreWork": "更多作品",
+      "collapse": "收起",
+      "viewFewerProjects": "收起项目",
+      "viewAllPhotos": "全部摄影",
+      "viewMorePhotos": "更多摄影",
+      "viewFewerPhotos": "收起摄影",
+      "sendEmail": "发送邮件",
+      "copyEmail": "复制邮箱",
+      "emailCopied": "邮箱已复制",
+      "copyFailed": "未能复制",
+      "home": "首页",
+      "backToProjects": "返回项目",
+      "backToWork": "返回作品",
+      "backToHome": "返回首页",
+      "projectOverview": "项目概述",
+      "projectFeatures": "主要功能",
+      "projectDesign": "关键设计",
+      "projectResources": "相关链接",
+      "projectContext": "项目背景",
+      "source": "来源",
+      "upstream": "上游项目",
+      "projectLanguage": "主要语言",
+      "projectUpdated": "最近更新",
+      "stars": "GitHub 星标",
+      "starSnapshot": "GitHub 星标 · {date}",
+      "starCount": "{count} 个 GitHub 星标",
+      "projectsCount": "{count} 个项目",
+      "photosCount": "{count} 张作品",
+      "loadingProjects": "正在加载项目…",
+      "loadingProject": "正在加载项目…",
+      "loadingPhotos": "正在加载摄影作品…",
+      "projectsUnavailable": "暂时无法加载项目。",
+      "projectUnavailable": "暂时无法加载这个项目。",
+      "photosUnavailable": "暂时无法加载摄影作品。",
+      "noProjects": "暂无项目。",
+      "noMoreProjects": "暂无更多项目。",
+      "noPhotos": "暂无摄影作品。",
+      "projectNotFound": "未找到这个项目",
+      "projectNotFoundBody": "可返回项目列表继续浏览。",
+      "imageUnavailable": "图片暂不可用",
+      "retry": "重试",
+      "close": "关闭",
+      "previousPhoto": "上一张照片",
+      "nextPhoto": "下一张照片",
+      "openPhoto": "查看照片：{title}",
+      "photoPosition": "第 {current} 张，共 {total} 张",
+      "skipToContent": "跳至主要内容",
+      "primaryNavigation": "主导航",
+      "projectNavigation": "项目导航",
+      "languageNavigation": "语言选择",
+      "switchToEnglish": "Switch to English",
+      "switchToChinese": "切换为中文",
+      "chineseShort": "中",
+      "englishShort": "EN",
+      "openMenu": "打开导航",
+      "closeMenu": "关闭导航",
+      "portraitAlt": "Chang Xu 的照片",
+      "projectPreviewAlt": "{name} 项目预览",
+      "projectIconAlt": "项目图标：{name}",
+      "projectLinkLabel": "查看 {name} 项目详情",
+      "sourceLinkLabel": "在 GitHub 查看 {name}",
+      "photographyGallery": "摄影作品集",
+      "photoDialog": "照片查看器"
+    },
+    "en": {
+      "title": "Chang Xu",
+      "metaDescription": "A portfolio by Chang Xu: hardware-software systems, engineering tools, applied AI, and photography.",
+      "discipline": "Hardware, software & applied AI",
+      "intro": "I work on hardware-software systems, engineering tools, and applied AI.",
+      "aboutTitle": "About",
+      "aboutBody": "My projects span FPGA image processing, UDP image reception, desktop automation, and tools for RAG and AI agents.",
+      "education": "University of Cambridge · MPhil in Data Intensive Science",
+      "skills": [
+        "Systems design",
+        "FPGA / RTL",
+        "Image processing",
+        "Desktop tools",
+        "Applied AI"
+      ],
+      "technologies": [
+        "Verilog",
+        "VHDL",
+        "Vivado",
+        "C++",
+        "Python",
+        "Qt",
+        "RAG",
+        "Agent"
+      ],
+      "navWork": "Work",
+      "navAbout": "About",
+      "navPhotography": "Photography",
+      "navContact": "Contact",
+      "workTitle": "Projects",
+      "selectedWorkTitle": "Selected work",
+      "otherWorkTitle": "More projects",
+      "allWorkTitle": "All projects",
+      "photographyTitle": "Photography",
+      "photographyMeta": "Photographs",
+      "contactTitle": "Contact",
+      "contactBody": "Get in touch about systems, tools, or AI projects.",
+      "emailLabel": "Email",
+      "wechatLabel": "WeChat",
+      "githubLabel": "GitHub",
+      "viewWork": "View projects",
+      "viewProject": "Project details",
+      "viewSource": "Source code",
+      "viewOnGithub": "View on GitHub",
+      "viewReadme": "Documentation",
+      "viewFullImage": "View full-size image",
+      "viewAllProjects": "All projects",
+      "viewMoreProjects": "More projects",
+      "viewMoreWork": "More work",
+      "collapse": "Show less",
+      "viewFewerProjects": "Fewer projects",
+      "viewAllPhotos": "All photography",
+      "viewMorePhotos": "More photography",
+      "viewFewerPhotos": "Fewer photographs",
+      "sendEmail": "Send an email",
+      "copyEmail": "Copy email address",
+      "emailCopied": "Email address copied",
+      "copyFailed": "Could not copy",
+      "home": "Home",
+      "backToProjects": "Back to projects",
+      "backToWork": "Back to work",
+      "backToHome": "Back to home",
+      "projectOverview": "Overview",
+      "projectFeatures": "Features",
+      "projectDesign": "Key decisions",
+      "projectResources": "Links",
+      "projectContext": "Context",
+      "source": "Source",
+      "upstream": "Upstream project",
+      "projectLanguage": "Main language",
+      "projectUpdated": "Last updated",
+      "stars": "GitHub stars",
+      "starSnapshot": "GitHub stars · {date}",
+      "starCount": "GitHub stars: {count}",
+      "projectsCount": "Projects: {count}",
+      "photosCount": "Photographs: {count}",
+      "loadingProjects": "Loading projects…",
+      "loadingProject": "Loading project…",
+      "loadingPhotos": "Loading photographs…",
+      "projectsUnavailable": "Projects are temporarily unavailable.",
+      "projectUnavailable": "This project is temporarily unavailable.",
+      "photosUnavailable": "Photographs are temporarily unavailable.",
+      "noProjects": "No projects yet.",
+      "noMoreProjects": "No more projects.",
+      "noPhotos": "No photographs yet.",
+      "projectNotFound": "Project not found",
+      "projectNotFoundBody": "Return to the project list to keep browsing.",
+      "imageUnavailable": "Image unavailable",
+      "retry": "Try again",
+      "close": "Close",
+      "previousPhoto": "Previous photograph",
+      "nextPhoto": "Next photograph",
+      "openPhoto": "View photograph: {title}",
+      "photoPosition": "Photograph {current} of {total}",
+      "skipToContent": "Skip to content",
+      "primaryNavigation": "Main navigation",
+      "projectNavigation": "Project navigation",
+      "languageNavigation": "Language selection",
+      "switchToEnglish": "Switch to English",
+      "switchToChinese": "切换为中文",
+      "chineseShort": "中",
+      "englishShort": "EN",
+      "openMenu": "Open navigation",
+      "closeMenu": "Close navigation",
+      "portraitAlt": "Photograph of Chang Xu",
+      "projectPreviewAlt": "{name} project preview",
+      "projectIconAlt": "Project icon: {name}",
+      "projectLinkLabel": "View {name} project details",
+      "sourceLinkLabel": "View {name} on GitHub",
+      "photographyGallery": "Photography gallery",
+      "photoDialog": "Photograph viewer"
+    }
+  },
+  "projects": [
+    {
+      "repo": "KeySight-Oscilloscope-Automation-Software",
+      "stars": 5,
+      "updatedAt": "2026-05-31T20:44:26Z",
+      "url": "https://github.com/Sanssssssssssssssss/KeySight-Oscilloscope-Automation-Software",
+      "tags": [
+        "Python",
+        "Qt",
+        "VISA"
+      ],
+      "zh": {
+        "title": "Keysight Automation Studio",
+        "category": "桌面工具",
+        "summary": "面向 Keysight 示波器的 Windows 桌面工具，串联设备连接、波形采集与脚本批处理。",
+        "features": [
+          "通过 VISA 连接仪器，也可离线编辑配置与脚本。",
+          "采集波形与测量结果，导出 CSV、Excel、PNG 和 JSON。",
+          "保存轴设置预设与自动化序列，运行脚本并整理批处理结果。"
+        ],
+        "context": "以 Python 和 Qt 构建，将示波器操作与结果整理放在同一工作流中。"
+      },
+      "en": {
+        "title": "Keysight Automation Studio",
+        "category": "Desktop tools",
+        "summary": "A Windows desktop tool for Keysight oscilloscopes, connecting instrument setup, waveform capture, and batch automation.",
+        "features": [
+          "Connect instruments through VISA or edit configurations and scripts offline.",
+          "Capture waveforms and measurements; export CSV, Excel, PNG, and JSON.",
+          "Save axis presets and automation sequences, then run and consolidate batches."
+        ],
+        "context": "Built with Python and Qt to bring oscilloscope operations and result processing into one workflow."
+      },
+      "media": {
+        "icon": "activity",
+        "color": "#edf3f0",
+        "image": "assets/projects/keysight-home.png",
+        "thumbnail": "assets/projects/keysight-home.png",
+        "width": 2885,
+        "height": 1868,
+        "zh": {
+          "alt": "Keysight Automation Studio 仪器工作台界面，显示离线连接状态与仪器设置。",
+          "caption": "仓库界面截图 · 离线模式"
+        },
+        "en": {
+          "alt": "Keysight Automation Studio instrument workspace showing disconnected status and instrument settings.",
+          "caption": "Repository screenshot · Offline mode"
+        }
+      }
+    },
+    {
+      "repo": "manga-loader-skill",
+      "stars": 3,
+      "updatedAt": "2026-08-31T02:57:35Z",
+      "url": "https://github.com/Sanssssssssssssssss/manga-loader-skill",
+      "tags": [
+        "Python",
+        "EPUB",
+        "CLI"
+      ],
+      "zh": {
+        "title": "CopyManga EPUB Downloader",
+        "category": "阅读工具",
+        "summary": "非官方漫画下载与 EPUB 整理工具，支持命令行和 Agent skill 工作流。",
+        "features": [
+          "按标题或漫画 ID 搜索，下载章节并续传未完成的任务。",
+          "生成固定版式 EPUB，合并章节或按卷拆分。",
+          "维护订阅，并检查 EPUB 结构、页数与版式元数据。"
+        ],
+        "context": "围绕 CopyManga 构建，参考 KCC 等开源工具的 EPUB 处理方式。"
+      },
+      "en": {
+        "title": "CopyManga EPUB Downloader",
+        "category": "Reading tools",
+        "summary": "An unofficial manga download and EPUB workflow, available through a CLI and an agent skill.",
+        "features": [
+          "Search by title or comic ID, download chapters, and resume incomplete jobs.",
+          "Build fixed-layout EPUBs, merge chapters, or split a series into volumes.",
+          "Manage subscriptions and check EPUB structure, page counts, and layout metadata."
+        ],
+        "context": "Built around CopyManga, drawing on EPUB conventions from KCC and other open-source tools."
+      },
+      "media": {
+        "icon": "book-open",
+        "color": "#e7eee8",
+        "image": null,
+        "thumbnail": null,
+        "width": 1482,
+        "height": 928.4
+      }
+    },
+    {
+      "repo": "ecg_sqi_fusion",
+      "stars": 2,
+      "updatedAt": "2026-07-12T23:36:44Z",
+      "url": "https://github.com/Sanssssssssssssssss/ecg_sqi_fusion",
+      "tags": [
+        "Python",
+        "ECG",
+        "Conformer"
+      ],
+      "zh": {
+        "title": "ECG SQI Fusion",
+        "category": "信号质量研究",
+        "summary": "心电信号质量研究，对比传统 SQI 模型与 Conformer，并提供可复现的模型推理流程。",
+        "features": [
+          "研究 12 导联与单导联心电记录的信号质量。",
+          "比较基于 SQI 的 RBF-SVM 与波形 Conformer。",
+          "提供四个固定模型的 Docker 推理入口，支持 NumPy、CSV 与 WFDB 输入。"
+        ],
+        "context": "使用 Set-A 与 BUT 公共数据，仓库保留训练、推理及复现实验说明。"
+      },
+      "en": {
+        "title": "ECG SQI Fusion",
+        "category": "Signal-quality research",
+        "summary": "ECG signal-quality research comparing classical SQI models with Conformers, with workflows for reproducible model inference.",
+        "features": [
+          "Study signal quality in 12-lead and single-lead ECG recordings.",
+          "Compare SQI-based RBF-SVM models with waveform Conformers.",
+          "Run four frozen models through Docker with NumPy, CSV, or WFDB input."
+        ],
+        "context": "Uses public Set-A and BUT data, with documented training, inference, and reproduction workflows."
+      },
+      "media": {
+        "icon": "heart-pulse",
+        "color": "#f2eef5",
+        "image": "assets/projects/ecg-model-comparison.png",
+        "thumbnail": null,
+        "width": 4149,
+        "height": 1629,
+        "zh": {
+          "alt": "E4、E24 与 E31 的模型比较柱状图，包含准确率、Macro F1 和三类召回率。",
+          "caption": "仓库实验记录 · E4、E24 与 E31 的指标对比"
+        },
+        "en": {
+          "alt": "Bar chart comparing E4, E24, and E31 on accuracy, Macro F1, and recall for three classes.",
+          "caption": "Repository experiment results · E4, E24, and E31 comparison"
+        }
+      }
+    },
+    {
+      "repo": "mangaloader-epub-postprocess",
+      "stars": 1,
+      "updatedAt": "2026-08-26T15:10:21Z",
+      "url": "https://github.com/Sanssssssssssssssss/mangaloader-epub-postprocess",
+      "tags": [
+        "Python",
+        "Rust",
+        "EPUB"
+      ],
+      "zh": {
+        "title": "MangaLoader + EPUB",
+        "category": "命令行工具",
+        "summary": "面向 Linux 与树莓派的漫画文件处理流程，连接章节下载、EPUB 打包与合订本生成。",
+        "features": [
+          "通过命令行分别运行下载、打包与合并步骤。",
+          "复用上游 Rust 下载核心，并提供 Python 处理流程。",
+          "保留树莓派安装脚本、任务配置与结果记录。"
+        ],
+        "context": "以 Raspberry Pi 5 等资源有限的 Linux 环境为目标，复用 KCC 与既有下载工具。"
+      },
+      "en": {
+        "title": "MangaLoader + EPUB",
+        "category": "CLI tools",
+        "summary": "A manga file workflow for Linux and Raspberry Pi, connecting chapter downloads, EPUB packaging, and collected volumes.",
+        "features": [
+          "Run download, package, and merge stages separately through the CLI.",
+          "Reuse an upstream Rust download core with a Python processing workflow.",
+          "Keep Raspberry Pi installation scripts, job configuration, and result records."
+        ],
+        "context": "Targets resource-limited Linux environments such as Raspberry Pi 5, building on KCC and existing download tools."
+      },
+      "media": {
+        "icon": "files",
+        "color": "#f0eee8",
+        "image": null,
+        "thumbnail": null,
+        "width": 1482,
+        "height": 928.4
+      }
+    },
+    {
+      "repo": "endoscopic-image-acquisition-system",
+      "stars": 1,
+      "updatedAt": "2026-05-31T20:44:52Z",
+      "url": "https://github.com/Sanssssssssssssssss/endoscopic-image-acquisition-system",
+      "tags": [
+        "FPGA",
+        "Imaging"
+      ],
+      "zh": {
+        "title": "内窥镜图像采集",
+        "category": "硬件与成像",
+        "summary": "基于 FPGA 的内窥镜图像采集项目。",
+        "features": [],
+        "context": "公开仓库提供了项目简介，尚无详细实现说明。"
+      },
+      "en": {
+        "title": "Endoscopic Image Acquisition",
+        "category": "Hardware & imaging",
+        "summary": "An FPGA-based project for endoscopic image acquisition.",
+        "features": [],
+        "context": "The public repository provides a brief description but no detailed implementation notes."
+      },
+      "media": {
+        "icon": "camera",
+        "color": "#edf0f4",
+        "image": null,
+        "thumbnail": null,
+        "width": 1482,
+        "height": 928.4
+      }
+    },
+    {
+      "repo": "RL_For_Auto_Multi_Game_Agent",
+      "stars": 1,
+      "updatedAt": "2026-05-31T20:44:49Z",
+      "url": "https://github.com/Sanssssssssssssssss/RL_For_Auto_Multi_Game_Agent",
+      "tags": [
+        "RL",
+        "Agent"
+      ],
+      "zh": {
+        "title": "多游戏强化学习",
+        "category": "强化学习",
+        "summary": "面向多游戏 Agent 的强化学习项目记录。",
+        "features": [],
+        "context": "公开仓库目前仅包含项目标题与简短介绍。"
+      },
+      "en": {
+        "title": "Multi-Game RL Agent",
+        "category": "Reinforcement learning",
+        "summary": "A project record exploring reinforcement learning for agents across games.",
+        "features": [],
+        "context": "The public repository currently contains only a project title and short introduction."
+      },
+      "media": {
+        "icon": "gamepad-2",
+        "color": "#edf3f0",
+        "image": null,
+        "thumbnail": null,
+        "width": 1482,
+        "height": 928.4
+      }
+    },
+    {
+      "repo": "UDP-High-Speed-Image-Receiver-Display-System",
+      "stars": 1,
+      "updatedAt": "2026-05-31T20:44:28Z",
+      "url": "https://github.com/Sanssssssssssssssss/UDP-High-Speed-Image-Receiver-Display-System",
+      "tags": [
+        "C++",
+        "Qt",
+        "UDP"
+      ],
+      "zh": {
+        "title": "UDP 图像接收与显示",
+        "category": "图像系统",
+        "summary": "C++ / Qt 实现的 UDP 图像接收、重建与显示工具。",
+        "features": [
+          "通过 QUdpSocket 接收图像数据，使用 QImage 与 QPainter 显示。",
+          "提供亮度、Gamma、锐化及翻转等图像控制。",
+          "保存图像与视频，并记录丢包及传输情况。"
+        ],
+        "context": "面向 FPGA 发送的图像数据，将网络接收、图像处理与显示控制连接起来。"
+      },
+      "en": {
+        "title": "UDP Image Receiver",
+        "category": "Imaging systems",
+        "summary": "A C++ and Qt tool for receiving, reconstructing, and displaying image data over UDP.",
+        "features": [
+          "Receive data with QUdpSocket and display it through QImage and QPainter.",
+          "Adjust brightness, gamma, sharpness, and image orientation.",
+          "Save images and video, and log packet loss and transmission activity."
+        ],
+        "context": "Connects network reception, image processing, and display controls for image data sent by an FPGA."
+      },
+      "media": {
+        "icon": "radio",
+        "color": "#e7eee8",
+        "image": "assets/projects/udp-interface.png",
+        "thumbnail": "assets/projects/udp-interface.png",
+        "width": 593,
+        "height": 467,
+        "zh": {
+          "alt": "UDP 图像显示与控制界面，右侧包含亮度、Gamma、锐化与录像控件。",
+          "caption": "仓库界面截图 · 图像显示与参数控制"
+        },
+        "en": {
+          "alt": "UDP image display with brightness, gamma, sharpness, and recording controls on the right.",
+          "caption": "Repository screenshot · Image display and controls"
+        }
+      }
+    },
+    {
+      "repo": "openmp-cholesky-factorization",
+      "stars": 1,
+      "updatedAt": "2026-05-31T20:44:18Z",
+      "url": "https://github.com/Sanssssssssssssssss/openmp-cholesky-factorization",
+      "tags": [
+        "C++",
+        "OpenMP",
+        "HPC"
+      ],
+      "zh": {
+        "title": "OpenMP Cholesky",
+        "category": "高性能计算",
+        "summary": "面向稠密正定矩阵的 C++ Cholesky 分解，从串行基线逐步发展到 OpenMP 并行实现。",
+        "features": [
+          "在 CPU 上对双精度矩阵执行原地分解。",
+          "保留串行优化、分块与并行优化的阶段版本。",
+          "包含正确性检查、基准运行器与 CSD3 提交脚本。"
+        ],
+        "context": "仓库原名 C2_Coursework，现按算法主题整理代码、历史版本与实验结果。"
+      },
+      "en": {
+        "title": "OpenMP Cholesky",
+        "category": "High-performance computing",
+        "summary": "C++ Cholesky factorization for dense positive-definite matrices, developed from a serial baseline to an OpenMP implementation.",
+        "features": [
+          "Factor double-precision matrices in place on the CPU.",
+          "Preserve milestone versions for serial, blocked, and parallel optimization.",
+          "Include correctness checks, benchmark runners, and CSD3 submission scripts."
+        ],
+        "context": "Previously named C2_Coursework, the repository now organizes the algorithm, milestone code, and experimental results."
+      },
+      "media": {
+        "icon": "grid-2x2",
+        "color": "#f2eef5",
+        "image": "assets/projects/openmp-runtime.png",
+        "thumbnail": null,
+        "width": 2256,
+        "height": 990,
+        "zh": {
+          "alt": "Cholesky 各阶段版本的运行时间与矩阵规模关系图，分别比较对齐和非对齐规模。",
+          "caption": "仓库基准记录 · 各阶段版本的运行时间对比"
+        },
+        "en": {
+          "alt": "Plots of runtime against matrix size for Cholesky milestone versions, comparing aligned and unaligned sizes.",
+          "caption": "Repository benchmark results · Runtime by milestone version"
+        }
+      }
+    },
+    {
+      "repo": "erp-evidence-compiler",
+      "stars": 0,
+      "updatedAt": "2026-09-04T09:30:27Z",
+      "url": "https://github.com/Sanssssssssssssssss/erp-evidence-compiler",
+      "tags": [
+        "Python",
+        "ERP",
+        "Agent"
+      ],
+      "zh": {
+        "title": "ERP Evidence Compiler",
+        "category": "Agent 研究",
+        "summary": "审查高风险 ERP 操作依据的实验运行时，将证据、检查计划与审查结论关联起来。",
+        "features": [
+          "从注册模板生成检查计划，并保存可恢复的检查点。",
+          "由执行器与独立验证器分别生成和审查证据。",
+          "通过确定性重放检查结构与哈希，形成 DecisionProof。"
+        ],
+        "context": "当前为冻结的实验版本，尚未接入产品 Manager 或 Odoo 写入控制。"
+      },
+      "en": {
+        "title": "ERP Evidence Compiler",
+        "category": "Agent research",
+        "summary": "An experimental runtime for reviewing evidence behind high-risk ERP actions, linking source material, checks, and review outcomes.",
+        "features": [
+          "Build review plans from registered templates and save resumable checkpoints.",
+          "Separate evidence generation from an independent verification step.",
+          "Replay structure and hash checks deterministically to produce a DecisionProof."
+        ],
+        "context": "A frozen experimental version, not yet integrated into a product Manager or an Odoo write gate."
+      },
+      "media": {
+        "icon": "file-check-corner",
+        "color": "#f0eee8",
+        "image": null,
+        "thumbnail": null,
+        "width": 1482,
+        "height": 928.4
+      }
+    },
+    {
+      "repo": "odoo-semantic-retrieval-lab",
+      "stars": 0,
+      "updatedAt": "2026-08-31T21:28:40Z",
+      "url": "https://github.com/Sanssssssssssssssss/odoo-semantic-retrieval-lab",
+      "tags": [
+        "Python",
+        "RAG",
+        "Odoo"
+      ],
+      "zh": {
+        "title": "Odoo Retrieval Lab",
+        "category": "检索研究",
+        "summary": "围绕 Odoo 文档开展检索与 RAG 评估，记录证据提取、分块和检索实验。",
+        "features": [
+          "从 Sphinx 文档提取证据，生成四种确定性分块方案。",
+          "比较检索、融合与重排策略，保留实验记录。",
+          "按主题相关性与必要信息覆盖情况构建评估流程。"
+        ],
+        "context": "Seed50 仍是待人工复核的临时评估集，当前结果用于诊断与后续实验。"
+      },
+      "en": {
+        "title": "Odoo Retrieval Lab",
+        "category": "Retrieval research",
+        "summary": "A lab for Odoo documentation retrieval and RAG evaluation, covering evidence extraction, chunking, and retrieval experiments.",
+        "features": [
+          "Extract Sphinx evidence and produce four deterministic chunking variants.",
+          "Compare retrieval, fusion, and reranking strategies with recorded experiment outputs.",
+          "Build evaluation around topical relevance and coverage of required information."
+        ],
+        "context": "Seed50 remains provisional pending human review; current results support diagnosis and further experiments."
+      },
+      "media": {
+        "icon": "search",
+        "color": "#edf0f4",
+        "image": null,
+        "thumbnail": null,
+        "width": 1482,
+        "height": 928.4
+      }
+    },
+    {
+      "repo": "pi-agent-python",
+      "stars": 0,
+      "updatedAt": "2026-08-28T18:51:58Z",
+      "url": "https://github.com/Sanssssssssssssssss/pi-agent-python",
+      "tags": [
+        "Python",
+        "Textual",
+        "Agent"
+      ],
+      "zh": {
+        "title": "Pi Agent for Python",
+        "category": "开发工具",
+        "summary": "基于 Tau 的非官方 Python 编码 Agent，实现 Pi 的部分运行行为与终端工作流。",
+        "features": [
+          "提供 Textual 终端界面、命令行输出与 RPC 模式。",
+          "支持工具调用、流式响应和 JSONL 会话记录。",
+          "将模型适配、Agent 循环与应用层划分为独立模块。"
+        ],
+        "context": "以 Pi 0.84.1 的已测试行为为参考，不代表完整功能覆盖。"
+      },
+      "en": {
+        "title": "Pi Agent for Python",
+        "category": "Developer tools",
+        "summary": "An unofficial Python coding agent derived from Tau, implementing selected Pi runtime behavior and terminal workflows.",
+        "features": [
+          "Provide a Textual terminal interface, print mode, and RPC mode.",
+          "Support tool calls, streaming responses, and JSONL session records.",
+          "Separate provider adapters, the agent loop, and application modules."
+        ],
+        "context": "Targets tested behavior from Pi 0.84.1 without claiming complete feature coverage."
+      },
+      "media": {
+        "icon": "terminal",
+        "color": "#edf3f0",
+        "image": null,
+        "thumbnail": null,
+        "width": 1482,
+        "height": 928.4,
+        "zh": {
+          "alt": "Pi Agent for Python 终端界面，展示示例会话与工具输出。",
+          "caption": "仓库终端导出图 · 示例会话数据"
+        },
+        "en": {
+          "alt": "Pi Agent for Python terminal interface with an example session and tool output.",
+          "caption": "Repository terminal export · Example session data"
+        }
+      }
+    },
+    {
+      "repo": "odoo-erp-agent",
+      "stars": 0,
+      "updatedAt": "2026-08-28T12:59:22Z",
+      "url": "https://github.com/Sanssssssssssssssss/odoo-erp-agent",
+      "tags": [
+        "Python",
+        "Odoo",
+        "MCP"
+      ],
+      "zh": {
+        "title": "Odoo ERP Agent Lab",
+        "category": "Agent 评估",
+        "summary": "在 Odoo 任务上比较 Agent 运行框架的实验工作台，保留工具调用与验证记录。",
+        "features": [
+          "通过相同 MCP 工具连接 Pi 与 Python Agent 运行框架。",
+          "分离持久开发环境与一次性 ERP-Bench 评估环境。",
+          "汇总会话、工具调用、Harbor 结果与原始验证器输出。"
+        ],
+        "context": "仓库记录了一次完整任务对比，尚未完成整个 benchmark 的运行。"
+      },
+      "en": {
+        "title": "Odoo ERP Agent Lab",
+        "category": "Agent evaluation",
+        "summary": "An experimental workbench comparing agent harnesses on Odoo tasks, preserving tool calls and verification records.",
+        "features": [
+          "Connect Pi and Python agent harnesses through the same MCP tools.",
+          "Separate persistent development from disposable ERP-Bench evaluation environments.",
+          "Summarize sessions, tool calls, Harbor results, and original verifier outputs."
+        ],
+        "context": "The repository records one complete task comparison; the full benchmark has not been run."
+      },
+      "media": {
+        "icon": "workflow",
+        "color": "#e7eee8",
+        "image": null,
+        "thumbnail": null,
+        "width": 1482,
+        "height": 928.4
+      }
+    },
+    {
+      "repo": "Ragclaw",
+      "stars": 0,
+      "updatedAt": "2026-05-31T20:44:31Z",
+      "url": "https://github.com/Sanssssssssssssssss/Ragclaw",
+      "tags": [
+        "Python",
+        "RAG",
+        "Agent"
+      ],
+      "zh": {
+        "title": "Ragclaw",
+        "category": "AI 工具",
+        "summary": "本地优先的 RAG 与 Agent 工作台，组织运行时、检索相关能力与前端界面。",
+        "features": [
+          "将运行时、编排、上下文与 API 放在后端模块中。",
+          "提供独立前端，以及本地开发启动与健康检查入口。"
+        ],
+        "context": "当前仍在整理检索路径，并开展回答依据的评估。"
+      },
+      "en": {
+        "title": "Ragclaw",
+        "category": "AI tools",
+        "summary": "A local-first RAG and agent workbench, organizing runtime, retrieval-related capabilities, and a frontend interface.",
+        "features": [
+          "Organize runtime, orchestration, context, and API in backend modules.",
+          "Provide a separate frontend, local development startup, and health endpoint."
+        ],
+        "context": "Retrieval-path cleanup and grounding evaluation are still in progress."
+      },
+      "media": {
+        "icon": "messages-square",
+        "color": "#f2eef5",
+        "image": null,
+        "thumbnail": null,
+        "width": 1482,
+        "height": 928.4
+      }
+    },
+    {
+      "repo": "ov6946-fpga-image-preprocess-accel-pipeline",
+      "stars": 0,
+      "updatedAt": "2026-05-31T20:44:34Z",
+      "url": "https://github.com/Sanssssssssssssssss/ov6946-fpga-image-preprocess-accel-pipeline",
+      "tags": [
+        "FPGA",
+        "Vivado",
+        "OV6946"
+      ],
+      "zh": {
+        "title": "OV6946 图像处理链路",
+        "category": "FPGA 与成像",
+        "summary": "围绕 OV6946 传感器、DDR3 帧缓存和 HDMI 输出整理的 FPGA 图像预处理工程。",
+        "features": [
+          "采集 RAW 图像，经 DDR3 缓存与颜色转换进入处理链路。",
+          "包含边界裁剪、双边滤波与拉普拉斯锐化模块。",
+          "保留 HDMI 输出及独立的 UDP / GMII 模块。"
+        ],
+        "context": "当前是 Vivado 工程快照，以太网图像导出与部分顶层连接尚未完成。"
+      },
+      "en": {
+        "title": "OV6946 Imaging Pipeline",
+        "category": "FPGA & imaging",
+        "summary": "An FPGA image-preprocessing project built around an OV6946 sensor, DDR3 frame buffering, and HDMI output.",
+        "features": [
+          "Capture RAW images, with DDR3 buffering and color conversion.",
+          "Include border cropping, bilateral filtering, and Laplacian sharpening modules.",
+          "Retain HDMI output and separate UDP / GMII modules."
+        ],
+        "context": "A Vivado project snapshot; Ethernet image export and some top-level connections remain incomplete."
+      },
+      "media": {
+        "icon": "cpu",
+        "color": "#f0eee8",
+        "image": null,
+        "thumbnail": null,
+        "width": 1482,
+        "height": 928.4
+      }
+    },
+    {
+      "repo": "Software_for_Gemini_Ultra",
+      "stars": 0,
+      "updatedAt": "2026-05-31T20:44:30Z",
+      "url": "https://github.com/Sanssssssssssssssss/Software_for_Gemini_Ultra",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "React"
+      ],
+      "zh": {
+        "title": "Gemini Internal Service",
+        "category": "AI 服务",
+        "summary": "基于非官方 Gemini-API 的局域网服务，提供网页聊天、多账户管理与会话保存。",
+        "features": [
+          "通过 FastAPI 与 React 提供聊天、设置和管理界面。",
+          "管理账户状态、排队与会话，并提供用户和管理员权限。",
+          "保留流式接口、服务指标与离线模拟验证入口。"
+        ],
+        "context": "衍生自 HanaokaYuzu/Gemini-API，依赖 Gemini 网页接口，可能随上游变化失效。"
+      },
+      "en": {
+        "title": "Gemini Internal Service",
+        "category": "AI services",
+        "summary": "A LAN service built on the unofficial Gemini-API, with web chat, account management, and persisted sessions.",
+        "features": [
+          "Provide chat, setup, and administration through FastAPI and React.",
+          "Manage account states, queues, and sessions with user and admin roles.",
+          "Include streaming endpoints, service metrics, and offline mock validation."
+        ],
+        "context": "Derived from HanaokaYuzu/Gemini-API; its Gemini web integration can break when the upstream service changes."
+      },
+      "media": {
+        "icon": "server",
+        "color": "#edf0f4",
+        "image": null,
+        "thumbnail": null,
+        "width": 1482,
+        "height": 928.4
+      }
+    },
+    {
+      "repo": "cc-mini-kimi",
+      "stars": 0,
+      "updatedAt": "2026-05-31T20:44:35Z",
+      "url": "https://github.com/Sanssssssssssssssss/cc-mini-kimi",
+      "tags": [
+        "Python",
+        "CLI",
+        "Agent"
+      ],
+      "zh": {
+        "title": "cc-mini-kimi",
+        "category": "Agent 工具",
+        "summary": "基于 cc-mini 的 Python Agent 工具仓库，包含终端交互、工具循环与会话管理。",
+        "features": [
+          "提供流式终端交互与文件读写、搜索和 Shell 工具。",
+          "保存会话，并在上下文接近上限时进行压缩。",
+          "包含权限确认与兼容 Anthropic / OpenAI 接口的配置。"
+        ],
+        "context": "沿用 e10nMa2k/cc-mini 的项目结构与说明。"
+      },
+      "en": {
+        "title": "cc-mini-kimi",
+        "category": "Agent tools",
+        "summary": "A Python agent toolkit based on cc-mini, with terminal interaction, tool loops, and session management.",
+        "features": [
+          "Provide streaming terminal interaction with file, search, and shell tools.",
+          "Save sessions and compact context as it approaches token limits.",
+          "Include permission prompts and Anthropic / OpenAI-compatible configuration."
+        ],
+        "context": "Uses the project structure and documentation from e10nMa2k/cc-mini."
+      },
+      "media": {
+        "icon": "square-terminal",
+        "color": "#edf3f0",
+        "image": null,
+        "thumbnail": null,
+        "width": 1482,
+        "height": 928.4
+      }
+    },
+    {
+      "repo": "langgraph-personal-agent",
+      "stars": 0,
+      "updatedAt": "2026-05-31T20:44:38Z",
+      "url": "https://github.com/Sanssssssssssssssss/langgraph-personal-agent",
+      "tags": [
+        "Python",
+        "LangGraph",
+        "SQLite"
+      ],
+      "zh": {
+        "title": "LangGraph Personal Agent",
+        "category": "个人工具",
+        "summary": "基于 LangGraph 的个人知识与任务管理原型，覆盖笔记、提醒、文件检索和会话记录。",
+        "features": [
+          "管理笔记、提醒和偏好，并导入和查询文件。",
+          "提供带元数据过滤的基础向量检索。",
+          "通过交互式 CLI 确认操作，使用 SQLite 保存与恢复会话。"
+        ],
+        "context": "当前使用规则解析意图，不依赖 LLM；检索与会话功能仍以原型验证为主。"
+      },
+      "en": {
+        "title": "LangGraph Personal Agent",
+        "category": "Personal tools",
+        "summary": "A LangGraph prototype for personal knowledge and task management, covering notes, reminders, file retrieval, and session records.",
+        "features": [
+          "Manage notes, reminders, and preferences, and import and inspect files.",
+          "Provide basic vector retrieval with metadata filters.",
+          "Confirm actions in an interactive CLI and persist sessions with SQLite."
+        ],
+        "context": "Intent parsing is rule-based and does not use an LLM; retrieval and session features remain a prototype."
+      },
+      "media": {
+        "icon": "notebook-pen",
+        "color": "#e7eee8",
+        "image": null,
+        "thumbnail": null,
+        "width": 1482,
+        "height": 928.4
+      }
+    },
+    {
+      "repo": "Yolov8n-for-paperseed",
+      "stars": 0,
+      "updatedAt": "2026-05-31T20:44:40Z",
+      "url": "https://github.com/Sanssssssssssssssss/Yolov8n-for-paperseed",
+      "tags": [
+        "Python",
+        "OpenCV",
+        "YOLOv8"
+      ],
+      "zh": {
+        "title": "OPviews",
+        "category": "计算机视觉",
+        "summary": "连接相机采集、数据集整理与 YOLOv8 训练的计算机视觉实验工具。",
+        "features": [
+          "使用 Tkinter 与 OpenCV 预览相机画面、拍照并录制视频。",
+          "提供数据增强、LabelMe 到 YOLO 格式转换及数据集配置脚本。",
+          "执行 YOLOv8 训练与验证，并将模型导出为 ONNX。"
+        ],
+        "context": "仓库保留实验性脚本，部分本地路径需要按运行环境调整。"
+      },
+      "en": {
+        "title": "OPviews",
+        "category": "Computer vision",
+        "summary": "Computer-vision tools connecting camera capture, dataset preparation, and YOLOv8 training.",
+        "features": [
+          "Preview cameras, capture images, and record video with Tkinter and OpenCV.",
+          "Prepare datasets with augmentation, LabelMe-to-YOLO conversion, and configuration scripts.",
+          "Train and validate YOLOv8 models, then export them to ONNX."
+        ],
+        "context": "The repository contains experimental scripts; some local paths need adjustment for a new environment."
+      },
+      "media": {
+        "icon": "scan-line",
+        "color": "#f2eef5",
+        "image": null,
+        "thumbnail": null,
+        "width": 1482,
+        "height": 928.4
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "assets/photos/750137c4ecf54dfa6310457ded52479e.jpg",
+      "width": 1080,
+      "height": 1623,
+      "composition": "single",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "前景树叶框住城市中的多座建筑尖塔，远处可见蓝色海面。",
+        "en": "Foreground leaves frame tall architectural spires above city rooftops, with blue sea in the distance."
+      }
+    },
+    {
+      "src": "assets/photos/6937aa41b3262f4e15c3f435ddcab529.jpg",
+      "width": 1080,
+      "height": 1620,
+      "composition": "single",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "深蓝色天空下，覆雪尖峰俯立于山谷上方，山脚城镇亮着暖色灯光。",
+        "en": "A snow-covered peak rises beneath a deep blue sky above the warm lights of a town in the valley."
+      }
+    },
+    {
+      "src": "assets/photos/9a196ffd7756c368507a429321e747c0.jpg",
+      "width": 1080,
+      "height": 1623,
+      "composition": "single",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "黑白照片中，一座白色人物雕像位于穹顶天窗下，前方是参观者的剪影。",
+        "en": "In black and white, a white human statue stands beneath a domed skylight beyond visitors in silhouette."
+      }
+    },
+    {
+      "src": "assets/photos/52e2e3c999e4be84f0850fe11d7dd10f.jpg",
+      "width": 810,
+      "height": 1206,
+      "composition": "single",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "红砖钟塔位于画面中央，前景是虚焦的路灯和两个人影。",
+        "en": "A red-brick bell tower stands between an out-of-focus streetlamp and two people in the foreground."
+      }
+    },
+    {
+      "src": "assets/photos/9741363fe9ba2aab4bcae4da0d3ac072.jpg",
+      "width": 1080,
+      "height": 1620,
+      "composition": "single",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "阳光照在覆雪山脊上，暗处的山谷中有一片蓝色湖泊。",
+        "en": "Sunlight catches snow-covered ridges above a blue lake in a shadowed valley."
+      }
+    },
+    {
+      "src": "assets/photos/4dacdec273d51f279c7ddd688e4348cc.jpg",
+      "width": 1080,
+      "height": 1731,
+      "composition": "triptych",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "三联图：街头悬挂的英国旗帜、蓝色店面前举相机的人，以及暮色中的树和路灯。",
+        "en": "Three panels show Union Jack bunting, a person holding a camera outside a blue shopfront, and trees and streetlights at dusk."
+      }
+    },
+    {
+      "src": "assets/photos/007bff24d6237c9d4bc02badc3d81cb0.jpg",
+      "width": 1080,
+      "height": 1699,
+      "composition": "single",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "蓝天下，一座倾斜的白色石塔被前景中的双手上下框住。",
+        "en": "Two hands in the foreground frame a leaning white stone tower against a blue sky."
+      }
+    },
+    {
+      "src": "assets/photos/1c943d7334d09d9c948d6b9e23b7da19.jpg",
+      "width": 1024,
+      "height": 1330,
+      "composition": "triptych",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "三联图：草坪旁的白色石建筑、圆顶建筑前的行人，以及草地上的雕塑。",
+        "en": "Three panels show white stone buildings beside a lawn, people in front of a domed building, and a sculpture on grass."
+      }
+    },
+    {
+      "src": "assets/photos/1ecf6667d8afdbb3b8eff58dc1cfbea5.jpg",
+      "width": 1024,
+      "height": 1602,
+      "composition": "triptych",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "三联图：出租车旁背包行走的人、带涂鸦卷帘门的街角，以及坐在矮墙边的人。",
+        "en": "Three panels show a person with a backpack beside taxis, a street corner with painted shutters, and people sitting by a low wall."
+      }
+    },
+    {
+      "src": "assets/photos/4b6c3fe1e2be825dcb4d503fcaa70485.jpg",
+      "width": 1024,
+      "height": 1521,
+      "composition": "triptych",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "三联图：沙滩上面朝海水坐着的人、透过车窗的阳光，以及海面上飞过的鸟。",
+        "en": "Three panels show people sitting on a beach, sunlight through a vehicle window, and a bird flying over the sea."
+      }
+    },
+    {
+      "src": "assets/photos/4d07526e4efcf1d7e989ce62208a66ea.jpg",
+      "width": 1024,
+      "height": 1044,
+      "composition": "diptych",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "两联图：带红花的船头、木桩与行船，以及水岸对面的钟塔和圆顶建筑。",
+        "en": "Two views from a boat show red flowers on the bow, mooring posts, passing boats, and towers and domes across the water."
+      }
+    },
+    {
+      "src": "assets/photos/4f130eb3c89802a6182cb69a3184c1d9.jpg",
+      "width": 1024,
+      "height": 1250,
+      "composition": "diptych",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "两联图：红色屋顶延伸至水岸，以及透过深色拱形开口看到的船只和钟塔。",
+        "en": "Two panels show red rooftops stretching towards the water and boats and a bell tower framed by a dark arched opening."
+      }
+    },
+    {
+      "src": "assets/photos/57a7dfacff773efdfa327e55a538d51e.jpg",
+      "width": 1080,
+      "height": 1623,
+      "composition": "single",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "夜色中，暖色灯光照亮石雕喷泉和后方带立柱与浮雕的建筑立面。",
+        "en": "Warm light illuminates a sculpted stone fountain and a facade with columns and reliefs after dark."
+      }
+    },
+    {
+      "src": "assets/photos/64bf229b2bdf9173e74744a76d9969f4.jpg",
+      "width": 1024,
+      "height": 1336,
+      "composition": "triptych",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "三联图：发光的烤炉、在奶酪轮中拌制食物的手，以及顾客停留的食品柜台。",
+        "en": "Three panels show a glowing oven, food being prepared in cheese wheels, and customers at a food counter."
+      }
+    },
+    {
+      "src": "assets/photos/78be6d273ec0713ae25fd4395115a7af.jpg",
+      "width": 1080,
+      "height": 1623,
+      "composition": "single",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "教堂内部的长椅朝向祭坛，墙面和穹顶布满壁画与金色装饰。",
+        "en": "Rows of pews face an altar beneath walls and a vaulted ceiling filled with frescoes and gold decoration."
+      }
+    },
+    {
+      "src": "assets/photos/7b7f8d1798cd349e1f828e02b621e5d7.jpg",
+      "width": 1024,
+      "height": 1362,
+      "composition": "diptych",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "两联图：阶梯上的行人与尖塔密集的建筑立面，以及玻璃拱顶下的购物长廊。",
+        "en": "Two panels show people on steps before a spired facade and a shopping arcade beneath a glass roof."
+      }
+    },
+    {
+      "src": "assets/photos/825532bcda86869478cafe34b1d570b6.jpg",
+      "width": 1080,
+      "height": 1468,
+      "composition": "single",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "一个身穿深色衣服的人背对镜头，站在雕塑和纪念碑前，脚下是花纹地面。",
+        "en": "A person in dark clothing stands with their back to the camera before sculptures and a monument on a patterned floor."
+      }
+    },
+    {
+      "src": "assets/photos/97c0937f11c38d26f9a3ab037c656813.jpg",
+      "width": 1024,
+      "height": 2044,
+      "composition": "triptych",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "三联图：大型古老圆形建筑的外观、层叠石拱的近景，以及从内部断墙间看到的空间。",
+        "en": "Three panels show a large old circular building, a close view of its stacked stone arches, and its interior through broken walls."
+      }
+    },
+    {
+      "src": "assets/photos/a65060e50c3bcb782b2afebad9c18510.jpg",
+      "width": 1080,
+      "height": 1196,
+      "composition": "triptych",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "三联图：山坡上的城镇与遗迹、石墙旁草地上的行人，以及墓碑后方的海岸。",
+        "en": "Three panels show a hillside town and ruins, people walking beside ruined stone walls, and a coastline beyond gravestones."
+      }
+    },
+    {
+      "src": "assets/photos/aaa48985d179b0f91397baa5fb3ef4db.jpg",
+      "width": 810,
+      "height": 1502,
+      "composition": "triptych",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "三联图：车窗外的拖拉机与田野、对着绿色山丘举起的手机，以及路旁行走的三个人。",
+        "en": "Three panels show a tractor and fields through a window, a phone held towards green hills, and three people walking beside a road."
+      }
+    },
+    {
+      "src": "assets/photos/ba81ed422ba5f15a267554486767bbd5.jpg",
+      "width": 810,
+      "height": 1218,
+      "composition": "single",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "窄街两侧是带阳台和装饰立面的建筑，街上有人行走，前景摆着座椅和自行车。",
+        "en": "People walk along a narrow street lined with balconies and decorated facades, with chairs and a bicycle in the foreground."
+      }
+    },
+    {
+      "src": "assets/photos/c04f60af265a5df84b6b775c6275c774.jpg",
+      "width": 1024,
+      "height": 1400,
+      "composition": "triptych",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "三联图从不同角度展示陈列室中的人物雕像，背景有成排半身像和装框绘画。",
+        "en": "Three views show figure sculptures in a gallery, with rows of busts and framed paintings behind them."
+      }
+    },
+    {
+      "src": "assets/photos/c1961de524a22888b4c12708c724e67b.jpg",
+      "width": 1024,
+      "height": 1426,
+      "composition": "triptych",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "三联图：建筑外墙上的石雕人物、柱间高处的雕像，以及透过彩色玻璃照入的暖光。",
+        "en": "Three panels show stone figures on a facade, a statue high between columns, and warm light through stained glass."
+      }
+    },
+    {
+      "src": "assets/photos/c6eff84b1fa8362276c70a16ee3c8a49.jpg",
+      "width": 1080,
+      "height": 1494,
+      "composition": "single",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "绿叶围绕着一座高台上的长袍人物雕像，台座周围还有数座人物石像。",
+        "en": "Green leaves frame a robed statue on a tall pedestal, with additional figure sculptures around its base."
+      }
+    },
+    {
+      "src": "assets/photos/ccdaceaadf5e40262419c961e27a3ad0.jpg",
+      "width": 1080,
+      "height": 1623,
+      "composition": "single",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "教堂的高柱之间悬着带灯饰的华盖与十字架雕像，后方彩色玻璃透入橙色和绿色的光。",
+        "en": "A lit canopy and crucifix hang between tall church columns, with orange and green light from stained-glass windows behind."
+      }
+    },
+    {
+      "src": "assets/photos/d70f3acb22abf8b7264445fdda7c4c16.jpg",
+      "width": 1080,
+      "height": 2035,
+      "composition": "triptych",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "三联图：金色水面前的一只鸟、暗处的黄色花朵，以及草地围栏上的箭头标志。",
+        "en": "Three panels show a bird against golden water, yellow flowers in shadow, and an arrow sign on a fence in grass."
+      }
+    },
+    {
+      "src": "assets/photos/e12e0fd10e7f035e08ac5d03f5350f51.jpg",
+      "width": 1024,
+      "height": 2044,
+      "composition": "triptych",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "三联图：悬挂旗帜的白色纪念建筑、带圆形开口的穹顶，以及广场旁的石柱门廊。",
+        "en": "Three panels show a white monument with flags, a dome with a circular opening, and a stone-columned portico beside a square."
+      }
+    },
+    {
+      "src": "assets/photos/f20540eb9c23296e7dcad0d965ee5a2c.jpg",
+      "width": 1080,
+      "height": 1354,
+      "composition": "triptych",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "三联图：彩色云层前的飞鸟、草地上举起相机的人，以及被斜光照亮的木质野餐桌。",
+        "en": "Three panels show birds against coloured clouds, a person holding a camera on grass, and a wooden picnic table lit from the side."
+      }
+    },
+    {
+      "src": "assets/photos/f648681831c8a2456d83bce08916465b.jpg",
+      "width": 1024,
+      "height": 1812,
+      "composition": "triptych",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "三联图：石拱门内的游客、夜间水池旁的人群，以及透过汽车前窗看到的多层石拱建筑。",
+        "en": "Three panels show visitors beneath a stone archway, a crowd by a fountain at night, and a multi-level arched building through a car windscreen."
+      }
+    },
+    {
+      "src": "assets/photos/f83001a9b1ab81361242ba139c84f87a.jpg",
+      "width": 1024,
+      "height": 1118,
+      "composition": "diptych",
+      "title": {
+        "zh": "",
+        "en": ""
+      },
+      "alt": {
+        "zh": "两联图：水岸钟塔前的船只，以及从高处看到的广场、泊船和行驶中的水上交通。",
+        "en": "Two panels show boats before a waterfront bell tower and an elevated view of a square, moorings and boats in motion."
+      }
+    }
+  ]
+}

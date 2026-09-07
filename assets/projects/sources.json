@@ -1,0 +1,79 @@
+[
+  {
+    "repo": "KeySight-Oscilloscope-Automation-Software",
+    "file": "keysight-capture.png",
+    "url": "https://raw.githubusercontent.com/Sanssssssssssssssss/KeySight-Oscilloscope-Automation-Software/main/docs/images/ui-capture.png",
+    "kind": "repository UI screenshot",
+    "sha256": "37FC1A3B1B0E975D47FBC4311D0ED00BEAA1F1464636598F1DE6FFD5066AC1D6"
+  },
+  {
+    "repo": "KeySight-Oscilloscope-Automation-Software",
+    "file": "keysight-home.png",
+    "url": "https://raw.githubusercontent.com/Sanssssssssssssssss/KeySight-Oscilloscope-Automation-Software/main/docs/images/ui-home.png",
+    "kind": "repository UI screenshot",
+    "sha256": "DFFB6DD02F27F8902A8C5FA08D80831A0D31CE91D24648CC1E29F9BE6B1E7829"
+  },
+  {
+    "repo": "KeySight-Oscilloscope-Automation-Software",
+    "file": "keysight-script-editor.png",
+    "url": "https://raw.githubusercontent.com/Sanssssssssssssssss/KeySight-Oscilloscope-Automation-Software/main/docs/images/ui-script-editor.png",
+    "kind": "repository UI screenshot",
+    "sha256": "5CD3FC38CC4014AEF26B9F363A31C48B821B83D44560566C0BB14BA1F3C0BE0A"
+  },
+  {
+    "repo": "ecg_sqi_fusion",
+    "file": "ecg-model-comparison.png",
+    "url": "https://raw.githubusercontent.com/Sanssssssssssssssss/ecg_sqi_fusion/main/docs/data_v1_figures/e31_model_comparison.png",
+    "kind": "repository research result figure, not independently reproduced",
+    "sha256": "16E42FBD9B8DAA84688E9C69B0F6DC894DA042063D296EF3CAA4703FD22D1AB0"
+  },
+  {
+    "repo": "UDP-High-Speed-Image-Receiver-Display-System",
+    "file": "udp-interface.png",
+    "url": "https://github.com/user-attachments/assets/1b500a7e-a768-4983-a153-92b2502a554b",
+    "kind": "README-linked UI screenshot",
+    "sha256": "A7A14B6F262AE0CFFE1009D53869B9106558C298E50967AEC21158D5BA2B74C9"
+  },
+  {
+    "repo": "UDP-High-Speed-Image-Receiver-Display-System",
+    "file": "udp-system.png",
+    "url": "https://github.com/user-attachments/assets/b0fc7950-9bdb-48c0-bc12-6f7179a92130",
+    "kind": "README-linked embedded system diagram",
+    "sha256": "825FDD42DC9C9D1E31775540B4AFF7F977215E1A4960FC0062C14D212B7EB7EA"
+  },
+  {
+    "repo": "openmp-cholesky-factorization",
+    "file": "openmp-runtime.png",
+    "url": "https://raw.githubusercontent.com/Sanssssssssssssssss/openmp-cholesky-factorization/main/perf_analysis/output/figures/01_overview_runtime_vs_n.png",
+    "kind": "repository benchmark plot, not independently reproduced",
+    "sha256": "B695B177ED116CD1A135D06BD564A1792EA53119A9430F5414426CB7E7BC1BB7"
+  },
+  {
+    "repo": "pi-agent-python",
+    "file": "pi-agent-tui.svg",
+    "url": "https://raw.githubusercontent.com/Sanssssssssssssssss/pi-agent-python/main/docs/assets/pi-agent-tui.svg",
+    "kind": "repository TUI illustration",
+    "sha256": "39DEDBC839A83DE8A09A7574FAD0D9C3C1A37CA07F5B9DFDEC8BEEDA1F8CF795"
+  },
+  {
+    "repo": "Ragclaw",
+    "file": "ragclaw-candidate-1.jpg",
+    "url": "https://raw.githubusercontent.com/Sanssssssssssssssss/Ragclaw/main/0b253ee89f527f37e5e02d7f12471436.jpg",
+    "kind": "unreviewed repository image",
+    "sha256": "88C89D1AC0D485C15DBEE2F576C8CF3F26D4C914F5131F2D2DC1029D64491378"
+  },
+  {
+    "repo": "Ragclaw",
+    "file": "ragclaw-candidate-2.jpg",
+    "url": "https://raw.githubusercontent.com/Sanssssssssssssssss/Ragclaw/main/d8c11e85b04d1fdc87c376cf8e36f0dc.jpg",
+    "kind": "unreviewed repository image",
+    "sha256": "81B502A989E1D4D659213208A87B0518AB3C1C7B4DFCC37D9FF80F987DE8C6DD"
+  },
+  {
+    "repo": "Ragclaw",
+    "file": "ragclaw-candidate-3.jpg",
+    "url": "https://raw.githubusercontent.com/Sanssssssssssssssss/Ragclaw/main/ecfd6a88a857621fcc269b4fa5948977.jpg",
+    "kind": "unreviewed repository image",
+    "sha256": "43B7196A089F0546ADBBA8A0D672086BD4B095CED2F9B76FAC784B0C6DD6FCBF"
+  }
+]
