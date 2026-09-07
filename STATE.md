@@ -2,7 +2,9 @@
 
 ## Current Status
 
-The repository now contains a substantially reworked static portfolio oriented toward job seeking. The visual language has been shifted from a Minecraft-heavy prototype to a warmer editorial product-portfolio style, while the photo gallery remains manifest-driven and the site still stays framework-free and deployable as static files.
+The repository contains a static portfolio oriented toward job seeking. The implementation inspected on 2026-09-07 uses a black grid background, warm dark cards, large display type, pixel accents, and a manifest-driven photography marquee. Earlier descriptions of a warm editorial redesign describe its history, not the full current appearance. The site remains framework-free and deployable as static files.
+
+The 2026-09-07 design research, local screenshot findings, five installed design skills, and proposed refinement sequence are recorded in `DESIGN_REVIEW.md`. No page implementation was changed during that research. The proposed visual direction is awaiting the owner's preference; it is not an accepted redesign decision.
 
 ## Current Focus
 
