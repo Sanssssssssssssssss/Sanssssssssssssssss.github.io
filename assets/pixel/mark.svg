@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 383 94" width="383" height="94" role="img" aria-label="OV6946 FPGA">
+  <title>OV6946 FPGA</title>
+  <g>
+    <rect x="11" y="9" width="76" height="76" rx="19" fill="#113f36" stroke="#e9fee6" stroke-width="3"/>
+    <path d="M23 11V4m10 7V4m10 7V4m10 7V4m10 7V4m10 7V4M23 83v7m10-7v7m10-7v7m10-7v7m10-7v7m10-7v7M12 23H4m8 10H4m8 10H4m8 10H4m8 10H4m8 10H4m82-50h8m-8 10h8m-8 10h8m-8 10h8m-8 10h8m-8 10h8" stroke="#d79532" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="49" cy="47" r="30" fill="#092f2b" stroke="#95d69d" stroke-width="3"/>
+    <circle cx="49" cy="47" r="24" stroke="#278c69" stroke-width="1.8" fill="none"/>
+    <path d="M35 61Q24 37 52 33Q62 32 66 27Q72 65 39 62Z" fill="#aadd58"/>
+    <path d="M30 68 58 41M44 54V43M50 48 59 48" fill="none" stroke="#14644a" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M33 28l2-6 2 6 5 2-5 2-2 6-2-6-5-2z" fill="#ffffff"/>
+  </g>
+  <path d="M119 25h12l9 9v26l-9 9h-12l-9-9V34Z M154 25l14 44h4l14-44" fill="none" stroke="#e6fee7" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M119 25h12l9 9v26l-9 9h-12l-9-9V34Z M154 25l14 44h4l14-44" fill="none" stroke="#166847" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M231 25h-18l-11 11v24l9 9h12l9-9v-6l-7-7h-23 M248 69h18l11-11V34l-9-9h-12l-9 9v6l7 7h23 M316 69V25h-3l-23 29h34 M367 25h-18l-11 11v24l9 9h12l9-9v-6l-7-7h-23" fill="none" stroke="#e6fee7" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M231 25h-18l-11 11v24l9 9h12l9-9v-6l-7-7h-23 M248 69h18l11-11V34l-9-9h-12l-9 9v6l7 7h23 M316 69V25h-3l-23 29h34 M367 25h-18l-11 11v24l9 9h12l9-9v-6l-7-7h-23" fill="none" stroke="#24835a" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M183 78h24l5-5m39 5h34l5-5" stroke="#d69c44" stroke-width="2" fill="none"/><g fill="#d69c44"><circle cx="181" cy="78" r="3"/><circle cx="248" cy="78" r="3"/></g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 455 86" width="455" height="86" role="img" aria-labelledby="name desc">
+  <title id="name">Native EDA</title>
+  <desc id="desc">A square clock pulse crosses a truss bridge between two signal pads.</desc>
+<defs>
+  <path id="native" d="M106 64V23H110L131 64H135V23
+    M150 64V46L160 23H167L177 46V64M150 50H177
+    M189 23H216M202.5 23V64
+    M229 23V64
+    M244 23V31L256 64H260L272 31V23
+    M310 23H286V64H310M286 43H304"/>
+  <path id="eda" d="M357 23H333V64H357M333 43H351
+    M370 23H386L396 33V54L386 64H370Z
+    M410 64V46L420 23H427L437 46V64M410 50H437"/>
+</defs>
+<g fill="none" stroke-linecap="square" stroke-linejoin="round" transform="translate(5) skewX(-6)">
+  <use xlink:href="#native" stroke="#fff2cc" stroke-width="13"/>
+  <use xlink:href="#eda" stroke="#fff2cc" stroke-width="13"/>
+  <use xlink:href="#native" stroke="#0b433b" stroke-width="7.7"/>
+  <use xlink:href="#eda" stroke="#bd431a" stroke-width="7.7"/>
+</g>
+<g stroke-linejoin="round" stroke-linecap="round">
+  <path d="M48 4L83 19V62L48 81L13 62V19Z" fill="#123f35" stroke="#ffefca" stroke-width="4"/>
+  <path d="M16 53H25L36 72M80 53H71L60 72M22 31V25L43 16M74 31V25L53 16" fill="none" stroke="#619780" stroke-width="2.4"/>
+  <path d="M33 43H63M33 28L63 52M33 52L63 28M33 27V67M63 27V67M39 55V70M57 55V70" stroke="#f5ab33" stroke-width="2.2" fill="none"/>
+  <path d="M8 44H32V25H64V44H88" stroke="#ffedc0" stroke-width="9" fill="none"/>
+  <path d="M8 44H32V25H64V44H88" stroke="#eb4a16" stroke-width="5.3" fill="none"/>
+  <g fill="#feb03f" stroke="#ffedc0" stroke-width="2.5">
+    <circle cx="8" cy="44" r="5.2"/><circle cx="88" cy="44" r="5.2"/>
+  </g>
+</g>
+</svg>

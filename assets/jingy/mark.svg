@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 624 150" width="624" height="150" role="img" aria-labelledby="name">
+  <title id="name">JIngy</title>
+  <defs>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#496ebb"/>
+      <stop offset=".72" stop-color="#303e79"/>
+      <stop offset="1" stop-color="#466bad"/>
+    </linearGradient>
+    <path id="letters" d="M139 28h54m-7 0v44c0 36-48 41-56 9
+      M222 28h39m-19.5 0v69M221 97h41
+      M288 47v50m0-23c0-33 49-40 49-6v29
+      M413 47v53c0 30-29 40-49 26m49-54a26 26 0 1 1-52 0 26 26 0 1 1 52 0
+      M439 46l25 53m26-53-27 58q-10 25-29 25"/>
+    <path id="spark" d="M0-16Q2-2 13 0 2 2 0 16-2 2-13 0-2-2 0-16"/>
+    <g id="side">
+      <path d="M12 73q17-7 32 0t32 0" fill="none" stroke="#91b6dc" stroke-width="3.5" stroke-linecap="round"/>
+      <use href="#spark" x="96" y="72" fill="#ffb552"/>
+      <use href="#spark" transform="translate(72 49) scale(.55)" fill="#80bbda"/>
+      <circle cx="48" cy="53" r="3" fill="#ffca77"/>
+    </g>
+  </defs>
+  <use href="#side"/>
+  <use href="#side" transform="translate(624) scale(-1 1)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#letters" stroke="#90bbdf" stroke-width="25" y="4"/>
+    <use href="#letters" stroke="#fff6e7" stroke-width="25"/>
+    <use href="#letters" stroke="url(#sea)" stroke-width="18"/>
+  </g>
+  <path d="M449 13h10v5h5v-5h10v5h5v10h-5v5h-5v5h-5v5h-5v-5h-5v-5h-5v-5h-5V18h5Z" stroke="#fff0d3" stroke-width="3.5" fill="#ff7973"/>
+  <path d="M450 19h5v5h-5z" fill="#fff"/>
+</svg>

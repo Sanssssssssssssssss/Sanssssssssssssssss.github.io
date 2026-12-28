@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 92" width="456" height="92" role="img" aria-labelledby="name">
+<title id="name">Long Horizon</title>
+<g stroke-linejoin="round" stroke-linecap="round">
+<path d="M6 12L37 29 61 13 84 29 103 19V67L84 74 61 60 37 79 6 63Z" stroke="#fff4db" stroke-width="9" fill="#fff4db"/>
+<path d="M6 12L37 29V79L6 63Z" fill="#fceaca"/>
+<path d="M37 29L61 13V60L37 79Z" fill="#94b4b5"/>
+<path d="M61 13L84 29V74L61 60Z" fill="#fff4da"/>
+<path d="M84 29L103 19V67L84 74Z" fill="#91b0a8"/>
+<path d="M6 12L37 29 61 13 84 29 103 19V67L84 74 61 60 37 79 6 63ZM37 29V79M61 13V60M84 29V74" fill="none" stroke="#164351" stroke-width="3"/>
+<path d="M14 26L29 34M14 32L26 38M44 34L54 27M68 26L77 32M90 36L97 32M14 54L24 59M44 62L54 55M68 52L77 58" stroke="#456d79" stroke-width="2.7"/>
+<path d="M9 40L37 54 61 39 84 51 111 37" stroke="#fb6921" stroke-width="4.6" fill="none"/>
+<circle cx="10" cy="40" r="4.8" fill="#f5681b"/><path d="M110 29L122 32 114 44Z" fill="#ff762c"/>
+</g><g transform="translate(134 26) scale(.955 1.26)" stroke-linejoin="round" stroke-linecap="square" fill="none">
+<g stroke="#fff2da" stroke-width="10.6"><path transform="translate(0 0)" d="M1 0V32H17"/>
+<path transform="translate(26 0)" d="M6 0H15L21 6V26L15 32H6L0 26V6Z"/>
+<path transform="translate(56 0)" d="M0 32V0L22 32V0"/>
+<path transform="translate(87 0)" d="M21 5L16 0H6L0 6V26L6 32H21V17H13"/>
+<path transform="translate(129 0)" d="M0 0V32M22 0V32M0 16H22"/>
+<path transform="translate(160 0)" d="M6 0H15L21 6V26L15 32H6L0 26V6Z"/>
+<path transform="translate(190 0)" d="M0 32V0H16L21 5V12L16 17H0M10 17L21 32"/>
+<path transform="translate(220 0)" d="M2 0V32"/>
+<path transform="translate(234 0)" d="M0 0H22L0 32H22"/>
+<path transform="translate(265 0)" d="M6 0H15L21 6V26L15 32H6L0 26V6Z"/>
+<path transform="translate(295 0)" d="M0 32V0L22 32V0"/>
+</g>
+<g stroke="#124758" stroke-width="6.8"><path transform="translate(0 0)" d="M1 0V32H17"/>
+<path transform="translate(26 0)" d="M6 0H15L21 6V26L15 32H6L0 26V6Z"/>
+<path transform="translate(56 0)" d="M0 32V0L22 32V0"/>
+<path transform="translate(87 0)" d="M21 5L16 0H6L0 6V26L6 32H21V17H13"/>
+<path transform="translate(129 0)" d="M0 0V32M22 0V32M0 16H22"/>
+<path transform="translate(160 0)" d="M6 0H15L21 6V26L15 32H6L0 26V6Z"/>
+<path transform="translate(190 0)" d="M0 32V0H16L21 5V12L16 17H0M10 17L21 32"/>
+<path transform="translate(220 0)" d="M2 0V32"/>
+<path transform="translate(234 0)" d="M0 0H22L0 32H22"/>
+<path transform="translate(265 0)" d="M6 0H15L21 6V26L15 32H6L0 26V6Z"/>
+<path transform="translate(295 0)" d="M0 32V0L22 32V0"/>
+</g></g><path d="M134 81H216L224 77H273" fill="none" stroke="#fc7428" stroke-width="3"/>
+<path d="M443 11H369L361 15H311" fill="none" stroke="#fc7428" stroke-width="3"/>
+<circle cx="276" cy="77" r="3.3" fill="#fb7021"/><circle cx="306" cy="15" r="3.3" fill="#fb7021"/>
+</svg>

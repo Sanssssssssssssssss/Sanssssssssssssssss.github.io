@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="528" height="112" viewBox="0 0 528 112" role="img" aria-label="TRIMUI Brick">
+  <title>TRIMUI Brick</title>
+  <defs>
+    <linearGradient id="purple" x2="0" y2="1"><stop stop-color="#bb87fa"/><stop offset="1" stop-color="#723fba"/></linearGradient>
+    <path id="name" fill-rule="evenodd" d="M0 0h44v12H29v40H15V12H0ZM49 0h34l9 9v19l-8 6 10 18H78l-9-16h-6v16H49Zm14 12v12h15V12ZM99 0h14v52H99ZM121 0h14l12 21 12-21h14v52h-14V23l-12 20-12-20v29h-14ZM181 0h14v39h15V0h14v43l-9 9h-25l-9-9ZM232 0h14v52h-14Z"/>
+    <path id="brick" fill-rule="evenodd" d="M0 0h32l9 8v13l-6 5 6 5v13l-9 8H0Zm13 11v10h15V11Zm0 20v10h15V31ZM48 0h33l9 9v18l-8 7 11 18H77L67 36h-5v16H48Zm14 12v12h14V12ZM97 0h14v52H97ZM127 0h24l9 9v11h-14v-8h-14v28h14v-8h14v11l-9 9h-24l-9-9V9ZM167 0h14v20h4l12-20h16l-17 26 17 26h-17l-11-19h-4v19h-14Z"/>
+    <pattern id="flag" width="14" height="14" patternUnits="userSpaceOnUse"><path fill="#ffc244" d="M0 0h14v14H0z"/><path fill="#271b40" d="M0 0h7v7H0zM7 7h7v7H7z"/></pattern>
+  </defs>
+  <g transform="translate(94 26) skewX(-11) scale(.885 1)" stroke-linejoin="round">
+    <g stroke="#fff4da" stroke-width="12" fill="#fff4da"><use xlink:href="#name"/><use xlink:href="#brick" x="265"/></g>
+    <g stroke="#251743" stroke-width="7" fill="#251743"><use xlink:href="#name"/><use xlink:href="#brick" x="265"/></g>
+    <use xlink:href="#name" fill="url(#purple)"/><use xlink:href="#brick" x="265" fill="#ffb626"/>
+    <path d="M1 62h69l-8 7H1zm76 0h225l-8 7H69z" fill="#9156e7"/>
+    <path d="M314 61h162v8H306z" fill="url(#flag)"/>
+  </g>
+  <g transform="translate(27 8) rotate(10 30 46)" stroke-linejoin="round">
+    <path d="M3 6h53v67L43 87H3z" fill="#321b52" stroke="#fff2d9" stroke-width="11"/>
+    <path d="M3 6h53v67L43 87H3z" fill="url(#purple)" stroke="#201936" stroke-width="5"/>
+    <path fill="#231c40" d="M9 13h40v35H9z"/><path fill="#33c9de" d="M12 16h34v29H12z"/>
+    <path fill="#ffcd4f" d="M12 30l13-9 11 6 10-4v22H12z"/><path d="M30 29h5l10 16H15z" fill="#474060"/><path d="M32 32l-2 9" stroke="#fff4e4" stroke-width="2" stroke-dasharray="3 3"/>
+    <path d="M15 53h6v6h6v6h-6v6h-6v-6H9v-6h6z" fill="#251841"/>
+    <g fill="#ffb429" stroke="#291645" stroke-width="2"><circle cx="37" cy="65" r="4.3"/><circle cx="46" cy="58" r="4.3"/></g>
+    <path d="M23 77h5m4 0h5" stroke="#211739" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <path d="M4 41h14m-9 9h8M4 59h10" stroke="#f2a724" stroke-width="4" stroke-linecap="round"/>
+</svg>

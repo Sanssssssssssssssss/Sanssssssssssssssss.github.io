@@ -1,252 +1,53 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chang Xu</title>
-  <meta
-    name="description"
-    content="Chang Xu 的个人站点，聚焦系统设计、软硬件协同、AI 部署与工程工具。"
-  >
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20260409-motion1">
-</head>
-<body>
-  <div class="site-shell">
-    <div class="backdrop backdrop-a"></div>
-    <div class="backdrop backdrop-b"></div>
-    <div class="paper-grid"></div>
-
-    <header class="site-header">
-      <div class="brand-block">
-        <a class="brand-link" href="#top">Chang Xu</a>
-        <p class="brand-note">系统设计、AI 部署与软硬件协同</p>
-      </div>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="#about">关于</a>
-        <a href="#strengths">能力</a>
-        <a href="#selected-work">项目</a>
-        <a href="#photography">摄影</a>
-        <a href="#contact">联系</a>
-      </nav>
-      <a class="nav-cta" href="#contact">联系</a>
-    </header>
-
-    <main id="top" class="page-main">
-      <section id="about" class="hero-section">
-        <div class="hero-main hero-main-split">
-          <div class="hero-copy motion-hero-copy">
-            <div class="hero-meta">
-              <span>软件硬件系统工程师</span>
-              <span>剑桥大学 MPhil Data Intensive Science</span>
-            </div>
-            <h1>Chang Xu</h1>
-            <p class="hero-identity">做系统设计、软件架构、图像链路、工程工具与应用型 AI 部署。</p>
-            <p class="hero-summary">
-              经验主要在硬件软件协同、FPGA 图像预处理、高吞吐 UDP 图像接收、桌面自动化工具，以及本地优先的 RAG / Agent 系统。
-            </p>
-            <p class="hero-lead">
-              我喜欢把复杂系统做得可靠，也喜欢把界面、信息和交互整理得更清楚一点。
-            </p>
-            <div class="hero-actions">
-              <a class="button button-dark" href="#selected-work">项目</a>
-              <a class="button button-soft" href="https://github.com/Sanssssssssssssssss" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </div>
-          <div class="hero-visual motion-hero-visual">
-            <div class="hero-portrait hero-portrait-large">
-              <img src="assets/profile/hero-photo.jpg" alt="Chang Xu 的照片" loading="eager">
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="strengths" class="content-section">
-        <div class="section-heading">
-          <h2>能力</h2>
-        </div>
-        <div class="skills-rail" aria-label="Skills overview">
-          <article class="skill-card">
-            <span class="skill-icon">
-              <img src="assets/icons/redstone-dust.svg" alt="" aria-hidden="true">
-            </span>
-            <div class="skill-copy">
-              <strong>系统设计</strong>
-              <span>架构 / 数据路径 / 软件架构</span>
-            </div>
-          </article>
-          <article class="skill-card">
-            <span class="skill-icon skill-icon-text">RTL</span>
-            <div class="skill-copy">
-              <strong>FPGA / RTL</strong>
-              <span>Verilog / VHDL / Vivado</span>
-            </div>
-          </article>
-          <article class="skill-card">
-            <span class="skill-icon">
-              <img src="assets/icons/ender-eye.svg" alt="" aria-hidden="true">
-            </span>
-            <div class="skill-copy">
-              <strong>实时图像</strong>
-              <span>C++ / 高吞吐 / 低延迟显示</span>
-            </div>
-          </article>
-          <article class="skill-card">
-            <span class="skill-icon">
-              <img src="assets/icons/diamond-pickaxe.svg" alt="" aria-hidden="true">
-            </span>
-            <div class="skill-copy">
-              <strong>工具开发</strong>
-              <span>Python / Qt / 自动化</span>
-            </div>
-          </article>
-          <article class="skill-card">
-            <span class="skill-icon skill-icon-text">AI</span>
-            <div class="skill-copy">
-              <strong>AI 部署</strong>
-              <span>RAG / Agent / 应用型落地</span>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="selected-work" class="content-section">
-        <div class="section-heading section-heading-inline">
-          <div>
-            <h2>项目</h2>
-          </div>
-          <a class="inline-link" href="https://github.com/Sanssssssssssssssss" target="_blank" rel="noreferrer">GitHub</a>
-        </div>
-
-        <div class="featured-grid reveal-grid">
-          <article
-            class="featured-card clickable-card"
-            tabindex="0"
-            role="link"
-            data-detail-url="project.html?repo=KeySight-Oscilloscope-Automation-Software"
-            aria-label="打开 KeySight Automation Studio 项目详情"
-          >
-            <div class="featured-visual" data-featured-visual="keysight-automation-studio"></div>
-            <div class="featured-meta">
-              <span class="tag tag-accent">桌面软件</span>
-              <span class="mono-text">Qt / 自动化</span>
-            </div>
-            <h3>Keysight Automation Studio</h3>
-            <p class="featured-description" data-featured-summary="keysight-automation-studio">正在载入项目介绍。</p>
-            <div class="project-card-footer">
-              <p class="project-meta" data-featured-meta="keysight-automation-studio">正在载入项目信息。</p>
-              <a class="project-detail-button" href="https://github.com/Sanssssssssssssssss/KeySight-Oscilloscope-Automation-Software" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </article>
-
-          <article
-            class="featured-card clickable-card"
-            tabindex="0"
-            role="link"
-            data-detail-url="project.html?repo=UDP-High-Speed-Image-Receiver-Display-System"
-            aria-label="打开 UDP Image Receiver &amp; Display 项目详情"
-          >
-            <div class="featured-visual" data-featured-visual="udp-image-receiver-display"></div>
-            <div class="featured-meta">
-              <span class="tag tag-mint">高吞吐</span>
-              <span class="mono-text">24,000 packets/s</span>
-            </div>
-            <h3>UDP Image Receiver &amp; Display</h3>
-            <p class="featured-description" data-featured-summary="udp-image-receiver-display">正在载入项目介绍。</p>
-            <div class="project-card-footer">
-              <p class="project-meta" data-featured-meta="udp-image-receiver-display">正在载入项目信息。</p>
-              <a class="project-detail-button" href="https://github.com/Sanssssssssssssssss/UDP-High-Speed-Image-Receiver-Display-System" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </article>
-
-          <article
-            class="featured-card clickable-card"
-            tabindex="0"
-            role="link"
-            data-detail-url="project.html?repo=Ragclaw"
-            aria-label="打开 Ragclaw 项目详情"
-          >
-            <div class="featured-visual" data-featured-visual="ragclaw"></div>
-            <div class="featured-meta">
-              <span class="tag tag-blue">AI</span>
-              <span class="mono-text">RAG / Agent</span>
-            </div>
-            <h3>Ragclaw</h3>
-            <p class="featured-description" data-featured-summary="ragclaw">正在载入项目介绍。</p>
-            <div class="project-card-footer">
-              <p class="project-meta" data-featured-meta="ragclaw">正在载入项目信息。</p>
-              <a class="project-detail-button" href="https://github.com/Sanssssssssssssssss/Ragclaw" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </article>
-
-          <article
-            class="featured-card clickable-card"
-            tabindex="0"
-            role="link"
-            data-detail-url="project.html?repo=ov6946-fpga-image-preprocess-accel-pipeline"
-            aria-label="打开 ov6946 FPGA 项目详情"
-          >
-            <div class="featured-visual" data-featured-visual="ov6946-fpga-image-preprocess-accel-pipeline"></div>
-            <div class="featured-meta">
-              <span class="tag tag-rose">硬件</span>
-              <span class="mono-text">FPGA / 成像</span>
-            </div>
-            <h3>ov6946-fpga-image-preprocess-accel-pipeline</h3>
-            <p class="featured-description" data-featured-summary="ov6946-fpga-image-preprocess-accel-pipeline">正在载入项目介绍。</p>
-            <div class="project-card-footer">
-              <p class="project-meta" data-featured-meta="ov6946-fpga-image-preprocess-accel-pipeline">正在载入项目信息。</p>
-              <a class="project-detail-button" href="https://github.com/Sanssssssssssssssss/ov6946-fpga-image-preprocess-accel-pipeline" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="content-section">
-        <div class="section-heading">
-          <div>
-            <h2>其他开源项目</h2>
-          </div>
-        </div>
-        <div id="projects-grid" class="projects-grid reveal-grid"></div>
-        <p id="projects-status" class="projects-status">正在载入项目。</p>
-      </section>
-
-      <section id="photography" class="content-section photography-section">
-        <div class="section-heading">
-          <h2>摄影</h2>
-        </div>
-        <div class="photo-marquee" aria-label="Photography gallery moving left">
-          <div id="photo-track-primary" class="photo-track"></div>
-        </div>
-        <div class="photo-marquee photo-marquee-reverse" aria-label="Photography gallery moving right">
-          <div id="photo-track-secondary" class="photo-track photo-track-reverse"></div>
-        </div>
-      </section>
-
-      <section id="contact" class="content-section contact-section">
-        <div class="section-heading">
-          <h2>联系</h2>
-        </div>
-        <div class="contact-card">
-          <p class="contact-copy">
-            如果你在找系统、AI、工具或硬件软件协同方向的人，可以联系我。
-          </p>
-          <div class="contact-links">
-            <a href="mailto:zceeucx@outlook.com">zceeucx@outlook.com</a>
-            <a href="https://github.com/Sanssssssssssssssss" target="_blank" rel="noreferrer">GitHub</a>
-            <span class="contact-static">微信 137384659088</span>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <p>&copy; <span id="current-year"></span> Chang Xu</p>
-    </footer>
-  </div>
-
-  <script src="script.js?v=20260409-motion1"></script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chang Xu · Sans</title><meta name="description" content="Hardware, games, machine learning and photographs by Chang Xu."><meta name="theme-color" content="#0b0f13">
+<link rel="icon" href="assets/art/leica.webp"><link rel="alternate" type="application/rss+xml" href="feed.xml" title="Sans">
+<link rel="alternate" hreflang="zh" href="index.zh.html">
+<link rel="stylesheet" href="paper.css"><link rel="stylesheet" href="reading.css"><link rel="stylesheet" href="room.css"><link rel="stylesheet" href="journal.css"><link rel="stylesheet" href="print.css"><script defer src="app.js"></script><script defer src="room.js"></script><script defer src="vendor/plum.js"></script><script defer src="sea.js"></script><script defer src="vendor/folio-input.js"></script><script defer src="controller.js"></script></head>
+<body data-page="home" class="home"><svg class="defs" width="0" height="0" aria-hidden="true"><defs><symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 5v14m8-14v14"/></symbol><symbol id="i-start" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="currentColor"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol><symbol id="i-upRight" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol><symbol id="i-dark" viewBox="0 0 24 24"><path d="M21 14A9.35 9.35 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z"/></symbol><symbol id="i-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5m11-11L19 5"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol><symbol id="i-saved" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-rss" viewBox="0 0 24 24"><circle cx="5" cy="19" r="1.3" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></symbol><symbol id="i-github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.57.1.79-.25.79-.55v-2.15c-3.2.69-3.88-1.36-3.88-1.36-.53-1.34-1.28-1.69-1.28-1.69-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.24.73-1.52-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.44-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.15c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .7Z"/></symbol></defs></svg>
+<header class="mast wrap">
+<div class="signature"><a href="index.html" aria-label="Back to the room"><img alt="Sans" src="assets/art/sans.webp"></a><a class="by" href="index.html#about">Chang Xu</a></div>
+<nav aria-label="Browse"><a data-route="hardware" href="switch.html"><span>On the bench</span><span>Bench</span></a><a data-route="ai" href="prefix.html"><span>Machine dreams</span><span>Dreams</span></a><a data-route="games" href="museum.html"><span>One more turn</span><span>One more turn</span></a><a data-route="photos" href="photos.html"><span>Film roll</span><span>Film</span></a></nav>
+<div class="quick"><a class="language" lang="zh" href="index.zh.html" aria-label="切换为中文">中文</a><button type="button" data-cmd="search" title="Search notes /" aria-label="Search notes /" class=""><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-search"/></svg></button><button type="button" data-cmd="saved" title="Bookmarks" aria-label="Bookmarks" class=""><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-saved"/></svg></button><a href="https://github.com/Sanssssssssssssssss" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-github"/></svg></a></div></header>
+<main>
+<h1 class="sr">Chang Xu · Sans</h1>
+<section id="atelier" aria-label="The workbench after midnight">
+<div class="world">
+<picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/art/tall.webp"><img src="assets/art/tideline.webp" alt="A little golden computer and a sleeping cat at a workbench overlooking the bay." fetchpriority="high"></picture>
+<div class="beacon"></div><div class="glow"></div><a href="switch.html" class="spot hardware" aria-label="On the bench"><i></i></a><a href="prefix.html" class="spot ai" aria-label="Machine dreams"><i></i></a><a href="museum.html" class="spot games" aria-label="One more turn"><i></i></a><a href="photos.html" class="spot photos" aria-label="Film roll"><i></i></a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<button type="button" data-cmd="whale" title="Set the whale free" aria-label="Set the whale free" class="spot terminal"><canvas id="water" aria-hidden="true"></canvas></button>
+<a class="spot robot" href="#about" aria-label="Meet Chang"></a>
+<button type="button" data-cmd="drawer" title="The key under the cat’s paw" aria-label="The key under the cat’s paw" class="spot key"><i></i></button>
+<a class="spot notes" href="bindery.html" aria-label="Manga Loader · Find chapter ten"><i></i></a>
+<button type="button" data-cmd="lamp" title="Dim the desk lamp" aria-label="Dim the desk lamp" class="spot lamp"><i></i></button>
+<button type="button" data-cmd="music" title="Music on the circuit board" aria-label="Music on the circuit board" class="spot board"><i></i></button>
+<a href="cartlane.html" class="spot gbc" aria-label="Analogue Pocket · Chinese core menu"><i></i></a>
+<a href="museum.html" class="television"><img alt="Pixel Museum" src="assets/museum/small.webp"></a>
+<button type="button" data-cmd="tune" title="Change channel" aria-label="Change channel" class="spot dial"><i></i></button>
+<div class="line"><a href="#about" aria-label="Chang Xu"><img src="assets/chang.jpg" alt="Chang Xu"></a></div>
+</div>
+<a class="descend" href="#about" aria-label="About Chang"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-right"/></svg></a>
+<button type="button" data-cmd="pause" title="Pause the TV" aria-label="Pause the TV" class="power"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-pause"/></svg></button>
+</section>
+<section id="about" class="folio">
+<figure class="author"><svg viewBox="0 0 86 72" class="sketch flash" aria-hidden="true"><path d="M4 46Q9 28 29 7M21 54Q31 40 64 22M33 67Q62 51 81 53"/></svg><a class="zoom" href="assets/chang.jpg"><img src="assets/chang.jpg" alt="Chang Xu with a fox mask"></a><figcaption>Chang Xu <img src="assets/art/sans.webp" alt="Sans"></figcaption></figure>
+<div class="letter">
+<button class="wave" aria-label="Wave back"><span class="buddy hello" data-motion="hello" aria-hidden="true"><i></i></span></button>
+<h2>Hi, I’m <em>Chang</em><svg viewBox="0 0 250 44" class="sketch swash" aria-hidden="true"><path d="M4 26Q80 -2 231 13Q236 14 242 19C195 7 51 23 36 36Q117 16 179 24"/></svg></h2>
+<p>I go by Sans. I build hardware and software, and I have a soft spot for little screens.</p>
+<p>Sometimes that means following <a href="pixel.html">one pixel</a> from a camera sensor through an FPGA. Sometimes it means spending an evening getting <a href="jingy.html">a blink</a> to feel right on a handheld.</p>
+<p>I work on imaging, automation and local AI. When I leave the desk, <a href="photos.html">the camera comes along</a>.</p>
+<div class="postmark"><a href="mailto:zceeucx@outlook.com">Write to me <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-upRight"/></svg></a><a href="https://github.com/Sanssssssssssssssss">GitHub <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-upRight"/></svg></a><a href="feed.xml">RSS <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-rss"/></svg></a></div>
+</div></section>
+<div class="fieldroll folio"><button class="print" data-print="2" aria-label="View photograph 28"><img loading="lazy" src="assets/photos/28.jpg" alt="" width="1080" height="1354"><span>03</span></button><button class="print" data-print="14" aria-label="View photograph 12"><img loading="lazy" src="assets/photos/12.jpg" alt="" width="1080" height="1623"><span>15</span></button><button class="print" data-print="0" aria-label="View photograph 11"><img loading="lazy" src="assets/photos/11.jpg" alt="" width="1080" height="1620"><span>01</span></button><a href="photos.html">Film roll <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-right"/></svg></a></div>
+<section class="paths folio" id="selected-work">
+<h2>One thing <em>led to another.</em></h2>
+<p>Imagine loading a save in a lighthouse and forgetting why you went there. That’s the example I use for <a href="museum.html">Pixel Museum</a>. I wanted the same thing from <a href="bindery.html">my manga reader</a>. Just put me back where I left off.</p>
+<p>JIngy takes <a href="jingy.html">236 ms to blink</a>. On my laptop, <a href="prefix.html">the first word</a> can arrive while her eyes are still closing. Change the prompt and she has time to blink twice.</p>
+<p>And if a picture loses one row on its way to the screen, <a href="udp.html">where does the next one go?</a></p>
+<button data-cmd="search">All 15 notes <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-right"/></svg></button></section></main>
+<footer class="wrap"><div class="footline"><a href="index.html#about">© Chang Xu</a><a href="https://github.com/Sanssssssssssssssss">GitHub <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-upRight"/></svg></a><a href="mailto:zceeucx@outlook.com">Email</a><a href="feed.xml">RSS <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-rss"/></svg></a><button type="button" data-cmd="up" title="Back to top" aria-label="Back to top" class=""><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-up"/></svg></button></div></footer>
+<dialog id="overlay" aria-labelledby="dlgtitle"><div class="pophead"><strong id="dlgtitle"></strong><button type="button" data-cmd="close" title="Close" aria-label="Close" class=""><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div><div id="panel"></div></dialog>
+<div role="status" id="toast"></div>
+<script type="application/json" id="posts">[{"id": "museum", "topic": "games", "name": "Pixel Museum", "title": "My save file forgot the plan", "description": "A note on the third floor of a lighthouse.", "repo": "pixel-museum", "canonical": "https://github.com/Sanssssssssssssssss/pixel-museum", "source": "https://github.com/Sanssssssssssssssss/pixel-museum/blob/39f4db85ba0485bb21b6f030c8ada0a073129a7d/docs/guide.md", "mark": "museum/mark.svg", "hero": "museum/museum-at-night.webp"}, {"id": "jingy", "topic": "games", "name": "JIngy", "title": "A blink in 236 milliseconds", "description": "The awkward moment when a character opens her eyes and looks at somebody else.", "repo": "JIngy-AI-Game-Companion", "canonical": "https://github.com/Sanssssssssssssssss/JIngy-AI-Game-Companion", "source": "https://github.com/Sanssssssssssssssss/JIngy-AI-Game-Companion/blob/6c9a71a3d43d17a5b82ec1009cc6c1d60358f094/docs/art.md", "mark": "jingy/mark.svg", "hero": "jingy/one-heart.webp"}, {"id": "switch", "topic": "hardware", "name": "Native EDA", "title": "Who let the last beat go?", "description": "A packet can leave a FIFO and still be waiting at the output.", "repo": "native-eda-agent", "canonical": "https://github.com/Sanssssssssssssssss/native-eda-agent", "source": "https://github.com/Sanssssssssssssssss/native-eda-agent/blob/903dfeb852a32dd6b33604c14e32ace80d12d2db/docs/rtl-repair-2026-10-27.md", "mark": "switch/mark.svg", "hero": "switch/timing-bridge.webp"}, {"id": "bindery", "topic": "games", "name": "Manga Loader", "title": "All I remember is chapter ten", "description": "Putting a chapter back on a page after splitting a book.", "repo": "manga-loader", "canonical": "https://github.com/Sanssssssssssssssss/manga-loader", "source": "https://github.com/Sanssssssssssssssss/manga-loader/blob/53ad775100c831ea01506b0159261333d6aff592/docs/verification.md", "mark": "bindery/mark.svg", "hero": "bindery/bookbinder.jpg"}, {"id": "prefix", "topic": "ai", "name": "vLLM Infra Lab", "title": "Waiting for the first word", "description": "Two stopwatches for the same language model.", "repo": "vllm-infra-lab", "canonical": "https://github.com/Sanssssssssssssssss/vllm-infra-lab", "source": "https://github.com/Sanssssssssssssssss/vllm-infra-lab/blob/f295e874505515f8d8730caf8c6d3d2b0ff8a535/reports/2026-05-09-vllm-awq-marlin-prefix-cache-blocks.md", "mark": "prefix/mark.svg", "hero": "prefix/inference.webp"}, {"id": "cartlane", "topic": "games", "name": "Cartridge Street", "title": "A cartridge shop in 128 pixels", "description": "A menu built out of the space for one box cover.", "repo": "analogue-pocket-menu-cn", "canonical": "https://github.com/Sanssssssssssssssss/analogue-pocket-menu-cn", "source": "https://github.com/Sanssssssssssssssss/analogue-pocket-menu-cn/blob/2f130b1efcdde1513d44e3cf1d11da723a59b1c7/docs/MACHINE-MENU.md", "mark": "cartlane/mark.svg", "hero": "cartlane/cartlane.webp"}, {"id": "odoo", "topic": "ai", "name": "ERP-agent", "title": "What happened to the other order?", "description": "An approval screen, a price and the line I almost missed.", "repo": "ERP-agent", "canonical": "https://github.com/Sanssssssssssssssss/ERP-agent", "source": "https://github.com/Sanssssssssssssssss/ERP-agent/blob/f5b1cf7a74bcf3ba4603a660cea5e4db0266a91c/docs/ui-integration-20261002.md", "mark": "odoo/mark.svg", "hero": "odoo/order-desk.webp"}, {"id": "brick", "topic": "games", "name": "TRIMUI Brick", "title": "Keep Saturday’s save", "description": "Putting the old border back on a TRIMUI Brick.", "repo": "trimui-brick-skill", "canonical": "https://github.com/Sanssssssssssssssss/trimui-brick-skill", "source": "https://github.com/Sanssssssssssssssss/trimui-brick-skill/blob/fe2624d465642ca6a29ebabb65a7cb4203a8dce2/skills/trimui-brick-setup/references/saves-and-rollback.md", "mark": "brick/mark.svg", "hero": "brick/pit-stop.webp"}, {"id": "coop", "topic": "games", "name": "DS3 GameHub Co-op", "title": "Same two players as last night", "description": "What changes when a co-op address changes?", "repo": "ds3-gamehub-coop", "canonical": "https://github.com/Sanssssssssssssssss/ds3-gamehub-coop", "source": "https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/39dcc9f0fd43680cf89ab3955c7a9dc98e8d1c07/docs/TROUBLESHOOTING.md", "mark": "", "hero": "art/coop.webp"}, {"id": "udp", "topic": "hardware", "name": "UDP Vision", "title": "The case of the missing row", "description": "One lost packet pulls half the picture out of place.", "repo": "UDP-High-Speed-Image-Receiver-Display-System", "canonical": "https://github.com/Sanssssssssssssssss/UDP-High-Speed-Image-Receiver-Display-System", "source": "https://github.com/Sanssssssssssssssss/UDP-High-Speed-Image-Receiver-Display-System/blob/09802a390f7db097ee5478de26bc80bad8ac7c75/docs/PROTOCOL.md", "mark": "udp/mark.svg", "hero": "udp/scanlines.webp"}, {"id": "annual", "topic": "ai", "name": "RagRag", "title": "One wrong character in an annual report", "description": "When a search engine ought to ask for help.", "repo": "RagRag", "canonical": "https://github.com/Sanssssssssssssssss/RagRag", "source": "https://github.com/Sanssssssssssssssss/RagRag/blob/aab2a525fe5c367520e111b02022c10a36151239/README.md", "mark": "annual/mark.svg", "hero": "annual/annual-reports.webp"}, {"id": "pixel", "topic": "hardware", "name": "OV6946", "title": "Following a pixel to the screen", "description": "Three resolutions, one camera pipeline.", "repo": "ov6946-fpga-image-preprocess-accel-pipeline", "canonical": "https://github.com/Sanssssssssssssssss/ov6946-fpga-image-preprocess-accel-pipeline", "source": "https://github.com/Sanssssssssssssssss/ov6946-fpga-image-preprocess-accel-pipeline/blob/cdc0a58af8abd4a877ceaed1b679f3f918b0d05f/docs/validation.md", "mark": "pixel/mark.svg", "hero": "pixel/sensor-pipeline.webp"}, {"id": "fold", "topic": "ai", "name": "Long Horizon", "title": "Yesterday’s line 42", "description": "How long should a coding agent trust an observation?", "repo": "long-horizon-coding-harness", "canonical": "https://github.com/Sanssssssssssssssss/long-horizon-coding-harness", "source": "https://github.com/Sanssssssssssssssss/long-horizon-coding-harness/blob/790dff763572dd40594dd8488b34fa68ae2ca8e5/docs/context-folding.md", "mark": "fold/mark.svg", "hero": "fold/context-folding.webp"}, {"id": "scope", "topic": "hardware", "name": "Keysight", "title": "An experiment without a scope", "description": "What can I prepare on the train to the lab?", "repo": "KeySight-Oscilloscope-Automation-Software", "canonical": "https://github.com/Sanssssssssssssssss/KeySight-Oscilloscope-Automation-Software", "source": "https://github.com/Sanssssssssssssssss/KeySight-Oscilloscope-Automation-Software/blob/07d35f5b12f75224147c2c4772e03fb7c4a7dda1/README.md", "mark": "scope/mark.svg", "hero": "scope/trigger.webp"}, {"id": "threads", "topic": "ai", "name": "OpenMP Cholesky", "title": "Sixteen more threads for 0.36 ms", "description": "The last two bars on a Cholesky benchmark.", "repo": "openmp-cholesky-factorization", "canonical": "https://github.com/Sanssssssssssssssss/openmp-cholesky-factorization", "source": "https://github.com/Sanssssssssssssssss/openmp-cholesky-factorization/blob/48e5344baf8061914befe7513dbedc22933c1458/history/results/cholesky_v4_parallel_opt/thread_scaling.csv", "mark": "threads/mark.svg", "hero": "threads/triangles.webp"}]</script>
+<script type="application/json" id="roll-order">[11, 16, 28, 20, 19, 26, 8, 5, 30, 7, 4, 3, 1, 2, 12, 17, 14, 24, 18, 27, 15, 13, 23, 25, 6, 21, 29, 10, 22, 9]</script></body></html>

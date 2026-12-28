@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 108" width="432" height="108" role="img" aria-labelledby="name">
+<title id="name">vLLM Infra Lab</title>
+<defs>
+<linearGradient id="metal" x2=".7" y2="1"><stop stop-color="#ffc797"/><stop offset=".42" stop-color="#e18862"/><stop offset="1" stop-color="#86433e"/></linearGradient>
+<linearGradient id="fin"><stop stop-color="#584f8e"/><stop offset=".55" stop-color="#b4aafc"/><stop offset="1" stop-color="#43345c"/></linearGradient>
+<linearGradient id="uv" x2="0" y2="1"><stop stop-color="#8351ce"/><stop offset="1" stop-color="#483787"/></linearGradient>
+</defs>
+<g transform="translate(51 54)">
+<circle r="43" fill="url(#metal)" stroke="#ffdac2" stroke-width="3"/>
+<circle r="37" fill="#1a1735" stroke="#5e3546" stroke-width="2"/>
+<path transform="rotate(0)" fill="url(#fin)" d="M-4-12Q-1-26 12-32L18-29Q4-24 0-12Z"/>
+<path transform="rotate(20)" fill="url(#fin)" d="M-4-12Q-1-26 12-32L18-29Q4-24 0-12Z"/>
+<path transform="rotate(40)" fill="url(#fin)" d="M-4-12Q-1-26 12-32L18-29Q4-24 0-12Z"/>
+<path transform="rotate(60)" fill="url(#fin)" d="M-4-12Q-1-26 12-32L18-29Q4-24 0-12Z"/>
+<path transform="rotate(80)" fill="url(#fin)" d="M-4-12Q-1-26 12-32L18-29Q4-24 0-12Z"/>
+<path transform="rotate(100)" fill="url(#fin)" d="M-4-12Q-1-26 12-32L18-29Q4-24 0-12Z"/>
+<path transform="rotate(120)" fill="url(#fin)" d="M-4-12Q-1-26 12-32L18-29Q4-24 0-12Z"/>
+<path transform="rotate(140)" fill="url(#fin)" d="M-4-12Q-1-26 12-32L18-29Q4-24 0-12Z"/>
+<path transform="rotate(160)" fill="url(#fin)" d="M-4-12Q-1-26 12-32L18-29Q4-24 0-12Z"/>
+<path transform="rotate(180)" fill="url(#fin)" d="M-4-12Q-1-26 12-32L18-29Q4-24 0-12Z"/>
+<path transform="rotate(200)" fill="url(#fin)" d="M-4-12Q-1-26 12-32L18-29Q4-24 0-12Z"/>
+<path transform="rotate(220)" fill="url(#fin)" d="M-4-12Q-1-26 12-32L18-29Q4-24 0-12Z"/>
+<path transform="rotate(240)" fill="url(#fin)" d="M-4-12Q-1-26 12-32L18-29Q4-24 0-12Z"/>
+<path transform="rotate(260)" fill="url(#fin)" d="M-4-12Q-1-26 12-32L18-29Q4-24 0-12Z"/>
+<path transform="rotate(280)" fill="url(#fin)" d="M-4-12Q-1-26 12-32L18-29Q4-24 0-12Z"/>
+<path transform="rotate(300)" fill="url(#fin)" d="M-4-12Q-1-26 12-32L18-29Q4-24 0-12Z"/>
+<path transform="rotate(320)" fill="url(#fin)" d="M-4-12Q-1-26 12-32L18-29Q4-24 0-12Z"/>
+<path transform="rotate(340)" fill="url(#fin)" d="M-4-12Q-1-26 12-32L18-29Q4-24 0-12Z"/>
+<circle r="12" fill="url(#metal)"/><circle r="8" fill="#212340"/>
+</g><g stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M104 36L119 76H126L141 36 M157 24V76H190 M208 24V76H241 M260 76V24L282 54 304 24V76" stroke="#eeeaff" stroke-width="20"/>
+<path d="M104 36L119 76H126L141 36 M157 24V76H190 M208 24V76H241 M260 76V24L282 54 304 24V76" stroke="#291540" stroke-width="15"/>
+<path d="M104 36L119 76H126L141 36 M157 24V76H190 M208 24V76H241 M260 76V24L282 54 304 24V76" stroke="url(#uv)" stroke-width="11"/>
+<path d="M85 94H281Q301 94 311 85L320 76" stroke="#cc735e" stroke-width="4"/>
+<path d="M421 16H327Q309 16 300 6" stroke="#d28464" stroke-width="4"/></g>
+<g transform="translate(329 28) scale(.71 .64)" stroke-linejoin="round" stroke-linecap="square" fill="none">
+<g stroke="#fff2da" stroke-width="10.6"><path transform="translate(0 0)" d="M2 0V32"/>
+<path transform="translate(14 0)" d="M0 32V0L22 32V0"/>
+<path transform="translate(45 0)" d="M0 32V0H20M0 15H16"/>
+<path transform="translate(74 0)" d="M0 32V0H16L21 5V12L16 17H0M10 17L21 32"/>
+<path transform="translate(104 0)" d="M0 32L9 0H13L22 32M4 21H18"/>
+</g>
+<g stroke="#643e88" stroke-width="6.8"><path transform="translate(0 0)" d="M2 0V32"/>
+<path transform="translate(14 0)" d="M0 32V0L22 32V0"/>
+<path transform="translate(45 0)" d="M0 32V0H20M0 15H16"/>
+<path transform="translate(74 0)" d="M0 32V0H16L21 5V12L16 17H0M10 17L21 32"/>
+<path transform="translate(104 0)" d="M0 32L9 0H13L22 32M4 21H18"/>
+</g></g><g transform="translate(329 63) scale(1.21 .64)" stroke-linejoin="round" stroke-linecap="square" fill="none">
+<g stroke="#fff2da" stroke-width="10.6"><path transform="translate(0 0)" d="M1 0V32H17"/>
+<path transform="translate(26 0)" d="M0 32L9 0H13L22 32M4 21H18"/>
+<path transform="translate(57 0)" d="M0 32V0H15L19 4V12L15 16H0M15 16L20 20V28L16 32H0"/>
+</g>
+<g stroke="#14547a" stroke-width="6.8"><path transform="translate(0 0)" d="M1 0V32H17"/>
+<path transform="translate(26 0)" d="M0 32L9 0H13L22 32M4 21H18"/>
+<path transform="translate(57 0)" d="M0 32V0H15L19 4V12L15 16H0M15 16L20 20V28L16 32H0"/>
+</g></g><path fill="#ca63eb" d="M96 16h10v10H96zM110 16h10v10h-10z"/>
+<path fill="#5bbdef" d="M124 16h10v10h-10zM138 16h10v10h-10z"/>
+</svg>

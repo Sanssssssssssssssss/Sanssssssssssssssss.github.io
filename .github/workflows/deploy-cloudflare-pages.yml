@@ -22,8 +22,8 @@ jobs:
         run: |
           rm -rf dist-cloudflare
           mkdir -p dist-cloudflare
-          cp index.html project.html styles.css script.js dist-cloudflare/
-          cp -R assets dist-cloudflare/
+          cp -- *.html *.css *.js feed.xml dist-cloudflare/
+          cp -R assets vendor dist-cloudflare/
 
       - name: Publish to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
