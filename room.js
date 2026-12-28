@@ -35,6 +35,7 @@ function prints(){
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-cmd]')
  switch(b?.dataset.cmd){
+  case 'rocket':openRocket();break
   case 'drawer':openDrawer();break
   case 'music':soundSwitch();break
   case 'tune':setChannel(channel+1);break
@@ -61,6 +62,7 @@ const layouts=[
    [1522,54,55,75,'M1522.3 70 L1539.5 64.8 L1540.8 68 L1549 66 L1549 61.5 L1572.1 54.5 L1576 114 L1526 127.9Z',-3.6,-16]
   ],
   outlines:{
+   rocket:'M602 148 Q603 151 590 158 Q579 165 564 168 Q566 186 553 189 L551 174 L557 173 L557 169 Q543 171 534 170 L532 174 L530 168 L527 167 Q517 174 506 174 Q508 169 519 162 Q512 161 515 156 Q506 155 498 150 Q501 144 524 149 Q528 145 536 142 L534 132 Q537 129 542 130 L550 138 Q564 134 579 138 Q596 141 602 148Z',
    board:'M257 704 L258 672 L251 656 L256 654 L263 655 L264 645 L275 640 L286 644 L314 638 L319 642 L388 627 L414 642 L411 652 L466 640 L511 641 L520 653 L520 664 L532 671 L492 685 L472 697 L418 705 L372 720 L355 732 L355 743 L321 749 L301 739 L297 722 L257 705 Z',
    hardware:'M100 436 Q96 431 96 414 L96 316 Q95 293 104 293 L123 292 Q205 295 274 303 Q284 304 284 315 L286 427 Q286 435 277 436 L213 440 L200 440 L170 442 L154 443 L113 444 Q98 444 99 433',
    ai:'M420 543 Q413 541 417 509 L422 460 Q426 424 432 419 Q439 413 476 411 Q534 410 610 409.5 Q621 410 623 419 L634 535 Q635 542 626 544 L623 544 L633 544 Q638 545 645 552 Q628 550 616 563 Q610 572 619 574 L637 579 L647 585 Q626 586 626 608 L539 622 Q532 623 525 619 L458 599 L457 580 Q467 555 439 558 L438 550 Q436 545 415 544',
@@ -88,6 +90,7 @@ const layouts=[
    [877,239,49,74,'M877.5 256 L889 252.1 L889.6 254.6 L899 252 L899 248.2 L921 239.8 L925.6 299 L882.8 311.8Z',-4.7,-18]
   ],
   outlines:{
+   rocket:'M376 320 Q379 322 372 329 Q360 341 340 346 Q341 364 329 366 L326 350 L332 349 L332 347 Q318 350 309 349 L306 354 L304 348 L302 347 Q291 356 280 356 Q284 350 293 344 Q288 343 290 337 L271 332 Q272 325 297 329 Q302 324 310 321 L306 310 Q310 307 315 308 L323 315 Q351 307 376 320Z',
    board:'M132 1098 L128 1070 L140 1066 L140 1058 L166 1050 L186 1058 L190 1039 L267 1011 L290 1022 L290 1040 L361 1013 L405 1028 L417 1049 L358 1077 L308 1091 L273 1103 L213 1132 L210 1148 L181 1135 L149 1116 L144 1099 Z',
    hardware:'M54 733 Q47 728 47 709 L45 604 Q45 590 57 590 L66 590 Q138 590 210 593 Q216 594 217 604 L221 710 Q221 720 214 720 L74 736 Q49 737 52 730',
    ai:'M164 900 L159 889 L162 825 L172 745 Q172 734 182 733 Q204 725 273 724 L345 723 Q356 723 356 735 L370 852 Q371 860 361 860 L369 861 L381 873 Q358 869 338 891 Q333 901 360 911 L383 920 Q339 925 342 952 L283 966 L234 950 L232 930 L214 918 L211 903 L167 900',
@@ -203,6 +206,16 @@ const layouts=[
  window.addEventListener('pagehide',()=>select(null))
  portrait.addEventListener('change',fit);fit()
 })()
+
+function openRocket(){
+ const alt=tr('Rocket Raccoon winks and holds the little tin rocket. Thanos gives him bunny ears with the Infinity Gauntlet.','火箭浣熊捧着窗边那枚铁皮火箭，眨着眼。灭霸悄悄用无限手套在他脑后比了个耶。')
+ modal(tr('A snapshot from orbit','一张太空合照'),
+  '<div class="keepsake snapshot"><figure>'+
+   '<img src="assets/art/one-snap.svg" width="1000" height="764" alt="'+alt+'">'+
+   '<figcaption>'+tr('One snap. Everyone’s still here.','咔嚓一声，谁也没消失。')+
+    '<svg viewBox="0 0 80 50" aria-hidden="true"><path d="M8 32C9 10 23 9 29 24C38 6 55 11 50 24Q46 34 24 43Q17 33 11 28M59 10l5-7M62 18l12-5M61 25l8 2"/></svg>'+
+   '</figcaption></figure></div>')
+}
 
 // A postcard from the desk. Links are reachable only when the card is face down.
 function openDrawer(){
