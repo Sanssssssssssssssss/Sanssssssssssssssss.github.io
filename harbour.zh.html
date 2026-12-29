@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091014">
+<title>灯火湾 · Sans</title>
+<link rel="icon" href="assets/art/lantern-bay.webp">
+<link rel="stylesheet" href="harbour.css">
+<script defer src="vendor/bay-touch.js"></script>
+<script defer src="vendor/folio-input.js"></script>
+<script defer src="bay-engine.js"></script>
+<script defer src="bay-pixels.js"></script>
+<script defer src="harbour.js"></script>
+</head>
+<body class="cold">
+<header>
+<a class="return" href="index.zh.html#player-two">← 二号玩家</a>
+<div><button id="again" title="重看插卡开机" aria-label="重看插卡开机">↻</button><button id="zoom" aria-pressed="false" title="放大屏幕">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg>
+放大</button>
+<button class="scores">成绩榜 ↗</button></div>
+</header>
+<main>
+<h1 class="hidden">Lantern Bay · 灯火湾</h1>
+<button class="cart" aria-label="重看开机动画">
+<img src="assets/art/lantern-bay.webp" alt="Lantern Bay" width="1199" height="1312">
+<span>再插一次 <svg viewBox="0 0 62 43" aria-hidden="true"><path d="M2 35Q55 47 50 3M39 16L50 3L59 18"/></svg></span>
+</button>
+<div class="console">
+<div class="bootCart" aria-hidden="true"><img src="assets/art/lantern-bay.webp" alt="" width="1199" height="1312"></div>
+<div class="slot" aria-hidden="true"></div><i class="switch"></i>
+<img class="shell" fetchpriority="high" src="assets/art/emerald.webp" alt="" width="982" height="1602">
+<i class="power"></i>
+<canvas width="160" height="144" tabindex="0" aria-label="灯火湾。点击开始，左右拖动，轻点旋转，下滑直落。"></canvas>
+<button class="key left" data-key="left" title="左移" aria-label="左移"></button><button class="key right" data-key="right" title="右移" aria-label="右移"></button><button class="key up" data-key="up" title="旋转" aria-label="旋转"></button><button class="key down" data-key="down" title="加速下降" aria-label="加速下降"></button><button class="key a" data-key="a" title="A · 旋转" aria-label="A · 旋转"></button><button class="key b" data-key="b" title="B · 直接落下" aria-label="B · 直接落下"></button><button class="key select" data-key="select" title="Select · 成绩榜" aria-label="Select · 成绩榜"></button><button class="key start" data-key="start" title="Start · 暂停或继续" aria-label="Start · 暂停或继续"></button>
+<button id="cat" aria-label="摸摸猫" tabindex="-1"></button><i id="heart" aria-hidden="true">♥</i>
+</div>
+<div class="record">
+<div class="tape"></div>
+<span class="seal" aria-hidden="true">✦</span>
+<div class="stub">本机纪录</div>
+<strong id="best">00000</strong>
+<button class="scores">全站成绩榜 ↗</button>
+</div>
+<div class="playbar"><button id="begin">按下开始</button><button class="help">操作说明</button></div>
+<div class="hidden" id="live" role="status"></div>
+</main>
+<dialog id="guide" aria-labelledby="how">
+<form method="dialog"><button aria-label="关闭">×</button></form>
+<h2 id="how">灯火湾</h2>
+<p>往灯塔下卸货。填满一行，或者让三盏金灯上下左右相连，就能消除。箱子落下来还能接着连消。</p>
+<div class="keyline"><b>← →　↓</b><span>移动 · 加速下降</span></div>
+<div class="keyline"><b>A　↑</b><span>旋转</span></div>
+<div class="keyline"><b>B　Space</b><span>直接落下</span></div>
+<div class="keyline"><b>Start　↵</b><span>开始 · 暂停</span></div>
+<div class="keyline"><b>Select</b><span>成绩榜与回放</span></div>
+<p>在屏幕上左右拖动，轻点旋转，下滑直落。按 F 切换全屏。</p>
+<p class="small">每组货物 5 分，每行 100 分，连灯时每盏 30 分。消除分数乘以连锁层数。送完 40 组再加 300 分。</p>
+</dialog>
+<dialog id="board" aria-labelledby="rank">
+<form method="dialog"><button aria-label="关闭">×</button></form>
+<h2 id="rank">成绩榜</h2>
+<div class="personal"><span>本机最高 <strong id="record"></strong></span><button id="watchMine">回放 ▷</button></div>
+<div id="submit">
+<p class="small">复制最佳对局码，到 GitHub 成绩帖评论，单独贴一行。用户名、分数和回放都会公开。</p>
+<button id="copy">复制对局码</button>
+<textarea id="slip" rows="3" readonly hidden aria-label="对局码"></textarea>
+</div>
+<a href="https://github.com/Sanssssssssssssssss/Sanssssssssssssssss.github.io/issues/1" id="issue" target="_blank" rel="noopener noreferrer">GitHub 成绩帖 ↗</a>
+<div class="top"><strong>全站榜</strong><button id="refresh">刷新 ↻</button></div>
+<p class="small" id="net" role="status"></p>
+<ol id="leaders"></ol>
+<p id="notice" class="small"></p>
+</dialog>
+</body></html>

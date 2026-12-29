@@ -7,7 +7,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)'), small=matchMedia('(
 const el=(tag,cls='',content='')=>{let n=document.createElement(tag);n.className=cls;n.textContent=content;return n};
 const ic=s=>'<svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-'+s+'"/></svg>';
 const art=n=>'<i class="art a'+n+'" aria-hidden="true"></i>';
-const num=n=>String(n).padStart(2,'0'), wrap=(n,len)=>(n%len+len)%len;
+const wrap=(n,len)=>(n%len+len)%len;
 function get(k,d){try{return JSON.parse(localStorage.getItem('sans-'+k)??'null')??d}catch{return d}}
 function save(k,v){try{localStorage.setItem('sans-'+k,JSON.stringify(v));return true}catch{return false}}
 function enter(n,x=12,y=0,ms=460){
@@ -34,7 +34,7 @@ function play(n,blink=false,manual=false){
  if(!n||n.running||(!manual&&reduce.matches)||document.hidden||!n.isConnected)return;
  n.running=true;const cycle=cycles[n.dataset.motion],frames=blink?[0,1,2,1,0]:cycle[3],ms=blink?[32,45,80,65,0]:cycle[4];
  let i=0;
- function step(){if(i>=frames.length||(!manual&&reduce.matches)||!n.isConnected){frame(n,0);n.running=false;return}
+ function step(){if(i>=frames.length||document.hidden||(!manual&&(reduce.matches||n.offscreen))||!n.isConnected){frame(n,0);n.running=false;return}
  frame(n,frames[i]);setTimeout(step,ms[i++])}
  step()
 }
@@ -42,8 +42,20 @@ function wire(n){
  frame(n,0);
  const parent=n.closest('a,button')||n;
  for(let key of ['pointerenter','focus','pointerdown'])parent.addEventListener(key,()=>play(n));
- const watch=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){play(n);watch.disconnect()}});
+ let visible=false,timer=0
+ function idle(){
+   clearTimeout(timer)
+   if(!visible||document.hidden||reduce.matches||!n.isConnected)return
+   play(n)
+   const gap={hello:5100,play:3800,tester:5200,code:4600,book:6200}[n.dataset.motion]
+   timer=setTimeout(idle,gap+Math.random()*1250)
+ }
+ const watch=new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting;n.offscreen=!visible;idle()
+ },{threshold:.22})
  watch.observe(n)
+ document.addEventListener('visibilitychange',idle)
+ reduce.addEventListener('change',idle)
 }
 all('.buddy').forEach(wire);
 all('.wave').forEach(b=>b.onclick=()=>play($('.buddy',b),false,true))
@@ -107,7 +119,7 @@ function lightbox(i){
    modal('', '<div class="photoBig"></div><div class="views"><button data-cmd="lightPrev" aria-label="'+tr("Previous","上一张")+'">'+ic('left')+'</button><button data-cmd="lightNext" aria-label="'+tr("Next","下一张")+'">'+ic('right')+'</button></div>',true);
    swipe($('.photoBig'),step=>lightbox(lightIndex+step))
  }
- $('#dlgtitle').textContent=num(lightIndex+1)+' / 30';
+ $('#dlgtitle').textContent=im.alt;
  $('.photoBig').replaceChildren(im);enter(im,0,5,230)
 }
 function activeTopic(key){
@@ -125,7 +137,21 @@ document.addEventListener('click',e=>{
  if(e.target.closest('.snap')){lightbox(Math.floor(Math.random()*photoOrder.length));return}
  const zoom=e.target.closest('a.zoom')
  if(zoom){
-   e.preventDefault();light=false;const pic=$('img',zoom);modal(pic.alt,'',true);let image=el('img');image.src=zoom.href;image.alt=pic.alt;panel.append(image);return
+   e.preventDefault();light=false;const pic=$('img',zoom);modal(pic.alt,'',true);let image=el('img');image.src=zoom.href;image.alt=pic.alt
+   if(zoom.closest('figure.plate, #panorama, .hall, #outfits, .mri-study, #ctviews, #roi')||zoom.href.includes('museum-posters')){
+     const detail=el('button','inspect')
+     detail.setAttribute('aria-label',tr('Toggle full resolution','切换原始尺寸'))
+     detail.setAttribute('aria-pressed','false')
+     detail.onclick=e=>{
+       const big=detail.getAttribute('aria-pressed')==='true',box=image.getBoundingClientRect()
+       const x=e.detail?(e.clientX-box.x)/box.width:.5,y=e.detail?(e.clientY-box.y)/box.height:.5
+       detail.setAttribute('aria-pressed',String(!big))
+       detail.scrollLeft=big?0:image.width*x-detail.clientWidth/2
+       detail.scrollTop=big?0:image.height*y-detail.clientHeight/2
+     }
+     detail.append(image);panel.append(detail)
+   }else panel.append(image)
+   return
  }
  const target=e.target.closest('button');if(!target)return;
 
@@ -152,7 +178,11 @@ document.addEventListener('keydown',e=>{
    if(d||e.key==='Escape')roomKey(e,d)
  }
 })
-all('.print img').forEach(pic=>{pic.alt=captions[photoOrder[+pic.parentElement.dataset.print]-1]})
+all('.print img').forEach(pic=>{
+ const button=pic.closest('[data-print]')
+ pic.alt=captions[photoOrder[+button.dataset.print]-1]
+ button.setAttribute('aria-label',tr('View ','放大查看')+pic.alt)
+})
 $('.language').addEventListener('click',e=>{if(location.hash)e.currentTarget.hash=location.hash})
 if(!home&&location.hash==='#selected-work')library()
 if(home){

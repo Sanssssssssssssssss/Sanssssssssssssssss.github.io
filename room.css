@@ -206,3 +206,30 @@ html:has(.home){background:#040406}
 @media(prefers-reduced-motion:no-preference){.tapeLink:is(:hover,:focus-visible) .cassette{rotate:-2deg;translate:0 -5px}}
 @media(prefers-reduced-motion:reduce){.tapes .cassette{transition:none}}
 .cassette i{position:absolute;top:44%;left:16%;width:68%;height:21%;border-radius:14px;background:radial-gradient(circle at 13% 50%,#202325 4px,#e4d5ad 4.8px 8px,transparent 8.6px),radial-gradient(circle at 87% 50%,#202325 4px,#e4d5ad 4.8px 8px,transparent 8.6px),#0b1016}
+/* Match the controller in the 1710 x 570 drawer, independent of the postcard border. */
+.pictureFace{text-align:center}
+.padPicture{position:relative}
+.padPicture img{width:100%}
+.turnPhoto{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.takePad{position:absolute;left:53.5673%;top:36.6667%;width:20.7018%;height:39.6491%;display:block;z-index:2;cursor:pointer;touch-action:manipulation;isolation:isolate}
+.takePad svg{width:100%;height:100%;overflow:visible;pointer-events:none}
+.padWire{stroke:#fff9b5;stroke-width:6;opacity:0;filter:drop-shadow(0 0 9px #ffbb2d);transition:opacity 180ms}
+.padLights ellipse{fill:#81ffe3;opacity:.12;filter:drop-shadow(0 0 12px #98ffe7)}
+.padStar{fill:#fff1ad;transform-origin:1170px 240px;transform-box:view-box;filter:drop-shadow(0 0 7px #ffc454)}
+.takePad:is(:hover,:focus-visible,.starting) .padWire{opacity:1}
+.takePad:is(:hover,:focus-visible) .padLights ellipse{opacity:.75}
+.takePad:focus-visible{outline:2px dashed var(--cream);outline-offset:3px;border-radius:24%}
+@media(prefers-reduced-motion:no-preference){
+ .takePad .padStar{transform-origin:71% 16%;animation:firefly 3s ease-in-out infinite}
+ .takePad:not(:hover):not(.starting) .padLights ellipse{animation:pingPad 4.6s ease-in-out infinite}
+ .takePad:not(:hover):not(.starting) .padLights ellipse+ellipse{animation-delay:.22s}
+ .takePad.starting .padStar{animation:catchPad .44s ease-out both}
+ .takePad.starting .padLights ellipse{animation:tapPad .35s ease-out both}
+ .takePad.starting .padLights ellipse+ellipse{animation-delay:.09s}
+ .takePad.starting .padWire{animation:lightPad .44s ease-out both}
+}
+@keyframes firefly{0%,65%,100%{opacity:.32;transform:scale(.52)}78%{opacity:1;transform:scale(1.08)}}
+@keyframes pingPad{0%,60%,79%,100%{opacity:.06}70%{opacity:.72}}
+@keyframes tapPad{0%{opacity:.1}40%{opacity:1;fill:#feffe0}100%{opacity:.7}}
+@keyframes catchPad{0%{opacity:1}100%{transform:translateY(-34px) scale(1.7) rotate(15deg);opacity:0}}
+@keyframes lightPad{from{opacity:1;stroke-width:2}to{opacity:.3;stroke-width:13;filter:drop-shadow(0 0 30px #ffe074)}}

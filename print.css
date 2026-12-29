@@ -27,20 +27,17 @@
 .opening>.print:nth-child(3){width:22.2%;left:75.6%;top:24cqw;rotate:8deg;padding:.54cqw;background:#e9e3d6}
 .opening>.print:nth-child(1):before,.opening>.print:nth-child(3):before{content:"";z-index:1;position:absolute;inset:-1.2cqw 35% auto 31%;height:2.6cqw;background:#d2c399a1;clip-path:polygon(0 0,100% 4%,98% 38%,100% 69%,97% 100%,1% 98%,3% 70%,0 58%,2% 31%);rotate:-6deg}
 .opening>.print:nth-child(3):before{inset:0 53% auto 0;rotate:-37deg;translate:-20% 70%;background:#dfad67b0}
-.opening .print span{display:none}
-.opening small{position:absolute;right:0;top:4cqw;font:14px var(--mono);letter-spacing:.09em;color:#cabfae}
+
 .shoot{position:absolute;top:42.4cqw;left:2cqw;width:25%}
 .shoot img{width:51%;rotate:-9deg}
 .shoot span{position:absolute;left:51%;top:22%;rotate:-7deg;font:600 3.05cqw/1 var(--hand);width:max-content;color:#fff0d0}
 .shoot .arrow{left:60%;top:47%;color:#e2b979;width:45%}
 .triad,.sequence .prints{display:grid;align-items:center;gap:7cqw 4cqw;grid-template-columns:repeat(12,minmax(0,1fr))}
-.editions .print span{font-size:12px;left:auto;right:0;top:calc(100% + 8px)}
 .triad{margin-top:4cqw}
 .triad .print:nth-child(1){grid-column:1/5}.triad .print:nth-child(2){grid-column:5/10}.triad .print:nth-child(3){grid-column:10/13}
 .sequence{margin:11cqw auto}
 .sequence h2{display:flex;align-items:baseline;gap:1.8cqw;position:relative;font:400 7.7cqw/.98 Shrikhand,var(--story);letter-spacing:-.065em;color:var(--cream);margin:0 0 6cqw}
 .sequence h2:after{display:none}
-.sequence h2 span{font:500 3.5cqw var(--hand);color:var(--accent);letter-spacing:-.03em;rotate:-7deg}
 .sequence h2 .flash{color:var(--accent);width:5%;top:-30%;right:-6%}
 .sequence:nth-child(odd) .prints{direction:ltr}
 .editions .set1 .print:nth-child(1){grid-column:1/5}.editions .set1 .print:nth-child(2){grid-column:5/13}
@@ -99,7 +96,6 @@
 :lang(zh) .entry h1{font:650 clamp(35px,3.5vw,55px)/1.27 var(--story)}
 @media(max-width:1120px){
  .letter .wave{position:static;display:block;margin:0 0 12px}
- .opening small{font-size:11px}
 }
 @media(max-width:880px){
  .entry h1,.games .entry h1{font-size:clamp(34px,5.3vw,49px)}
@@ -110,7 +106,6 @@
  .folioNumber{bottom:-26%;right:5%}
  .entry h1,.games .entry h1,:lang(zh) .entry h1{font-size:clamp(33px,9.4vw,50px);letter-spacing:-.02em}
  :lang(zh) .entry h1{font-size:clamp(30px,7vw,41px)}
- .opening small{display:none}
  .letter .wave{position:absolute;top:-2.8em;right:-2%}
  .letter h2{font-size:clamp(35px,9vw,51px)}
  .paths h2{font-size:clamp(34px,8.6vw,47px)}
@@ -131,10 +126,9 @@
  .shoot img{width:46%}.shoot span{font-size:6.4cqw;top:25%;left:46%}
  .shoot .arrow{width:35%;left:62%;top:59%}
  .sequence{margin:17cqw 0}.sequence h2{font-size:11cqw;margin-bottom:8cqw}
- .sequence h2 span{font-size:6cqw}.sequence.set2{margin-bottom:10cqw}
+ .sequence.set2{margin-bottom:10cqw}
  .set3 h2{margin-top:-51cqw}
  .triad,.sequence .prints{column-gap:3cqw}
- .editions .print span{top:calc(100% + 5px);font-size:10px}
 }
 .storygrid a,.prose p,.entry h1{overflow-wrap:anywhere}
 .opening h1 em{width:100%}
@@ -147,3 +141,4 @@
  .opening>.print:nth-child(3){animation-delay:.2s}
  @keyframes setdown{from{opacity:0;translate:0 9px;scale:1.03}to{opacity:1;translate:0;scale:1}}
 }
+.viewer:has(.photoBig) #dlgtitle{width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}

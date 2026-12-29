@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091014">
+<title>Lantern Bay · Sans</title>
+<link rel="icon" href="assets/art/lantern-bay.webp">
+<link rel="stylesheet" href="harbour.css">
+<script defer src="vendor/bay-touch.js"></script>
+<script defer src="vendor/folio-input.js"></script>
+<script defer src="bay-engine.js"></script>
+<script defer src="bay-pixels.js"></script>
+<script defer src="harbour.js"></script>
+</head>
+<body class="cold">
+<header>
+<a class="return" href="index.html#player-two">← Player two</a>
+<div><button id="again" title="Insert cartridge again" aria-label="Insert cartridge again">↻</button><button id="zoom" aria-pressed="false" title="Enlarge the LCD">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg>
+Zoom</button>
+<button class="scores">Scores ↗</button></div>
+</header>
+<main>
+<h1 class="hidden">Lantern Bay · 灯火湾</h1>
+<button class="cart" aria-label="Replay the startup">
+<img src="assets/art/lantern-bay.webp" alt="Lantern Bay" width="1199" height="1312">
+<span>Play it again <svg viewBox="0 0 62 43" aria-hidden="true"><path d="M2 35Q55 47 50 3M39 16L50 3L59 18"/></svg></span>
+</button>
+<div class="console">
+<div class="bootCart" aria-hidden="true"><img src="assets/art/lantern-bay.webp" alt="" width="1199" height="1312"></div>
+<div class="slot" aria-hidden="true"></div><i class="switch"></i>
+<img class="shell" fetchpriority="high" src="assets/art/emerald.webp" alt="" width="982" height="1602">
+<i class="power"></i>
+<canvas width="160" height="144" tabindex="0" aria-label="Lantern Bay. Tap to start. Drag to move, tap to rotate, swipe down to drop."></canvas>
+<button class="key left" data-key="left" title="Move left" aria-label="Move left"></button><button class="key right" data-key="right" title="Move right" aria-label="Move right"></button><button class="key up" data-key="up" title="Rotate" aria-label="Rotate"></button><button class="key down" data-key="down" title="Soft drop" aria-label="Soft drop"></button><button class="key a" data-key="a" title="A · Rotate" aria-label="A · Rotate"></button><button class="key b" data-key="b" title="B · Drop" aria-label="B · Drop"></button><button class="key select" data-key="select" title="Select · Scores" aria-label="Select · Scores"></button><button class="key start" data-key="start" title="Start · Pause" aria-label="Start · Pause"></button>
+<button id="cat" aria-label="Pet the cat" tabindex="-1"></button><i id="heart" aria-hidden="true">♥</i>
+</div>
+<div class="record">
+<div class="tape"></div>
+<span class="seal" aria-hidden="true">✦</span>
+<div class="stub">Personal best</div>
+<strong id="best">00000</strong>
+<button class="scores">High scores ↗</button>
+</div>
+<div class="playbar"><button id="begin">Press Start</button><button class="help">Controls</button></div>
+<div class="hidden" id="live" role="status"></div>
+</main>
+<dialog id="guide" aria-labelledby="how">
+<form method="dialog"><button aria-label="Close">×</button></form>
+<h2 id="how">Lantern Bay</h2>
+<p>Stack the deliveries by the lighthouse. Fill a row or connect three gold lights edge to edge. Watch for a second cascade as the crates fall.</p>
+<div class="keyline"><b>← →　↓</b><span>Move · soft drop</span></div>
+<div class="keyline"><b>A　↑</b><span>Rotate</span></div>
+<div class="keyline"><b>B　Space</b><span>Drop now</span></div>
+<div class="keyline"><b>Start　↵</b><span>Play · pause</span></div>
+<div class="keyline"><b>Select</b><span>Scores and replays</span></div>
+<p>On the glass, drag sideways, tap to rotate, swipe down to drop. Press F for fullscreen.</p>
+<p class="small">5 per delivery, 100 per row and 30 per connected light. Cascades multiply the clear bonus. Deliver all 40 for 300 more.</p>
+</dialog>
+<dialog id="board" aria-labelledby="rank">
+<form method="dialog"><button aria-label="Close">×</button></form>
+<h2 id="rank">High scores</h2>
+<div class="personal"><span>On this device <strong id="record"></strong></span><button id="watchMine">Watch ▷</button></div>
+<div id="submit">
+<p class="small">Copy your best run and paste the code on a line by itself in a GitHub comment. Your username, score and replay will be public.</p>
+<button id="copy">Copy replay</button>
+<textarea id="slip" rows="3" readonly hidden aria-label="Replay code"></textarea>
+</div>
+<a href="https://github.com/Sanssssssssssssssss/Sanssssssssssssssss.github.io/issues/1" id="issue" target="_blank" rel="noopener noreferrer">GitHub scorebook ↗</a>
+<div class="top"><strong>All visitors</strong><button id="refresh">Refresh ↻</button></div>
+<p class="small" id="net" role="status"></p>
+<ol id="leaders"></ol>
+<p id="notice" class="small"></p>
+</dialog>
+</body></html>

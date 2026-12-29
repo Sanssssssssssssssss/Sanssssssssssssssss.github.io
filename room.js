@@ -47,7 +47,18 @@ new IntersectionObserver(([e])=>{mode=e.isIntersecting?'':'about';document.dispa
 reduce.addEventListener('change',e=>{if(e.matches){paused=true;power()}})
 prints();power()
 setInterval(()=>{if(!mode&&!document.hidden&&!paused&&!dlg.open&&!tv.matches(':hover,:focus'))setChannel(channel+1)},8400)
-setInterval(()=>{if(!mode&&!document.hidden&&!paused&&!dlg.open&&!avatar.classList.contains("wink")){avatar.classList.add('blinking');setTimeout(()=>avatar.classList.remove('blinking'),300)}},7550)
+function blink(){
+ if(!mode&&!document.hidden&&!reduce.matches&&!dlg.open&&!avatar.classList.contains('wink')){
+   avatar.classList.add('blinking')
+   setTimeout(()=>avatar.classList.remove('blinking'),300)
+ }
+}
+function breathe(){
+ blink()
+ if(Math.random()<.19)setTimeout(blink,420)
+ setTimeout(breathe,3300+Math.random()*3500)
+}
+setTimeout(breathe,1850)
 
 // Bounds and paths are in pixels of the two original illustrations.
 // Cut the glass out along its inner edge, and leave the clothespins in front.
@@ -228,9 +239,15 @@ function openDrawer(){
  const invite=tr('Turn it over','翻到背面'),back=tr('See the picture','看正面')
  modal(title,
   '<div class="keepsake"><div class="turntable">'+
-   '<button class="pictureFace" aria-label="'+caption+' '+invite+'">'+
+   '<div class="pictureFace"><div class="padPicture">'+
     '<img src="assets/art/drawer.webp" alt="'+tr('The cat watches as the little computer offers a controller.','猫盯着小金人递来的黄色手柄。')+'">'+
-    '<span>'+caption+'</span><i aria-hidden="true"></i></button>'+
+    '<a class="takePad" href="'+page('harbour')+'" aria-label="'+tr('Take the gold controller. Play Lantern Bay.','接过金色手柄，玩灯火湾。')+'">'+
+    '<svg viewBox="916 209 354 226" fill="none" aria-hidden="true">'+
+    '<path class="padWire" d="M956 351Q944 310 980 276Q1011 246 1068 268L1174 283Q1224 291 1231 324Q1198 322 1213 346L1225 351Q1214 372 1184 383L1174 402L1045 378Q982 404 956 351Z"/>'+
+    '<g class="padLights"><ellipse cx="1129" cy="334" rx="18" ry="16"/><ellipse cx="1178" cy="326" rx="18" ry="16"/></g>'+
+    '<path class="padStar" d="M1168 213Q1169 241 1190 242Q1169 244 1168 270Q1166 244 1144 242Q1166 241 1168 213ZM1210 239Q1211 256 1223 257Q1211 259 1210 275Q1209 259 1197 257Q1209 256 1210 239Z"/>'+
+    '</svg></a></div><span>'+caption+'</span><i aria-hidden="true"></i>'+
+    '<button class="turnPhoto" aria-label="'+caption+' '+invite+'"></button></div>'+
    '<div class="letterFace" inert><div class="stamp"><img alt="" src="assets/art/leica.webp"><svg viewBox="0 0 124 60" aria-hidden="true"><path d="M3 19C25 34 40 1 65 17M3 27C25 42 40 9 65 25M3 35C25 50 40 17 65 33"/><circle cx="85" cy="28" r="25"/><circle cx="85" cy="28" r="22"/></svg></div>'+
    '<strong>'+tr('Dear Player Two,','二号玩家，')+'</strong>'+
    '<p>'+tr('Your pick. I’m still browsing the ','你来挑游戏吧。我光是翻')+
@@ -241,18 +258,37 @@ function openDrawer(){
   '</div><button class="flipPrint"><span>'+invite+'</span><svg viewBox="0 0 42 26" aria-hidden="true"><path d="M2 5 Q26 34 39 5 M27 10 L39 4 40 18"/></svg></button></div>')
  const scene=$('.keepsake'),front=$('.pictureFace'),letter=$('.letterFace'),flip=$('.flipPrint')
  function turn(){
+   resetPad()
    const shown=scene.classList.toggle('turned')
    front.inert=shown;letter.inert=!shown
    $('span',flip).textContent=shown?back:invite
    flip.focus({preventScroll:true})
  }
- front.onclick=flip.onclick=turn
+ const pad=$('.takePad',front)
+ let timer
+ function resetPad(){
+   clearTimeout(timer);pad.classList.remove('starting')
+ }
+ function cleanup(){
+   resetPad()
+   window.removeEventListener('pageshow',resetPad)
+   dlg.removeEventListener('keydown',arrows)
+ }
+ pad.onclick=e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||reduce.matches)return
+   e.preventDefault()
+   if(pad.classList.contains('starting'))return
+   pad.classList.add('starting')
+   timer=setTimeout(()=>{if(dlg.open&&pad.isConnected&&!front.inert)location.assign(pad.href);else resetPad()},440)
+ }
+ window.addEventListener('pageshow',resetPad)
+ $('.turnPhoto',front).onclick=flip.onclick=turn
  letter.onclick=e=>{if(!e.target.closest('a'))turn()}
  function arrows(e){
    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();turn()}
  }
  dlg.addEventListener('keydown',arrows)
- dlg.addEventListener('close',()=>dlg.removeEventListener('keydown',arrows),{once:true})
+ dlg.addEventListener('close',cleanup,{once:true})
  swipe(front,turn)
 }
 
@@ -296,6 +332,7 @@ audioState()
 
 // The local contact sheet can open either keepsake directly. A link never starts audio.
 function openKeepsake(){
+ if(location.hash==='#player-two'&&!dlg.open)openDrawer()
  if(location.hash==='#snap')openRocket()
  if(location.hash==='#tape')showTape()
 }

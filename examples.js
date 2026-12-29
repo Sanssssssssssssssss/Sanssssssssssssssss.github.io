@@ -457,6 +457,7 @@
    choose(i=>{ready=!i;input.disabled=!!i;sweep()})
   }
  }
+ if(!show[fig.dataset.study])return
  show[fig.dataset.study]()
  // A second, independent exercise can sit beside the line of code it explains.
  const bench=$('#bench')

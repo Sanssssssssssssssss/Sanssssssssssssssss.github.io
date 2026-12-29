@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378 90" width="378" height="90" role="img" aria-label="CT and MRI">
+  <title>CT and MRI</title>
+  <g stroke-linecap="round">
+    <circle cx="43" cy="45" r="36" fill="#122d3d" stroke="#d4eff6" stroke-width="3"/>
+    <path d="M12 49a31 31 0 0 1 44-32M75 42A31 31 0 0 1 28 72" stroke="#5cd0c0" stroke-width="4" fill="none"/>
+    <ellipse cx="43" cy="45" rx="19" ry="24" fill="#b0e5e0"/>
+    <ellipse cx="43" cy="45" rx="16" ry="21" fill="#4f8890"/>
+    <ellipse cx="35" cy="45" rx="4" ry="9" transform="rotate(14 35 45)" fill="#16293d"/>
+    <ellipse cx="51" cy="45" rx="4" ry="9" transform="rotate(-14 51 45)" fill="#16293d"/>
+    <ellipse cx="43" cy="31" rx="5" ry="3" fill="#dfefec"/>
+    <path d="M24 9 62 10 43 20Z" fill="#99f6e5"/>
+    <path d="M3 54h19m40 0h22M43 75v10" stroke="#60bcbd" stroke-width="2.7"/>
+  </g>
+  <path d="M138 31q-5-9-17-9-20 0-20 22t20 22q11 0 17-9M151 23h34m-17 0v43 M237 66V23l19 29 19-29v43 M295 66V23h18q14 0 14 12t-14 12h-18m16 0 18 19 M345 23h19m-9.5 0v43m-9.5 0h19" fill="none" stroke="#ddfcf7" stroke-width="11.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M138 31q-5-9-17-9-20 0-20 22t20 22q11 0 17-9M151 23h34m-17 0v43 M237 66V23l19 29 19-29v43 M295 66V23h18q14 0 14 12t-14 12h-18m16 0 18 19 M345 23h19m-9.5 0v43m-9.5 0h19" fill="none" stroke="#166c76" stroke-width="7.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M217 17 199 72" fill="none" stroke="#e8fffa" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M217 17 199 72" fill="none" stroke="#5db8ae" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

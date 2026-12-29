@@ -50,7 +50,6 @@ body{font-family:var(--sans)}
 .fieldroll .print:nth-child(2){width:23%;rotate:4deg;translate:0 7%}
 .fieldroll .print:nth-child(3){width:21%;rotate:-1deg;translate:0 -6%}
 .fieldroll>a{white-space:nowrap;display:flex;align-items:center;gap:11px;font:italic clamp(18px,2vw,29px) var(--pen)}
-.fieldroll .print span{display:none}
 .paths{width:min(82vw,750px);margin-bottom:110px}
 .paths h2{font-size:clamp(36px,4.4vw,65px);margin-bottom:.7em}
 .paths button{margin-top:16px;text-decoration:none}
@@ -67,7 +66,6 @@ body{font-family:var(--sans)}
 .print{position:relative;width:100%;cursor:zoom-in;align-self:center;text-align:left;overflow:visible}
 .print img{width:100%;height:auto;transition:transform .6s var(--ease),filter .7s}
 .print:hover img{transform:translateY(-5px);filter:brightness(1.055)}
-.print span{position:absolute;top:calc(100% + 10px);left:0;font:12px var(--mono);color:#a8a49c}
 .prints .print:nth-child(1),.prints .print:nth-child(6){grid-column:span 5}
 .prints .print:nth-child(2),.prints .print:nth-child(5){grid-column:span 3}
 .prints .print:nth-child(3),.prints .print:nth-child(4){grid-column:span 4}
@@ -172,7 +170,6 @@ body{font-family:var(--sans)}
  .prints{grid-template-columns:repeat(2,1fr);gap:44px 15px}
  .sequence .prints .print{grid-column:span 1}
  .prints .print:nth-child(2n){translate:0 19px}
- .print span{font-size:11px;top:calc(100% + 5px)}
  .paths{margin:90px auto}
  .fieldroll{width:89%;flex-wrap:wrap;gap:14px 3%}.fieldroll .print,.fieldroll .print:nth-child(n){width:30%}.fieldroll>a{width:100%;justify-content:flex-end;margin-top:17px}
 }
