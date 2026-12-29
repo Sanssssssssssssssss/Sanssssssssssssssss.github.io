@@ -26,6 +26,11 @@
 <p>These are historical timings on Ice Lake for the v4 OpenMP Cholesky implementation, matrix order 1,024, guided scheduling. Each setting got a warm-up and seven timed runs.</p>
 <p>Going from one thread to two saves nearly 30 ms. Going from 16 to 32 takes the median from 11.059 to 10.697 ms, about 3.3%. I start wondering what else I could do with those sixteen threads.</p>
 <p>Draw the lower triangle for <code>A = LLᵀ</code> on a four-by-four grid. After the first diagonal entry there are three cells below it to share out. In the next column there are two, then one. Later columns depend on earlier results.</p>
+<h2>Ten tiles. How many workers?</h2>
+<p>Leave four block rows in the trailing matrix. That gives me 1 + 2 + 3 + 4 = 10 tiles. I’d happily hand one to each of ten workers. Then I noticed <a href="https://github.com/Sanssssssssssssssss/openmp-cholesky-factorization/blob/48e5344baf8061914befe7513dbedc22933c1458/history/versions/cholesky_v4_parallel_opt/src/cholesky.cpp#L135-L151">where the parallel loop ends</a>. It distributes <code>i_block</code>. The loop over <code>j_block</code> stays inside.</p>
+<figure id="bench" class="study" hidden></figure>
+<p>At most four workers can take a row here. The last row has four tiles. The first has just the lower half of one diagonal tile. Guided scheduling can change when a row gets handed out. It can’t break that last row up. Drag the slider to one and <code>n - block_end &gt; block_size</code> goes false. That update runs serially.</p>
+<p><a href="https://github.com/Sanssssssssssssssss/openmp-cholesky-factorization/blob/48e5344baf8061914befe7513dbedc22933c1458/history/versions/cholesky_v4_parallel_opt/src/cholesky.cpp#L114-L133">The preceding column solve</a> is a different story. Its outer index <code>i</code> advances a single row at a time. With four blocks of 32 rows left there are still 128 iterations to distribute. I’d time the two loops separately against the number of blocks remaining.</p>
 <p>That sketch shows the dependency. Separating scheduling, synchronisation and memory costs would take more measurements.</p>
 <p>My next experiment would be two independent matrices. Let 32 threads take them in turn, then give each one a team of 16. Stop when both finish. I haven’t run that comparison yet.</p>
 

@@ -256,8 +256,8 @@ function openDrawer(){
  swipe(front,turn)
 }
 
-// Set a bundled, approved track here later. Until then audition a local file in this tab.
-const roomTrack=''
+// Keep the listening link separate from locally selected audio.
+const pickOfTheNight='https://lnk.to/chilldspot_Up'
 const board=$('.board'),player=new Audio()
 let localTrack
 player.preload='none';player.loop=true;player.volume=.36
@@ -265,14 +265,23 @@ function audioState(){
  const playing=!player.paused&&!player.error
  board.classList.toggle('playing',playing)
  board.setAttribute('aria-pressed',String(playing))
- board.title=playing?tr('Pause music','暂停音乐'):tr('Music on the circuit board','电路板上的音乐开关')
+ board.title=playing?tr('Pause music','暂停音乐'):(player.src?tr('Resume music','继续播放'):tr('Up by chilldspot · Open the cassette','今晚的磁带 · chilldspot《Up》'))
  board.setAttribute('aria-label',board.title)
 }
 async function soundSwitch(){
  if(!player.paused){player.pause();return}
- if(!player.src&&roomTrack)player.src=roomTrack
- if(!player.src||player.error){
-   modal(tr('A tape for the night','今晚的磁带'),'<div class="tapes"><div class="cassette" aria-hidden="true"><i></i></div><p>'+tr('Choose a track from your device. It stays in this tab. Tap the board to pause or resume.','选一首本机的歌，只在这个页面播放。点电路板暂停或继续。')+'</p><button>'+tr('Choose audio','选择音频')+' ↗</button></div>')
+ if(!player.src||player.error)return showTape()
+ try{await player.play()}catch(e){if(e.name!=='AbortError')tell(tr('Couldn’t play this file. Try another track.','这首歌无法播放，试试其他文件。'))}
+}
+function showTape(){
+   modal(tr('Tonight’s tape','今晚的磁带'),`<div class="tapes">
+     <a class="tapeLink" href="${pickOfTheNight}" target="_blank" rel="noopener noreferrer">
+       <span class="cassette" aria-hidden="true"><b>Up <small>chilldspot</small></b><i></i></span>
+       <span>chilldspot <em>·</em> Up ↗</span>
+     </a>
+     <p>${tr('Open the tape to listen on your music service. To play a file here, pick one from your device.','点磁带去音乐平台听。想留在小屋里播放，可以选一首本机的歌。')}</p>
+     <button>${tr('Choose a local track','选择本机音频')}</button>
+   </div>`)
    const input=el('input');input.type='file';input.accept='audio/*'
    $('.tapes button').onclick=()=>input.click()
    input.onchange=()=>{
@@ -280,10 +289,15 @@ async function soundSwitch(){
      if(localTrack)URL.revokeObjectURL(localTrack)
      localTrack=URL.createObjectURL(file);player.src=localTrack;dlg.close();soundSwitch()
    }
-   return
- }
- try{await player.play()}catch(e){if(e.name!=='AbortError')tell(tr('Couldn’t play this file. Try another track.','这首歌无法播放，试试其他文件。'))}
 }
 for(const event of ['playing','pause','error'])player.addEventListener(event,audioState)
 window.addEventListener('pagehide',()=>player.pause())
 audioState()
+
+// The local contact sheet can open either keepsake directly. A link never starts audio.
+function openKeepsake(){
+ if(location.hash==='#snap')openRocket()
+ if(location.hash==='#tape')showTape()
+}
+window.addEventListener('hashchange',openKeepsake)
+openKeepsake()

@@ -26,6 +26,10 @@
 <p>400 个 RGB565 像素，每个两字节，高字节在前。一行 800 字节，加上开头的 4 字节，正好是演示发送器的 804 字节。</p>
 <p>那四个字节能不能用来找回位置？翻发送端，里面确实可以放计数。翻接收端，解析器直接把它们跳过去了。两边还没有约定哪几位表示帧号、哪几位表示行号。</p>
 <p>因此下一包到的时候，接收端只能往下一个空位里写。直到帧尾才发现少了一行。图上用斜纹留了个位置，代码里会尽量拿附近的数据去补，实在没得补才填黑。上面已经填错位置的那些行，到这里都不会再往下搬。</p>
+<h2>为什么最底下有三条 6</h2>
+<p>选第 3 条，切到「连丢两行」。收到的顺序只剩 <code>1 2 5 6</code>。<a href="https://github.com/Sanssssssssssssssss/UDP-High-Speed-Image-Receiver-Display-System/blob/09802a390f7db097ee5478de26bc80bad8ac7c75/src/backend/processing/UdpFramePipelineWorker.cpp#L644-L654">写入地址</a>跟着 <code>currentLine</code> 走，写完才加一。第 5、6 个槽空着。</p>
+<p>再按「补完以后」。<a href="https://github.com/Sanssssssssssssssss/UDP-High-Speed-Image-Receiver-Display-System/blob/09802a390f7db097ee5478de26bc80bad8ac7c75/src/backend/processing/UdpFramePipelineWorker.cpp#L681-L708">补行循环</a>从上往下扫，给第 5 个槽抄一份 6，随手把这个槽也标成有效。下一轮，第 6 个槽又从刚补好的第 5 个槽抄了一份。结果就是 <code>1 2 5 6 6 6</code>。把六行交给六个线程各补各的，最后一行就可能读到一半的结果。</p>
+<p>顺着这段代码还能出一道颜色题。假设缺口两边都有数据，上面纯红 <code>F800</code>，下面纯蓝 <code>001F</code>。<a href="https://github.com/Sanssssssssssssssss/UDP-High-Speed-Image-Receiver-Display-System/blob/09802a390f7db097ee5478de26bc80bad8ac7c75/src/backend/processing/UdpFramePipelineWorker.cpp#L656-L664">SIMD 那条指令</a>逐字节向上取平均，拼出 <code>7C10</code>。按 RGB565 拆开是 (15, 32, 16)，哪儿来的绿色？绿通道正好横跨两个字节。要保住颜色，得拆成 5、6、5 位分别平均，再拼回去。这个例子专门试中间有洞的分支，图里丢包只会在末尾留洞。</p>
 <figure class="recording udp-recording"><a href="assets/udp/console-demo.png" class="zoom" aria-label="参考图的本机回环记录"><img src="assets/udp/console-demo.png" alt="参考图的本机回环记录" loading="lazy"></a><figcaption>参考图的本机回环记录</figcaption></figure>
 <h2>还有一种丢，是我想让它丢的</h2>
 <p>演示程序每帧发一个帧头、400 个行包、一个帧尾。按目标 60 帧算，每秒 24,120 个数据报。上图是本机回环记录，板子的持续吞吐量得另测。</p>

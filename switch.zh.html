@@ -27,6 +27,10 @@
 <p>这次让 Native EDA Agent 修一台 4×4 包交换机。最早甚至跑不到这里。测试台在第一阶段等不到排空，查到嵌套动态位写入让候选掩码里冒出了 X。隔离副本里换成静态连续赋值，才看见后面的背压问题。</p>
 <p>改完释放条件，原来的检查器又退了两版。有一版把释放和领取穿插在一起。前面刚写上新归属，后面才轮到旧输出清零，新归属一起被擦了。另一处更隐蔽，组合逻辑先用了上一轮的握手值，往下几行才计算这一轮的。</p>
 <p>最后的顺序是先算当前握手，把这一拍该释放的都处理完，再统一分配。</p>
+<h2>把输出口的编号倒过来</h2>
+<p>我给这个错误留了道小题。假设输入 I2 的包尾在 O3，下一包要去 O0。把波形里的 READY 拖到第 6 拍。第 5 拍，I2 还归 O3，O0 的仲裁器连它的名字都不该看见。第 6 拍，O3 收走包尾，O0 正好也能接新包。</p>
+<p><a href="https://github.com/Sanssssssssssssssss/native-eda-agent/blob/903dfeb852a32dd6b33604c14e32ace80d12d2db/projects/rtl-from-zero/repaired/packet-switch/z_packet_switch.sv#L188-L212">组合逻辑的这几行</a>里，<code>o_rel[2]</code> 只认 I2 自己的主人。哪怕 O1 也刚送完一个包，都不能拿它的 LAST 来解锁 I2。第 6 拍这个位变成 1，O0 才能在同一拍把 I2 送进轮询仲裁。</p>
+<p>如果 O0 赢了，沿后要读到 <code>own_en[2] = 1</code>、<code>own_out[2] = 0</code>。旧写法从 O0 循环到 O3，后写进去的清零会覆盖 O0 的置位。<a href="https://github.com/Sanssssssssssssssss/native-eda-agent/blob/903dfeb852a32dd6b33604c14e32ace80d12d2db/projects/rtl-from-zero/repaired/packet-switch/z_packet_switch.sv#L277-L302">拆成两趟循环</a>，后一趟永远写新主人。只测 O0 交给 O3，恰好能躲过这个 bug。</p>
 <figure class="recording switch-recording"><a href="assets/switch/workbench-project.png" class="zoom" aria-label="Native EDA Agent 的工程工作台"><img src="assets/switch/workbench-project.png" alt="Native EDA Agent 的工程工作台" loading="lazy"></a><figcaption>Native EDA Agent 的工程工作台</figcaption></figure>
 <p>原测试台跑完了 <strong>1,860 个包，23,055 个 beat，513,443 次协议检查</strong>。之后这份设计还走完了综合、布局布线和 DRC。</p>
 <p>要是只给这次修复留一张波形图，我会把端口归属也加进去。专截旧包走、新包来的那个上升沿，前后各留一拍。</p>

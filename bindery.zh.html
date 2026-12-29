@@ -28,6 +28,10 @@
 <pre><code class="language-powershell">python $cli locate --job $job --chapter '第10话'
 </code></pre>
 <p><code>$cli</code> 指向 <code>scripts/manga_loader.py</code>，<code>$job</code> 选这次制作的任务。结果里我会先找册号和 <code>reading_page</code>。后来又想给 Kindle 换一种分册方式，我会另开任务，省得拿新书的页码翻旧书。</p>
+<h2>书签挪过装订线的那一页</h2>
+<p>先不用管 10 这个话数。三话的起始偏移是 0、3、6。要是前六张纸归第一册，它占的范围写成 <code>[0, 6)</code>，右边这个括号很要紧。偏移 6 已经归了第二册，阅读器用的页码就是 6 − 6 + 1。把比较写成 <code>&gt;</code>，它就会跑到第一册并不存在的第 7 页。</p>
+<p>我还会反过来测一次。改在第 1 话后分册，选第 2 话。刚才还在第一册第 4 页的纸船，现在该落在第二册第 1 页。只测最后一话，会漏掉这次跨册。</p>
+<p>网页上的九页用这个小算式就够了。真要接着做一本旧书，<a href="https://github.com/Sanssssssssssssssss/manga-loader/blob/53ad775100c831ea01506b0159261333d6aff592/skills/manga-loader/scripts/manga_loader.py#L113-L133">命令行先读回那次的任务计划</a>。<code>resume</code> 会核对计划版本和选项，碰到带设备交付步骤的旧计划，就在本地制作的入口停住。翻一翻书签，总不该又给 Kindle 发一遍书。</p>
 <h2>还有一次，得故意把书弄坏</h2>
 <p>验收脚本会把生成的 PDF 一页页渲染回来，核对顺序、分册、书名、作者和三个书签。然后截断一份 PDF，确认检查能报错，放回原件再跑。</p>
 <p>我喜欢这个测试。文件名还好好地叫着第二册，里面那只猫却可能已经读不出来了。</p>

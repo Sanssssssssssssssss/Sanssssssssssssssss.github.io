@@ -26,6 +26,11 @@
 <p>这是 Ice Lake 上跑的 OpenMP Cholesky 分解，v4 并行版，矩阵边长 1,024，<code>guided</code> 调度。每档先预热一次，接下来跑七次，取中位数。</p>
 <p>从 1 到 2，省了差不多 30 毫秒。从 16 到 32，11.059 降到 10.697，约省 3.3%。如果手头还有别的矩阵等着算，我就有点舍不得这 16 个线程了。</p>
 <p>拿一张纸画个 4 × 4 的下三角。分解 <code>A = LLᵀ</code> 时，先前列的结果要给后面的列用。算出当前对角元，第一列下面有三个格子可以分，第二列两个，第三列一个。</p>
+<h2>十块活儿，能分给几个人</h2>
+<p>把方格换成矩阵块，留四行待更新。下三角有 1 + 2 + 3 + 4 = 10 块。我第一眼会想给十个线程各派一块。可<a href="https://github.com/Sanssssssssssssssss/openmp-cholesky-factorization/blob/48e5344baf8061914befe7513dbedc22933c1458/history/versions/cholesky_v4_parallel_opt/src/cholesky.cpp#L135-L151">代码里的 parallel for</a>只管 <code>i_block</code>，横着那层 <code>j_block</code> 还在里面。</p>
+<figure id="bench" class="study" hidden></figure>
+<p>所以最多四个线程能同时拿到活儿。最后一个拿到四块，第一个只有一块，还是只算下半边的对角块。<code>guided</code> 可以改变分发的节奏，没法把一行拆开给别人。再把滑杆拉到 1，<code>n - block_end &gt; block_size</code> 已经不成立，这趟更新串行跑。</p>
+<p>这里有个容易漏掉的区别。<a href="https://github.com/Sanssssssssssssssss/openmp-cholesky-factorization/blob/48e5344baf8061914befe7513dbedc22933c1458/history/versions/cholesky_v4_parallel_opt/src/cholesky.cpp#L114-L133">刚才那步解列块</a>，外层变量是逐行增加的 <code>i</code>，同样剩四行块，按每块 32 行算，还有 128 行可分。我要是想找空闲时间，会把这两段分别计时，按剩余块数画出来。</p>
 <p>小矩阵能看出依赖，光凭这张图还分不清实测里有多少时间花在同步、调度或者访存上。</p>
 <p>我下一次想测的是两张矩阵一起交过来。先让 32 个线程做完一张再做另一张，然后分成两组 16 同时跑。等两张都算完才停表。这组还没跑，先把题目记在这里。</p>
 

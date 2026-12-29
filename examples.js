@@ -115,7 +115,7 @@
    tap(2)
   },
   jingy(){
-   const names=tr(['Front','Smile','Frown','Side glance','Laugh'],['正视','微笑','皱眉','侧眼','笑眼'])
+   const names=tr(['Listen','Think','Explain','Side glance','Concern'],['倾听','思考','讲解','吐槽','关心'])
    const cuts=[12,32,54,76,116,144,178,216]
    fig.innerHTML=`<div class="lightTable"><div class="eyes" role="img"></div>
     <div class="exposures">${range(5).map(i=>`<button aria-label="${tr('Pose ','原画 ')}${i+1}" style="background-position-x:${i*25}%"></button>`).join('')}</div></div>`+
@@ -238,37 +238,56 @@
    },1)
   },
   prefix(){
-   // 1,024-token pairs from reports/2026-05-09-vllm-awq-marlin-prefix-cache-blocks.md
+   // Pairs with a 1,024-token shared prefix from reports/2026-05-09-vllm-awq-marlin-prefix-cache-blocks.md
    const unique=tr('Distinct','独立前缀'),shared=tr('Shared','共用前缀')
-   const title=tr('Time to first token','首个 token 的等待时间')
-   fig.innerHTML=head(title+' <span>ms</span>')+'<div class="legend"><span>●　'+shared+'</span><span>○　'+unique+'</span></div>'
-   // Rows are distinct/shared pairs in the same order as the report.
-   const data=[[486.2,664.79,5.0183,0,0,22.57],[54.5,64.48,0.4665,10240,0.9632,33.53],[498.22,771.1,5.3528,0,0,21.75],[57.57,60.81,0.4679,10240,0.9632,32.98],[491.01,681.3,5.1003,0,0,22.52],[53.68,64.63,0.4583,10240,0.9632,32.67],[501.59,720.9,5.2816,0,0,21.77],[58.04,64.82,0.4726,10240,0.9632,33.18]]
-   let u=data[0],s=data[1]
+   const clocks=tr(['First token','Whole request'],['等到首字','等到结束'])
+   fig.innerHTML=choice(clocks,tr('Time until','计时终点'),'clocks')+
+    '<div class="legend"><span>●　'+shared+'</span><span>○　'+unique+'</span></div>'
+   // Fields from the case_a and case_b rows in the four 2026-05-09 CSVs. Times in ms except prefill in s.
+   const data=[
+    {first:486.20,tail:664.79,end:1345.72,endTail:1538.97,prefill:5.0183,hits:0,queries:10220,rate:22.57,tokens:320},
+    {first:54.50,tail:64.48,end:484.60,endTail:729.01,prefill:0.4665,hits:10240,queries:10631,rate:33.53,tokens:185},
+    {first:498.22,tail:771.10,end:1361.17,endTail:1698.91,prefill:5.3528,hits:0,queries:10220,rate:21.75,tokens:320},
+    {first:57.57,tail:60.81,end:497.22,endTail:730.58,prefill:0.4679,hits:10240,queries:10631,rate:32.98,tokens:185},
+    {first:491.01,tail:681.30,end:1339.71,endTail:1522.58,prefill:5.1003,hits:0,queries:10220,rate:22.52,tokens:320},
+    {first:53.68,tail:64.63,end:497.10,endTail:748.05,prefill:0.4583,hits:10240,queries:10631,rate:32.67,tokens:185},
+    {first:501.59,tail:720.90,end:1384.75,endTail:1624.66,prefill:5.2816,hits:0,queries:10220,rate:21.77,tokens:320},
+    {first:58.04,tail:64.82,end:490.88,endTail:726.30,prefill:0.4726,hits:10240,queries:10631,rate:33.18,tokens:185}
+   ]
+   let u=data[0],s=data[1],entire=false
    const refresh=draw(w=>{
-     const x=v=>49+(w-82)*v/800
-     let marks=[0,100,200,300,400,500,600,700,800].map(t=>rule(x(t),11,x(t),171)+label(x(t),192,t)).join('')
-     for(const [metric,y,a,b] of [['p50',49,s[0],u[0]],['p95',133,s[1],u[1]]]){
+     const scale=entire?1800:800,tick=entire?300:100
+     const x=v=>49+(w-82)*v/scale
+     const step=w<435?tick*2:tick
+     let marks=range(1+scale/step).map(t=>rule(x(t*step),11,x(t*step),171)+label(x(t*step),192,t*step)).join('')
+     marks+=label(0,192,'ms',ink,'start')
+     for(const [metric,y,key] of [['p50',49,entire?'end':'first'],['p95',133,entire?'endTail':'tail']]){
+       const a=s[key],b=u[key]
        marks+=label(0,y+5,metric,ink,'start','strong')
         +path('M'+x(a)+' '+y+'H'+x(b),'#718792',1.6)
         +dot(x(a),y,5.7,mint)+dot(x(b),y,6,sand,false)
         +label(x(a),y-15,a.toFixed(2),mint,'middle','value')
         +label(Math.min(x(b),w-30),y-15,b.toFixed(2),sand,'middle','value')
+       if(metric==='p50')marks+=label((x(a)+x(b))/2,78,'−'+(b-a).toFixed(2)+' ms',ink,'middle','hand')
      }
-     const c=(x(s[0])+x(u[0]))/2
-     marks+=label(c,78,'−'+(u[0]-s[0]).toFixed(2)+' ms',ink,'middle','hand')
-     return plot(w,204,tr('Median and 95th percentile, shared versus distinct prompts, milliseconds','两组请求的中位数和第 95 百分位，毫秒'),marks)
+     return plot(w,204,clocks[+entire]+tr(' · shared vs distinct, milliseconds',' · 共用与独立两组，毫秒'),marks)
    })
-   fig.insertAdjacentHTML('beforeend',choice(['16 · SHA256','32 · SHA256','16 · xxHash','32 · xxHash'],tr('Block size and hash','块长和哈希方法'))+
-    '<div class="benchRows" aria-live="polite"></div>'+cap(tr('Ten requests per batch, 1,024 tokens each. Choose a block size and hash to switch between recorded runs.','每组十次请求，前缀长 1,024 个 token。选块长和哈希方法，切换原始测试记录。')))
-   choose(i=>{
-     u=data[i*2];s=data[i*2+1]
+   fig.insertAdjacentHTML('beforeend',choice(['16 · SHA256','32 · SHA256','16 · xxHash','32 · xxHash'],tr('Block size and hash','块长和哈希方法'),'blocks')+
+    '<div class="benchRows" aria-live="polite"></div>'+cap(tr('10 requests per batch · concurrency 1. The runs produced different numbers of tokens. See the last row before comparing times.','每组 10 次请求，并发为 1。对比整段耗时之前，先看末行两组各写了多少个 token。')))
+   const rate=r=>(100*r.hits/r.queries).toFixed(2)+'%'
+   function readout(){
      refresh()
+     const latency=r=>(entire?r.end:r.first).toFixed(2)
      find('.benchRows').innerHTML=table(['',shared,unique],[
-       [tr('Prefill sum (s)','预填充合计 (s)'),s[2].toFixed(4),u[2].toFixed(4)],
-       [tr('Cache hit rate','命中率'),(s[4]*100).toFixed(2)+'%','0%'],
-       [tr('Output (tok/s)','输出 (tok/s)'),s[5].toFixed(2),u[5].toFixed(2)]])
-   })
+       [clocks[+entire]+' p50 (ms)',latency(s),latency(u)],
+       [tr('Prefill sum (s)','预填充合计 (s)'),s.prefill.toFixed(4),u.prefill.toFixed(4)],
+       [tr('Hits / queries','命中 / 查询'),s.hits+' / '+s.queries,u.hits+' / '+u.queries],
+       [tr('Cache hit rate','命中率'),rate(s),rate(u)],
+       [tr('Output (tok/s)','输出 (tok/s)'),s.rate.toFixed(2),u.rate.toFixed(2)],
+       [tr('Tokens out in all','总输出 token'),s.tokens,u.tokens]])
+   }
+   choose(i=>{entire=!!i;readout()},0,'.clocks')
+   choose(i=>{u=data[i*2];s=data[i*2+1];readout()},0,'.blocks')
   },
   threads(){
    // thread_scaling.txt. Seven measured runs after warmup in each column, in ms.
@@ -352,9 +371,15 @@
      m+=path('M'+edge+' 6v180',ink,1.6,'stroke-dasharray="4 3"')+path('M'+(edge-4)+' 181l4 7 4 -7',ink,1.5)
      const msg=tr('accepted','交接')
      m+=label(Math.max(95,Math.min(edge,w-49)),211,msg,mint,'middle','hand')
-     return plot(w,224,tr('Final beat accepted at rising edge ','最后一拍完成交接的上升沿 ')+(stop+1),m)
+     const after=edge
+     m+=label(0,247,'I2',ink,'start','strong')
+       +path('M'+x(0)+' 231H'+(after-6)+'l6 10-6 10H'+x(0),mint,1.6)
+       +path('M'+x(n)+' 231H'+(after+6)+'l-6 10 6 10H'+x(n),sand,1.6)
+       +label((x(0)+after)/2,246,'O3',mint,'middle','value')
+       +label((x(n)+after)/2+1,246,'O0',sand,'middle','value')
+     return plot(w,260,tr('Final beat accepted at rising edge ','最后一拍完成交接的上升沿 ')+(stop+1),m)
    })
-   fig.insertAdjacentHTML('beforeend','<output class="inkLine"></output>'+cap(tr('Illustrative trace. Each column ends at a rising edge. READY moves, LAST stays asserted until the handshake.','时序示意。每格右端采样，让 READY 晚几拍，看看 LAST 要多等多久。')))
+   fig.insertAdjacentHTML('beforeend','<output class="inkLine"></output>'+cap(tr('Each column ends at a rising edge. In this example O3 accepts the tail and O0 wins input I2 on the same edge.','每格右端采样。这里假设 O3 接走包尾的那一拍，O0 恰好赢得输入 I2。')))
    input.oninput=()=>{
      find('.fader output').value=input.value
      find('.inkLine').value=tr('FIFO empty at edge 1. Release at edge ','第 1 拍 FIFO 已空，第 ')+(+input.value+2)+tr('.',' 拍才放行。')
@@ -365,28 +390,34 @@
   udp(){
    const names=tr(['Sent','Received'],['发送','接收'])
    fig.innerHTML='<div class="strip-pair"></div>'+stepper(tr('Drop strip','抽掉第几条'),1,6,3)+
-     '<button class="restore"></button>'+cap(tr('Tap a strip on the left. Hatching marks the tail to fill.','点左图抽掉一条，再点放回。斜纹标出帧尾待补的位置。'))
+     choice(tr(['One lost','Two lost','After fill'],['丢一行','连丢两行','补完以后']),tr('Loss and recovery','丢包与补行'))+
+     '<button class="restore"></button>'+cap(tr('Tap the first missing strip. In the last view the receiver fills each gap from the row above.','点左图选第一条丢失的行。最后一档把帧尾空位用上一行填上。'))
    const input=find('input'),toggle=find('.restore')
-   let drop=true
+   let drop=true,mode=0
    function packet(){
      const lost=drop?+input.value-1:-1
-     find('output').value=drop?input.value:'—'
-     toggle.textContent=drop?tr('Put it back','把它塞回去'):tr('Lose one strip','再抽一条')
+     const count=drop?(mode?2:1):0
+     find('output').value=drop?(mode?input.value+'–'+(+input.value+1):input.value):'—'
+     toggle.textContent=drop?tr('Restore all rows','全部放回'):tr('Drop again','再抽一次')
      find('.strip-pair').innerHTML=names.map((title,i)=>{
        const order=range(6)
-       if(i&&drop){order.splice(lost,1);order.push(-1)}
-       return '<div><b>'+title+'</b><ol>'+order.map((n,j)=>`<li class="${n<0?'blank':!i&&j===lost?'removed':i&&j!==n?'shift':''}"><span>${n<0?'—':n+1}</span>${n<0?'':'<img src="assets/udp/demo_reference.png" alt="" style="top:'+(-100*n)+'%;--y:'+(100*n/6)+'%">'}</li>`).join('')+'</ol></div>'
+       if(i&&drop){
+         order.splice(lost,count)
+         while(order.length<6)order.push(mode===2?order[order.length-1]:-1)
+       }
+       return '<div><b>'+title+'</b><ol>'+order.map((n,j)=>`<li class="${n<0?'blank':!i&&j>=lost&&j<lost+count?'removed':i&&mode===2&&j>=6-count?'filled':i&&j!==n?'shift':''}"><span>${n<0?'—':n+1}</span>${n<0?'':'<img src="assets/udp/demo_reference.png" alt="" style="top:'+(-100*n)+'%;--y:'+(100*n/6)+'%">'}</li>`).join('')+'</ol></div>'
      }).join('')
    }
    find('.strip-pair').onclick=e=>{
      const strip=e.target.closest('li')
      if(!strip||strip.parentElement!==find('ol'))return
      const pos=list('.strip-pair>div:first-child li').indexOf(strip)+1
-     drop=+input.value!==pos||!drop;input.value=pos;packet()
+     const start=Math.min(+input.max,pos)
+     drop=+input.value!==start||!drop;input.value=start;packet()
    }
    input.oninput=()=>{drop=true;packet()}
    toggle.onclick=()=>{drop=!drop;packet()}
-   packet()
+   choose(i=>{mode=i;drop=true;input.max=i?5:6;input.value=Math.min(+input.value,+input.max);packet()})
   },
   scope(){
    const steps=tr(['With presets','Leave configs/ behind'],['带上预设','漏带 configs/'])
@@ -395,7 +426,7 @@
       cap(tr('Drag the dial up or down. This ±1 V sine is generated in your browser.','上下拖动旋钮。振幅 1 V 的正弦波由浏览器生成，没接仪器。'))
    const input=find('input');let ready
    function sweep(){
-     const t=+input.value/10,y=84-55*t,hit=Math.abs(t)<=1
+     const t=+input.value/10,y=84-55*t,hit=Math.abs(t)<1
      find('.knob i').style.rotate=(t*112)+'deg'
      find('.fader output').value=t.toFixed(1)+' V'
      let m=''
@@ -408,7 +439,7 @@
        if(hit)m+=dot(64,y,4,sand)
      }else m+=label(160,89,'configs/ ?',sand,'middle','strong')
      find('.crt').innerHTML=plot(320,168,tr('Illustrative waveform','正弦波示意'),m)
-     find('.inkLine').value=!ready?tr('Wave Cap needs the missing preset.','Wave Cap 找不到预设，先把目录带全。'):hit?tr('Rising edge at '+t.toFixed(1)+' V','在 '+t.toFixed(1)+' V 处触发'):tr('Outside the waveform. Waiting…','信号够不着触发线。')
+     find('.inkLine').value=!ready?tr('Wave Cap needs the missing preset.','Wave Cap 找不到预设，先把目录带全。'):hit?tr('Rising edge at '+t.toFixed(1)+' V','在 '+t.toFixed(1)+' V 处触发'):Math.abs(t)===1?tr('Touches the line without crossing.','刚好碰到，没穿过去。'):tr('Outside the waveform. Waiting…','信号够不着触发线。')
    }
    const knob=find('.knob')
    let origin
@@ -427,6 +458,85 @@
   }
  }
  show[fig.dataset.study]()
+ // A second, independent exercise can sit beside the line of code it explains.
+ const bench=$('#bench')
+ if(bench){
+   bench.hidden=false
+   const q=sel=>bench.querySelector(sel)
+   const exercises={
+    pixel(){
+     bench.innerHTML='<div class="neighbors"></div>'+stepper('u',0,8,1)+stepper('v',0,8,1)+cap(tr('The first eight output intervals, at 5/8 of a source pixel per step. The four weights add up to 64/64.','从方窗左上角走八步。每步跨过 5/8 个源像素，四个权重之和始终是 64/64。'))
+     const [u,v]=bench.querySelectorAll('input')
+     function sample(){
+       const x=u.value*5,y=v.value*5,a=x%8,b=y%8,ix=Math.floor(x/8),iy=Math.floor(y/8)
+       for(const i of [u,v])i.nextElementSibling.value=i.value
+       const p=78+a*18,t=48+b*18
+       let m=''
+       for(let k=0;k<=8;k++)m+=rule(78+k*18,48,78+k*18,192)+rule(78,48+k*18,222,48+k*18)
+       for(let j=0;j<4;j++){
+         const right=j%2,bottom=j>>1,x0=78+144*right,y0=48+144*bottom
+         const weight=(right?a:8-a)*(bottom?b:8-b)
+         const align=right?'start':'end',x1=right?244:56
+         m+=path('M'+x0+' '+y0+'L'+p+' '+t,grid,1.2)
+           +dot(x0,y0,2+Math.sqrt(weight)*1.55,weight?mint:grid,!!weight)
+           +label(x1,y0-6,'('+ (ix+right)+', '+(iy+bottom)+')',slate,align)
+           +label(x1,y0+14,weight+'/64',ink,align,'value')
+       }
+       const desc='('+u.value+', '+v.value+') → ('+x/8+', '+y/8+')'
+       m+=label(150,16,desc,sand,'middle','value')+dot(p,t,4,sand)
+         +path('M'+p+' '+(t-9)+'v18m-9 -9h18',sand,1.4)
+       q('.neighbors').innerHTML=plot(300,215,desc,m)
+     }
+     u.oninput=v.oninput=sample
+     sample()
+    },
+    cartlane(){
+     const games=[5,133,6,261]
+     const slots=new Map([[5,5]])
+     bench.innerHTML=choice(games.map(g=>'#'+g),tr('Request cover','查看封面'))+'<div class="tags"></div><output class="inkLine"></output><button class="restore">'+tr('Reset to #5','重新放入 5 号')+'</button>'+cap(tr('Two of the 128 slots. A miss loads the requested cover before the next click. Try 5 → 133 → 5.','只看 128 个槽里的两个。未命中时先把封面调入，下一次再查。试试 5 → 133 → 5。'))
+     const buttons=bench.querySelectorAll('.picks button')
+     function lookup(index,initial=false){
+       const g=games[index],s=g%128,prev=slots.get(s)
+       buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(j===index)))
+       let m=label(150,24,'#'+g+'  mod 128  →  '+s,sand,'middle','value')
+       for(let slot=5;slot<7;slot++){
+         const x=12+(slot-5)*148,active=s===slot,c=active?sand:grid,value=active?g:slots.get(slot)
+         for(let pin=0;pin<8;pin++)m+=path('M'+(x+15+pin*14)+' 50v9m0 74v9',c,4)
+         m+=path('M'+x+' 66v-7h128v74h-128V66',c,1.6)+dot(x+9,68,1.6,c)
+           +label(x+64,81,'SLOT 0'+slot,slate)
+           +label(x+64,113,value===undefined?'—':'#'+value,value===undefined?grid:mint,'middle','hand')
+       }
+       slots.set(s,g)
+       q('.tags').innerHTML=plot(300,158,'#'+g+' → '+s,m)
+       q('output').value=initial?tr('Slot 5 starts with #5.','5 号槽里已经有了 5 号封面。'):prev===g?tr('Hit · keep #','命中，直接读 ')+g:prev===undefined?tr('Empty · load #','空槽，装入 ')+g:tr('Miss · replace #','未命中，换出 ')+prev+tr(' with #','，装入 ')+g
+     }
+     buttons.forEach((btn,i)=>btn.onclick=()=>lookup(i))
+     q('.restore').onclick=()=>{slots.clear();slots.set(5,5);lookup(0,true)}
+     lookup(0,true)
+    },
+    threads(){
+     bench.innerHTML='<div class="tiles"></div>'+stepper(tr('Block rows left','剩余块行'),1,8,4)+'<output class="inkLine"></output>'+
+       cap(tr('One outer iteration owns a whole block row. A diagonal tile only needs its lower half.','外层循环一次拿走一整行块。对角块只更新下三角。'))
+     const slider=q('input')
+     slider.oninput=()=>{
+       const n=Number(slider.value),d=176/n,x=33
+       slider.nextElementSibling.value=n
+       let m=''
+       for(let i=0;i<n;i++){
+         const y=i*d+12,c=i%2?sand:mint
+         for(let j=0;j<=i;j++)m+='<path d="M'+(x+d*j)+' '+y+'v'+(d-3)+'h'+(d-3)+(i===j?'':'v-'+(d-3))+'Z" stroke="'+c+'" fill="'+c+'" fill-opacity=".36" stroke-width=".9"/>'
+         m+=rule(x+d*(i+1)+2,y+d/2,228,y+d/2)+label(244,y+d/2+4,i+1,c,'start','value')
+       }
+       const count=n*(n+1)/2
+       q('.tiles').innerHTML=plot(300,204,n+' → '+count,m)
+       q('output.inkLine').value=n===1?tr('1 block left · serial','剩下 1 块，串行更新'):tr(count+' tiles · at most '+n+' busy threads',count+' 块，最多 '+n+' 个线程有活干')
+     }
+     slider.oninput()
+    }
+   }
+   exercises[fig.dataset.study]()
+ }
  // A fragment can be visited before a late-loading diagram has acquired its height.
- if(location.hash==='#demo')fig.scrollIntoView({block:'start',behavior:'instant'})
+ const target=location.hash==='#demo'?fig:location.hash==='#bench'?bench:null
+ if(target)target.scrollIntoView({block:'start',behavior:'instant'})
 })()

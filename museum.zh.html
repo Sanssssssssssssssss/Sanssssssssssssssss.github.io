@@ -27,6 +27,10 @@
 <p>两台机器上的文件都叫 <code>灯塔.sav</code>。我给它们各取了一个备份名。要找其中一份，可以翻对应设备的 ZIP，旁边的 JSON 清单里有文件摘要，单独导出一个存档也能核对。</p>
 <p>手记这边有点不同。上面的两张纸条按机器分开，方便试写。桌面版的手记跟着游戏在库里的相对路径走。比如选中 <code>RetroGames</code>，它记的是 <code>GBA/灯塔.gba</code>。换个盘，重新选根目录，里面的层级没变就好找。</p>
 <p>所以，给两台机子各建一座馆、又恰好有相同路径的游戏时，我会把数据目录也分开。光给备份改名字，分不开手记。</p>
+<h2>写到一半，我把窗口关了</h2>
+<p>在桌面版里搜<a href="https://github.com/Sanssssssssssssssss/pixel-museum/blob/39f4db85ba0485bb21b6f030c8ada0a073129a7d/pixelmuseum/storage.py#L33-L43">存手记的那十来行</a>，会先看到一个临时文件。它跟旧手记待在同一个目录里。JSON 写完以后，<code>flush</code> 先把 Python 手里的数据交出去，<code>fsync</code> 再请求系统把文件落盘。最后才轮到 <code>os.replace</code>，把正式文件名交给新版本。</p>
+<p>假设我写到「桥下那个人」就把进程关了，临时文件可能只写进去半个括号。只要还没走到替换，原来的 <code>journal.json</code> 就还在。换个场景，同时开两个窗口，各改一条再先后保存，两个文件都能写得很完整，后存的那份照样可能把先存的盖掉。</p>
+<p>我给这两件事留的检查不一样。前一个重新打开能读就有用。后一个我会在两边各写一句，最后去找两句话。</p>
 <figure class="recording museum-recording"><a href="assets/museum/journal.webp" class="zoom" aria-label="用示例库在像素馆里写手记，重新打开读取"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/museum/journal-still.webp"><img src="assets/museum/journal.webp" alt="用示例库在像素馆里写手记，重新打开读取" loading="lazy"></picture></a><figcaption>用示例库在像素馆里写手记，重新打开读取</figcaption></figure><p class="get-museum"><a href="https://github.com/Sanssssssssssssssss/pixel-museum/releases/latest">下载 Windows 版像素馆 ↗</a></p>
 <p>搬家时我会特地看一眼 <code>PixelMuseumData/journal.json</code>。几百个 G 的游戏那么大，很难漏掉。写了半年的小纸条，倒是一下就能忘在旧电脑上。</p>
 

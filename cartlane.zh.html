@@ -27,6 +27,11 @@
 <p>建库时，给机种和类型目录各画一张图，写进原来那份 RGB565 封面缓存。大图和小图沿用 128 和 80 像素两档。RTL 从熟悉的位置读，单条目的缓存也不用加大。</p>
 <p>下面两段慢放就是测试台跑出来的。左边留意那颗星。原来的库里有经典快捷入口才会多出这一格。只装了 GB 和 GBC，向右两下就能回到 GB。</p>
 <figure class="paired"><a href="assets/cartlane/platforms.gif" class="zoom" aria-label="机种切换"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartlane/platforms.png"><img src="assets/cartlane/platforms.gif" alt="机种切换" loading="lazy"></picture></a><a href="assets/cartlane/genres.gif" class="zoom" aria-label="选择分类"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cartlane/genres.png"><img src="assets/cartlane/genres.gif" alt="选择分类" loading="lazy"></picture></a><figcaption>GB、GBC 和经典收藏　·　分类菜单　／　RTL 仿真慢放</figcaption></figure>
+<h2>第 133 张封面挤掉了谁</h2>
+<p><a href="https://github.com/Sanssssssssssssssss/analogue-pocket-menu-cn/blob/2f130b1efcdde1513d44e3cf1d11da723a59b1c7/core/src/core/cover_picker.sv#L112-L115">两张图加起来</a>是 2 × (128² + 80²) = 45,568 字节。一个槽留 64 KiB，128 个槽占 8 MiB。只看地址低七位，5 号和 133 号都住在 5 号槽。</p>
+<figure id="bench" class="study" hidden></figure>
+<p>试着连续按两次 133。头一回得把 5 号请出去，第二回就能直接画。中途翻到 6 号再回来，133 还在。要是翻到了 261 号，回去就又得读一次。</p>
+<p>我看<a href="https://github.com/Sanssssssssssssssss/analogue-pocket-menu-cn/blob/2f130b1efcdde1513d44e3cf1d11da723a59b1c7/core/src/core/cover_picker.sv#L404-L418">查标签的这段 RTL</a>时会在纸上把游戏编号往右挪两格。送地址的寄存器用掉一拍，RAM 的输出再用掉一拍。拿到的标签里有一位有效位和十一位游戏编号，得跟两拍前的 <code>tg_2</code> 比。一直停在同一张封面上，哪怕接成了当前编号，也很难露馅。</p>
 <h2>旧库里有些东西不能跟着换</h2>
 <p>比如 <code>3.FTG</code>，菜单里可以叫「格斗」。可一份已经玩了很久的 v9 库，我只想改它给人看的名字。原始启动路径、版本和存档文件名，动哪一个都得仔细想想。</p>
 <p>我保留旧游戏条目，只重排菜单。仿真能看出剑有没有画歪。原来的角色还在不在，得插卡读一次档才算数。</p>

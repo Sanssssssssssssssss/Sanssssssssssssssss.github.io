@@ -25,6 +25,10 @@
 <h2>Who opens the world?</h2>
 <p>My Android handheld opens it through GameHub. My friend joins from Windows. During setup the PC does the packaging. The handheld sends its IPv4 address, Windows builds both launchers and <code>Phone.zip</code> goes back to the handheld.</p>
 <p>The archive carries connection details and a password. I send it directly to the other player and keep both out of public troubleshooting screenshots.</p>
+<h2>A clean check on the wrong machine</h2>
+<p>It’s tempting to see a green check on the PC and give the phone a clean bill of health too.</p>
+<p><a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/39dcc9f0fd43680cf89ab3955c7a9dc98e8d1c07/docs/TROUBLESHOOTING.md#L19-L30">The check only reaches the pairing directory on Windows</a>. Matching <code>Phone.zip</code> against <code>Phone/Game</code> tells me the local package agrees with its source. The phone can have both yesterday’s folder and a fresh extraction, with the shortcut still pointing at yesterday’s copy.</p>
+<p>I start at the shortcut I actually tapped, follow it to its container and directory, then match that directory to the pair on the PC. Both sides have a file called <code>ds3sc_launcher.exe</code>. The names match even though the two files belong to different ends of the connection.</p>
 <h2>Which shortcut did we use yesterday?</h2>
 <p>I keep the matched launchers, the separate PC copy and the original phone container. After a network change I check the address and the two launch paths.</p>
 <p>An empty character list under a new identity tells me very little about the old files. I keep a copy on each side and retrace the old launch path before creating another pair. Otherwise we can end up with three pairs of shortcuts and two very different memories of which one we clicked.</p>

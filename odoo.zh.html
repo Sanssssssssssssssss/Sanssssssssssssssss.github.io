@@ -28,6 +28,10 @@
 <p>把门槛放在两千，来回切换一下。未税金额够条件，含税总额过了线。再拖到 1,824，连未税这边也得停下。原话写的是「低于」，刚好相等不算。</p>
 <p>这是我在网页上补的小算例。实际跑的那一单，门槛一直是五千。</p>
 <figure class="paired"><a href="assets/odoo/workbench-approval.gif" class="zoom" aria-label="审批"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/odoo/workbench-approvals.png"><img src="assets/odoo/workbench-approval.gif" alt="审批" loading="lazy"></picture></a><a href="assets/odoo/workbench-readback.gif" class="zoom" aria-label="回读"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/odoo/workbench-trace.png"><img src="assets/odoo/workbench-readback.gif" alt="回读" loading="lazy"></picture></a><figcaption>同一次 Odoo 测试的离线回放　·　点击放大</figcaption></figure>
+<h2>再给它一张同号的单</h2>
+<p>假设销售单和客户的内部编号恰好都是 17。只拿 17 当字典的键，后读到的名字就能盖掉前一个。等到人点批准时，屏幕上那个名字看着很熟，偏偏属于另一张表。</p>
+<p><a href="https://github.com/Sanssssssssssssssss/ERP-agent/blob/fb1198815c1cb7b200c25fcd71392a3c96d60cea/src/erp_harness/app/approval_display.py#L8-L32">审批页补名字时</a>，我会看 <code>(模型, 编号)</code> 这一对。它从拟写入的值和操作前快照里捞关联项，<code>(sale.order, 17)</code> 和 <code>(res.partner, 17)</code> 可以并排放着。<a href="https://github.com/Sanssssssssssssssss/ERP-agent/blob/fb1198815c1cb7b200c25fcd71392a3c96d60cea/src/erp_harness/app/approval_display.py#L35-L46">读名字</a>再按模型拆组，每次最多 20 条。21 个不同的客户要读两趟，同一个客户出现 21 次只查一条。</p>
+<p>还有个小陷阱。请求回读两张主单 <code>[17, 23]</code>，接口说成功，结果却是 <code>[17, 17]</code>。长度对得上，编号集合对不上。这里会在审批展示里记下缺失的依据。至于订单到底改了什么，我还是要看操作后的回读。</p>
 <h2>结果里我会先翻另一张</h2>
 <p>我想看的是批准之后，从 Odoo 再读一遍的结果。S00012 已确认。另一个号 S00009，打开以后还在草稿里。再查发货和开票，两样都没动。</p>
 <p>左边那段录屏可以停在审批页对金额，右边点开回读快照看状态。我给这一单留了两段录像，因为只录到鼠标点下「批准」，正好漏掉了我最想查的那一半。</p>

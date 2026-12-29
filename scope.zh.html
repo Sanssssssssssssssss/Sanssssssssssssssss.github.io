@@ -27,6 +27,10 @@
 <h2>保存的时候，怎么多了个文件夹</h2>
 <p><code>sequence.json</code> 里能找到三个动作和执行顺序。偏偏最想复用的东西都在中间那一步。坐标轴上次怎么设的，用了哪一份采集预设？换台电脑，光认得预设的名字也没用。</p>
 <p>所以我现在拿走的是整个目录。旁边的 <code>configs/</code> 和序列文件放在一起。到了另一台电脑，先让 Runner 打开这个目录，点到 Wave Cap，核对要用的设置。</p>
+<h2>我会故意漏一个文件</h2>
+<p><a href="https://github.com/Sanssssssssssssssss/KeySight-Oscilloscope-Automation-Software/blob/07d35f5b12f75224147c2c4772e03fb7c4a7dda1/keysight_software/qt_app/pages/script_editor.py#L442-L453">序列化那几行</a>里，<code>Delay</code> 把秒数直接写进步骤，<code>Wave Cap</code> 只写一条相对路径 <code>configs/waveform_config.json</code>。同样是保存一个动作，一个把值带走了，一个留了张地址条。</p>
+<p>试着把 <code>Delay</code> 设成 0。<a href="https://github.com/Sanssssssssssssssss/KeySight-Oscilloscope-Automation-Software/blob/07d35f5b12f75224147c2c4772e03fb7c4a7dda1/keysight_software/qt_app/pages/script_editor.py#L455-L475">校验</a>会拦住它。再把时间改回来，假设电脑上少了默认的波形配置。这回步骤本身挑不出毛病。<a href="https://github.com/Sanssssssssssssssss/KeySight-Oscilloscope-Automation-Software/blob/07d35f5b12f75224147c2c4772e03fb7c4a7dda1/keysight_software/qt_app/pages/script_editor.py#L491-L509">保存函数</a>先写序列，轮到复制配置时才问源文件在不在。于是完全可能拿到一份顺序正确、路径也写对了、目标却不存在的文件。</p>
+<p>我会在另一台电脑上从 <code>sequence.json</code> 所在的目录出发，逐个拼出 <code>config</code> 路径，打开读一遍。等这一步过了，再去找 USB 线。</p>
 <figure class="recording scope-recording"><a href="assets/scope/ui-capture.png" class="zoom" aria-label="尚未连接示波器的采集页"><img src="assets/scope/ui-capture.png" alt="尚未连接示波器的采集页" loading="lazy"></a><figcaption>尚未连接示波器的采集页</figcaption></figure>
 <p>最后这张才是实际软件里断开连接时的 Capture 页。到实验台上还得认仪器、检查 VISA 环境和通道，接上探头。屏幕上那条有点毛的曲线，得等这时候才有。</p>
 

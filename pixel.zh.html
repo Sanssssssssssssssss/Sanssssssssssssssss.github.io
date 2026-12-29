@@ -26,6 +26,12 @@
 <p>镜头这头是 400 × 400 的 RAW8，一帧 16 万个采样位置。Bayer 阵列的每个位置只量一种颜色，得借邻居的值，才能凑出 RGB888 的三个分量。</p>
 <p>插值以后，每边从 400 变成 640。一帧要写 409,600 个位置，比原来多出 249,600 个。多出来的数值由原来的采样估算。</p>
 <p>再往后是 DDR3 和 720p 的显示时序。假设就按图里这样居中，用从零开始的坐标，方窗第一行要等显示扫到 <code>y = 40</code>，在 <code>x = 320</code> 才该读出第一个点。到 <code>x = 960</code>，这一行 640 个点已经用完了。</p>
+<h2>插值器里那个 40960</h2>
+<p>我在<a href="https://github.com/Sanssssssssssssssss/ov6946-fpga-image-preprocess-accel-pipeline/blob/cdc0a58af8abd4a877ceaed1b679f3f918b0d05f/src/Video_Image_Processor/bilinear_interpolation.v#L3-L8">模块开头</a>找了一圈，想看 400 除以 640 的地方。找到了两个 40960。</p>
+<p>每往右走一个输出像素，原图上只走了 5/8 格。寄存器给小数留了 16 位，5/8 乘 65,536 刚好是 40,960。每拍做一次加法，走到第八步，正好踩回原图第 5 列。列号从 0 开始算。</p>
+<figure id="bench" class="study" hidden></figure>
+<p>让 <code>u</code> 和 <code>v</code> 都停在 1。十字落在四个采样点中间偏右下，离左边和上边都差 5/8 格。右下角占 5/8 × 5/8，也就是 25/64。左上只占 9/64，另外两个各占 15/64。</p>
+<p>我会先让四个输入都等于 200。四份权重相加正好是 1，出来就还得是 200。接着只点亮右下角，给它 255，三个邻居清零。255 × 25/64 = 99.609375。这回该看到 <strong>100</strong>。<a href="https://github.com/Sanssssssssssssssss/ov6946-fpga-image-preprocess-accel-pipeline/blob/cdc0a58af8abd4a877ceaed1b679f3f918b0d05f/src/Video_Image_Processor/bilinear_interpolation.v#L370-L412">两路 16 位小数相乘</a>以后，小数有了 32 位。<a href="https://github.com/Sanssssssssssssssss/ov6946-fpga-image-preprocess-accel-pipeline/blob/cdc0a58af8abd4a877ceaed1b679f3f918b0d05f/src/Video_Image_Processor/bilinear_interpolation.v#L760-L765">第 10 级</a>把第 31 位加回整数，少了这一步就只剩 99。</p>
 <h2>真上板时，我先看四个角</h2>
 <p>左上角能查起点，右下角能查多读还是少读。再让连续两帧的边框换颜色，看看切帧时有没有把上一帧的一截带进来。</p>
 <p>这部分还得在板上做。现有记录里，除法器通过了 657 组自检，同步延迟测过 6、47、47 拍，顶层跑到了综合。至于相机进来的图有没有对齐、DDR 会不会读空，眼下这张山景帮我算清了位置，实物还得接上。</p>

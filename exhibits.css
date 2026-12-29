@@ -229,3 +229,17 @@
 .entry h1 .phrase{display:inline-block;max-width:100%;vertical-align:baseline}
 .prose .study .exposures button{padding:0}
 @media(max-width:500px){.prose .study{margin-block:1.75em}.byline .hop{font-size:21px}}
+#bench{scroll-margin-top:72px}
+#bench :is(.tags,.tiles,.neighbors){max-width:375px;margin:auto;letter-spacing:0}
+#bench .tiles{max-width:410px}
+#bench .inkLine{font-variant-numeric:tabular-nums}
+#bench .restore{font:500 15px/1.4 var(--sans);margin-top:10px;color:#a1c8d1;text-decoration:underline;text-underline-offset:4px}
+#bench .tags{margin-top:14px}
+#bench[hidden]{display:none}
+@container(max-width:415px){
+ .benchRows :is(td,th){padding-left:5px;font-size:12px}
+ .benchRows td{max-width:11ch}
+ #bench .chart .value{font-size:13px}
+}
+.strip-pair li.filled span{color:var(--sand)}
+.strip-pair li.filled:after{content:'';position:absolute;inset:0;border:1.5px dashed var(--sand);background:#fcc55f1a}

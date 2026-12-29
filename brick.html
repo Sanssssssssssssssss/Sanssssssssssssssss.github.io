@@ -25,6 +25,10 @@
 <h2>Two inventories</h2>
 <p>I save in game, quit, wait for the write to finish and copy the selected saves to the computer. I check the digests and whether the source changed during the copy.</p>
 <p>Separately, I record the files touched by the border install. That’s the list I want on Sunday. If a configuration still matches the one I deployed, I can put its predecessor back. If I tweaked a filter on Saturday I want a copy of that edit first.</p>
+<h2>Three reads of one save</h2>
+<p>Suppose the save stays at 32 KiB while the handheld flips the flag for clearing level six. A size comparison on the PC still looks fine.</p>
+<p><a href="https://github.com/Sanssssssssssssssss/trimui-brick-skill/blob/fe2624d465642ca6a29ebabb65a7cb4203a8dce2/skills/trimui-brick-setup/scripts/card_snapshot.py#L46-L68">The snapshot script</a> records a digest A on the card, copies the file, then reads the copy for B and the source again for C. If A equals B but C changed, the PC faithfully copied a save that was already out of date. If A equals C and B differs, I’d inspect the copy. A file passes when all three agree.</p>
+<p>That’s why I look for <code>complete: true</code> inside <code>manifest.json</code>. It gets written after the last file passes. A halfway decent looking folder can survive an interrupted copy. The next attempt needs a fresh directory.</p>
 <h2>A misleading directory</h2>
 <p>The Brick identifies as TG3040 and the Brick Pro as TG4040. Some systems put a directory called <code>tg5040</code> on both.</p>
 <p>I follow the launch script to the emulator, core and configuration actually used for GB. Then I check whether GBA shares any of those files. I only meant to change GB and GBC.</p>

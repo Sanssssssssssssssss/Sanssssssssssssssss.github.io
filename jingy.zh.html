@@ -27,6 +27,10 @@
 <p>在每个姿势自己的睁眼原画上，先定半闭和全闭，再各补一张中间画。播放顺序写成帧号很短。</p>
 <p><code>1 2 3 4 5 4 3 2 1</code></p>
 <p>去程和回程用的图一样，停留时间却不一样。第 76 毫秒到第 116 毫秒之间，画面一直停在第 5 张。剩下的时间慢慢睁眼，整段 236 毫秒。网页和 Android 用同一套原画和时间点。</p>
+<h2>换件衣服，眼睛往哪儿挪</h2>
+<p>拿「吐槽」这张脸举例。原画是 512 × 512，眼睛中心在 (278, 174)。眨眼用的那一小块宽 144、高 96，往两边各退一半，左上角就在 (206, 126)。<a href="https://github.com/Sanssssssssssssssss/JIngy-AI-Game-Companion/blob/6c9a71a3d43d17a5b82ec1009cc6c1d60358f094/duo/actor.js#L73-L84">换樱花那身衣服</a>，整块还得往左 3、往上 9。差这九个像素，闭眼那一瞬间眉毛就会跳。</p>
+<p>图集里横着排五帧，竖着排五种表情。拖到 46 毫秒，「吐槽」是第四行第三列。按零起点算，<a href="https://github.com/Sanssssssssssssssss/JIngy-AI-Game-Companion/blob/6c9a71a3d43d17a5b82ec1009cc6c1d60358f094/duo/actor.js#L100-L114">要从图集的 (288, 288) 开始取</a>，原样放回刚算出来的位置。</p>
+<p>还有个越眨越黑的问题。半透明的发丝画一次，假设不透明度是 0.5。原地再叠一次就变成 0.75，第三次 0.875。所以每次都先清掉那块矩形，再画完整的一帧。</p>
 <figure class="recording jingy-recording"><a href="assets/jingy/blink-poses.gif" class="zoom" aria-label="小鲸的三组眨眼动作"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/jingy/blink-poses.webp"><img src="assets/jingy/blink-poses.gif" alt="小鲸的三组眨眼动作" loading="lazy"></picture></a><figcaption>小鲸的三组眨眼动作</figcaption></figure>
 <p>眼睛画对了，台词又是另一回事。看这两段。一滴血翻盘，拳头要赶上赢的那一刻。等我说「有点累了」，她会把话说完，才抱紧玩偶。</p>
 <figure class="paired scenes"><a href="assets/jingy/last-heart.gif" class="zoom" aria-label="一滴血反杀"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/jingy/last-heart.webp"><img src="assets/jingy/last-heart.gif" alt="一滴血反杀" loading="lazy"></picture></a><a href="assets/jingy/quiet.gif" class="zoom" aria-label="抱紧玩偶"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/jingy/quiet.webp"><img src="assets/jingy/quiet.gif" alt="抱紧玩偶" loading="lazy"></picture></a><figcaption><a class="visit" href="https://sanssssssssssssssss.github.io/JIngy-AI-Game-Companion/">试玩全部十幕 ↗</a></figcaption></figure>

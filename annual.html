@@ -22,6 +22,10 @@
 <p>There are two fictional companies in RagRag’s offline example. Confirm the suggested name to see page two. Now ask for both firms and open the other report.</p>
 <figure id="demo" class="study annual-study" data-study="annual"><noscript>Open the source notes for the data behind this figure.</noscript></figure>
 <p>Both companies earned 1,000 in the previous period, in units of ten thousand yuan. A test that checked only last year’s revenue would pass with the wrong document open.</p>
+<h2>Three more ways to misspell it</h2>
+<p>Start with 澄川装备. Swap its neighbours to get 澄川备装 and it qualifies. Drop the second character to get 澄装备 and it qualifies too. Swap the two ends to get 备川装澄 and it fails.</p>
+<p><a href="https://github.com/Sanssssssssssssssss/RagRag/blob/aab2a525fe5c367520e111b02022c10a36151239/src/ragrag/company_suggestions.py#L47-L60">The one edit test</a> records the positions that differ. One mismatch qualifies as a substitution. Two have to be adjacent and match in reverse. For strings that differ in length by one, walk along the common prefix, skip a character in the longer string and compare the remaining suffixes.</p>
+<p><a href="https://github.com/Sanssssssssssssssss/RagRag/blob/aab2a525fe5c367520e111b02022c10a36151239/src/ragrag/company_suggestions.py#L81-L103">The caller narrows the search again</a>. With just two characters to go on, the fuzzy path can recover one missing character in a three character alias. Substituting a character in a name that short could change half its identity. If two candidates qualify, being first in the list carries no extra confidence.</p>
 <h2>Follow one cell</h2>
 <p>For the typo, the script returns a candidate, <code>990001-2024</code>. Confirmation lets it fetch page two. A query naming both companies pauses for a narrower scope, even with both names spelt correctly.</p>
 <p>Put a finger on 1,200. Trace left to the revenue row and up to the current-period heading. The unit is printed a line higher still. That line is easy to lose at a chunk boundary.</p>

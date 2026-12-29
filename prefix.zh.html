@@ -19,13 +19,20 @@
 </header>
 <div class="storygrid"><aside class="contents"><div class="sticky"><strong>机器的梦</strong><a href="prefix.zh.html" aria-current="page">vLLM Infra Lab</a><a href="odoo.zh.html" >ERP-agent</a><a href="annual.zh.html" >RagRag</a><a href="fold.zh.html" >Long Horizon</a><a href="threads.zh.html" >OpenMP Cholesky</a></div></aside>
 <div class="prose"><p>54.50 毫秒和 486.20 毫秒。拿后一个除以前一个，8.92 倍。</p>
-<p>我差点把「快了九倍」写进标题。可这块表在模型吐出第一个 token 时就停了。后面那几百个字，我还得坐在这儿等。</p>
+<p>我差点把「快了九倍」写进标题。可这块表在模型吐出第一个 token 时就停了。余下那一段，得等到什么时候？</p>
 <figure id="demo" class="study prefix-study" data-study="prefix"><noscript>这张图需要 JavaScript，可在文末查看原始记录。</noscript></figure>
 <p>图里的点都来自 vLLM Infra Lab 的测试记录。先看默认的 16 和 SHA256。显卡是笔记本上的 RTX 4070，8 GB 显存，WSL2 里跑 Qwen3-8B，AWQ-Marlin。每组十次请求。</p>
 <h2>这 431.70 毫秒省在哪儿</h2>
-<p>我把开头 1,024 个 token 分成两种写法。一组每次都换，另一组十次都用同一份系统提示。一个块装 16 个 token，整段就占 64 个块。前面算过的部分还留在缓存里，后面的请求就有机会接着用。</p>
+<p>一组每次都换提示词，目标长度是 1,024 个 token。另一组十次都用同一份 1,024 个 token 的系统提示，末尾另外提问。一个块装 16 个 token，整段就占 64 个块。前面算过的部分还留在缓存里，后面的请求就有机会接着用。</p>
 <p>两组的预填充总时间从 <strong>5.0183 秒</strong>降到 <strong>0.4665 秒</strong>。这是十次加在一起。图上那 431.70 毫秒是两组首个 token 等待时间的中位数之差。看起来很接近的两种说法，拿来相减可就乱了。</p>
-<p>再看表格最底下那一行。输出从每秒 22.57 个 token 到 33.53 个，约 1.49 倍。如果有人问一篇长回答多久能写完，我还得把整次请求量完。</p>
+<p>再看表里的输出速度。输出从每秒 22.57 个 token 到 33.53 个，约 1.49 倍。</p>
+<h2>10 次请求，怎么会命中 96.32%</h2>
+<p>我起初在纸上写了个 9/10，第一条填缓存，后九条都能用上。再看<a href="https://github.com/Sanssssssssssssssss/vllm-infra-lab/blob/f295e874505515f8d8730caf8c6d3d2b0ff8a535/reports/benchmarks/2026-05-09-vllm-awq-marlin-prefix-cache-block16-sha256.csv#L2-L3">原始 CSV 的两行数据</a>，共用前缀那组在计时前已经单独跑过一次。更要紧的是，我连分母都选错了。</p>
+<p><a href="https://github.com/Sanssssssssssssssss/vllm-infra-lab/blob/f295e874505515f8d8730caf8c6d3d2b0ff8a535/scripts/bench_prefix_cache_blocks.py#L529-L538">脚本取两次计数器的差</a>。这十条请求一共查了 10,631 个 token，命中 10,240 个。正好是 10 × 1,024。剩下 391 个，足够让十条请求都只命中一部分。把块长换到 32，共用的那一段正好也能切成 32 个整块。</p>
+<h2>把秒表按到最后一个字</h2>
+<p>点「等到结束」。整次请求的中位数从 <strong>1,345.72 ms</strong> 到 <strong>484.60 ms</strong>。这回算出来是 2.78 倍。可我把表格往右看了几列，发现独立那组写了 320 个 token，共用这组一共才写了 185 个。上限都设了 32，好几条提前收笔了。</p>
+<p>再往旁边看一列就更有意思了。相邻两个输出 token 的间隔，中位数是 <strong>27.39 ms 和 27.12 ms</strong>。开头省了四百多毫秒，真正逐字往外写的时候，两边只差 0.27 ms。</p>
+<p>下次我会把同一批提示各跑两遍，一遍开缓存，一遍关掉，固定每条都写够 32 个 token。第一条单列出来，再比余下九条。这样才能回答我最初想问的那句，等同一段话写完，究竟能省多久。</p>
 <h2>有一行没进表</h2>
 <p>块长换到 32，另一次启动要给 4,096 的上下文留 0.56 GiB，能分给 KV 缓存的只剩 0.55 GiB。启动失败。</p>
 <p>参数没动，再试一次，跑完了。</p>

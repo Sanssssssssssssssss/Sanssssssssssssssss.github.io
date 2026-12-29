@@ -28,6 +28,10 @@
 <pre><code class="language-powershell">python $cli locate --job $job --chapter '第10话'
 </code></pre>
 <p>Here <code>$cli</code> points to <code>scripts/manga_loader.py</code> and <code>$job</code> identifies the edition. I look for the volume and <code>reading_page</code>. When I split the book differently for my Kindle I keep a separate job so both sets of bookmarks make sense.</p>
+<h2>The page sitting on the binding line</h2>
+<p>Forget the chapter numbers for a minute. The opening pages have offsets 0, 3 and 6. A first volume with six sheets covers <code>[0, 6)</code>. That open end matters. Offset 6 belongs to volume II and its reader page is 6 − 6 + 1. Test with <code>&gt;</code> instead of <code>&gt;=</code> and you can send a reader to a nonexistent seventh page of volume I.</p>
+<p>Now split after chapter 1 and select chapter 2. The paper boats move from page 4 of volume I to page 1 of volume II. Checking only the last chapter would miss that crossing.</p>
+<p>The little calculation works for the nine sheets above. When I resume a real edition, <a href="https://github.com/Sanssssssssssssssss/manga-loader/blob/53ad775100c831ea01506b0159261333d6aff592/skills/manga-loader/scripts/manga_loader.py#L113-L133">the CLI reads its saved task plan</a>. The <code>resume</code> guard checks the schema and options. An old plan with delivery steps stops at the local entry point. Revisiting an edition should never send another copy to my Kindle.</p>
 <h2>Break a copy</h2>
 <p>The verification script renders the PDF pages back out and checks their order, volumes, title, author and three bookmarks. Then it truncates a PDF, checks for a failure, restores the original and runs the check again.</p>
 <p>I like that last test. The file can still be called volume II long after the cat inside it has become unreadable.</p>

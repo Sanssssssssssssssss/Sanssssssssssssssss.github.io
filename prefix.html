@@ -18,13 +18,20 @@
 <div class="artleaf"><svg viewBox="0 0 86 72" class="sketch flash" aria-hidden="true"><path d="M4 46Q9 28 29 7M21 54Q31 40 64 22M33 67Q62 51 81 53"/></svg><a class="spread zoom" href="assets/prefix/inference.webp"><img src="assets/prefix/inference.webp" alt="vLLM Infra Lab" fetchpriority="high"></a><span class="folioNumber">01<em>/</em>05<svg viewBox="0 0 244 105" class="sketch loop" aria-hidden="true"><path d="M174 9C113 7 17 26 6 61C-10 117 219 104 237 44C250 5 137 2 66 37"/></svg></span></div>
 </header>
 <div class="storygrid"><aside class="contents"><div class="sticky"><strong>Machine dreams</strong><a href="prefix.html" aria-current="page">vLLM Infra Lab</a><a href="odoo.html" >ERP-agent</a><a href="annual.html" >RagRag</a><a href="fold.html" >Long Horizon</a><a href="threads.html" >OpenMP Cholesky</a></div></aside>
-<div class="prose"><p>486.20 ms divided by 54.50 ms is 8.92. I nearly put “nine times faster” in the headline. My stopwatch had stopped at the first token. I still had several hundred more to wait for.</p>
+<div class="prose"><p>486.20 ms divided by 54.50 ms is 8.92. I nearly put “nine times faster” in the headline. My stopwatch had stopped at the first token. How long was the rest of the answer?</p>
 <figure id="demo" class="study prefix-study" data-study="prefix"><noscript>Open the source notes for the data behind this figure.</noscript></figure>
 <p>Start with 16 and SHA256. These are logged vLLM runs from an 8 GB RTX 4070 Laptop under WSL2, running Qwen3-8B with AWQ-Marlin. Each batch contains ten requests.</p>
 <h2>Where the 431.70 ms went</h2>
-<p>One batch used distinct 1,024-token prompts. The other reused a 1,024-token system prefix. At 16 tokens per block that’s 64 blocks whose work can be reused while the cache holds them.</p>
+<p>One batch used distinct prompts targeting 1,024 tokens. The other reused a 1,024-token system prefix. At 16 tokens per block that’s 64 blocks whose work can be reused while the cache holds them.</p>
 <p>Total prefill time dropped from <strong>5.0183 s to 0.4665 s</strong> across ten requests. The 431.70 ms in the plot is a difference between medians of first-token latency. Those two statistics have different denominators.</p>
-<p>Output moved from 22.57 to 33.53 tokens per second, about 1.49×. To quote a time for the whole answer I’d need an end-to-end measurement.</p>
+<p>Output moved from 22.57 to 33.53 tokens per second, about 1.49×.</p>
+<h2>How do ten requests hit 96.32% of the time?</h2>
+<p>I’d pencilled in nine out of ten. One request fills the cache, nine use it. Then I opened <a href="https://github.com/Sanssssssssssssssss/vllm-infra-lab/blob/f295e874505515f8d8730caf8c6d3d2b0ff8a535/reports/benchmarks/2026-05-09-vllm-awq-marlin-prefix-cache-block16-sha256.csv#L2-L3">the two CSV rows</a>. The shared case had already run a warmup. I’d also picked the wrong denominator.</p>
+<p><a href="https://github.com/Sanssssssssssssssss/vllm-infra-lab/blob/f295e874505515f8d8730caf8c6d3d2b0ff8a535/scripts/bench_prefix_cache_blocks.py#L529-L538">The benchmark subtracts two counter snapshots</a>. It saw 10,631 token queries and 10,240 hits. That’s exactly ten copies of the 1,024-token prefix. There are still 391 queried tokens left over. Every request could have a partial hit. The prefix also divides cleanly into 32 blocks of 32 tokens each.</p>
+<h2>Let the clock run to the end</h2>
+<p>Pick <em>Whole request</em>. Median latency fell from <strong>1,345.72 to 484.60 ms</strong>, a factor of 2.78. Scroll across that CSV and the two batches turn out to have written very different amounts. They both had a cap of 32 tokens per answer. The distinct batch produced 320 tokens in all. The shared batch stopped at 185.</p>
+<p>My favourite column is the gap between successive output tokens. The medians were <strong>27.39 and 27.12 ms</strong>, just 0.27 ms apart. Most of the drama on the first chart happens before the second word has a chance to arrive.</p>
+<p>For another run I’d replay identical prompts with caching on and off, force each answer to run for 32 tokens and keep the cold request in its own row. Then I could put a number on how much sooner I’d finish reading the same amount of text.</p>
 <h2>The missing row</h2>
 <p>On one launch with 32-token blocks, a 4,096-token context needed 0.56 GiB of KV space. Only 0.55 GiB was available. The same settings started on retry.</p>
 <p>I kept the failed launch in the notes. That last 0.01 GiB is what I’d want to know about before trying this on another 8 GB laptop.</p>

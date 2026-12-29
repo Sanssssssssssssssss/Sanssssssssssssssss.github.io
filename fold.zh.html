@@ -23,9 +23,12 @@
 <p>这里借第 42 行演一遍。第一次读到 <code>if ready: return</code>，后来改成 <code>if ready: send()</code>。点一下「取旧记录」，看看折进摘要里的那句话还剩多少用处。</p>
 <figure id="demo" class="study fold-study" data-study="fold"><noscript>这张图需要 JavaScript，可在文末查看原始记录。</noscript></figure>
 <h2>摘要里的一句「已经检查」</h2>
-<p>跑一次搜索，几百行结果里可能只用得上其中三行。全塞回下一轮请求很浪费。我把原始输出另存，给读过的内容记下两样东西，哪次执行拿到的，以及当时文件内容的摘要值。</p>
-<p>下一轮想用那三行，先查来源。文件已经变了，就得重新读。取回来的原文也占位置，要和系统指令、工具定义、最近几轮对话放在一起算预算。</p>
+<p>跑一次搜索，几百行结果里可能只用得上其中三行。我把原始输出另存，拿编号去翻那三行。取回来的原文也占位置，要和系统指令、工具定义、最近几轮对话放在一起算预算。</p>
 <p>我反而会把用户后来补的一句「这个入口要保留」原样留下。过了四十轮，少一屏日志还能再查，把这句话总结没了，下一次重构很可能直接把入口删掉。</p>
+<h2>一张旧收据，还能证明什么</h2>
+<p><a href="https://github.com/Sanssssssssssssssss/long-horizon-coding-harness/blob/790dff763572dd40594dd8488b34fa68ae2ca8e5/benchmarks/context_folding.py#L166-L193">翻历史记录</a>时，我特意去找 <code>current_verification=false</code>。原始输出保存得再好，也只能证明那次执行看到了什么。文件后来又改过，旧输出照样可以完好无损。网页里把 v1 和 v2 摊开，是为了让这件事看得见。</p>
+<p>切到另一个工作目录、仓库根目录或跟踪记录时，<a href="https://github.com/Sanssssssssssssssss/long-horizon-coding-harness/blob/790dff763572dd40594dd8488b34fa68ae2ca8e5/benchmarks/context_folding.py#L78-L87">旧索引会失效</a>。在同一个工作目录里改一行，目录名没变，光查这一层当然发现不了。我要验收修改，得重新读文件，或者重跑那条命令。</p>
+<p>再算一笔。<a href="https://github.com/Sanssssssssssssssss/long-horizon-coding-harness/blob/790dff763572dd40594dd8488b34fa68ae2ca8e5/benchmarks/context_folding.py#L318-L341">发请求前的预留量</a>拿序列化后的 UTF-8 字节数起算，加 1,024，每条消息再加 32，最后留出输出上限。假设这一包 6,000 字节，8 条消息，最多回 2,048，账上先留 <strong>9,328</strong>。只剩 9,327 就发不出去。这个数是没接分词器时用来守预算的估算，拿去当实际消耗，中文尤其吃亏。</p>
 <h2>那多过的 27 项呢</h2>
 <p>SCB 的八阶段任务里，普通摘要那次是 500/566，一次折叠配置跑到 527/566。把两行的预算也抄上来，读法就变了。</p>
 <p>前者有 500 万 token，每阶段 24 次响应，请求超时 180 秒。后者有 1,500 万，每阶段 48 次，超时 600 秒。同一张表里还留着一次 561/566 的历史记录。</p>
