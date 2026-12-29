@@ -208,13 +208,17 @@ const layouts=[
 })()
 
 function openRocket(){
- const alt=tr('Rocket Raccoon winks and holds the little tin rocket. Thanos gives him bunny ears with the Infinity Gauntlet.','火箭浣熊捧着窗边那枚铁皮火箭，眨着眼。灭霸悄悄用无限手套在他脑后比了个耶。')
+ const alt=tr('A photo collage. Rocket leans over a railing beside Thanos in gold armour.','实拍拼照。火箭浣熊从栏杆后探出头，身旁站着穿金色盔甲的灭霸。')
  modal(tr('A snapshot from orbit','一张太空合照'),
   '<div class="keepsake snapshot"><figure>'+
-   '<img src="assets/art/one-snap.svg" width="1000" height="764" alt="'+alt+'">'+
+   '<div class="photoBooth" role="img" aria-label="'+alt+'">'+
+   '<img src="assets/art/rocket.jpg" alt=""><img class="titan" src="assets/art/thanos.png" alt="">'+
+   '<img class="rail" src="assets/art/rocket.jpg" alt=""></div>'+
    '<figcaption>'+tr('One snap. Everyone’s still here.','咔嚓一声，谁也没消失。')+
     '<svg viewBox="0 0 80 50" aria-hidden="true"><path d="M8 32C9 10 23 9 29 24C38 6 55 11 50 24Q46 34 24 43Q17 33 11 28M59 10l5-7M62 18l12-5M61 25l8 2"/></svg>'+
-   '</figcaption></figure></div>')
+   '</figcaption></figure>'+
+    '<a class="photoSources" href="assets/art/credits.html" target="_blank" rel="noopener">'+
+    tr('Photo collage · Contributor19 &amp; Chris','实拍拼照 · Contributor19 与 Chris')+' ↗</a></div>')
 }
 
 // A postcard from the desk. Links are reachable only when the card is face down.

@@ -145,8 +145,15 @@ html:has(.home){background:#040406}
 #overlay:has(.keepsake) .pophead{padding:0;justify-content:flex-end;margin:0 -3% 8px}
 #overlay:has(.keepsake) #dlgtitle{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .keepsake{perspective:1700px;container-type:inline-size}
-#overlay:has(.snapshot){width:min(754px,97vw,calc(105dvh - 84px));max-height:98dvh;padding:8px min(3vw,2.8dvh) 22px}
+#overlay:has(.snapshot){width:min(754px,97vw,calc(104dvh - 105px));max-height:98dvh;padding:8px min(3vw,2.8dvh) 22px}
 #overlay:has(.snapshot) .pophead{margin-bottom:12px}
+.photoBooth{position:relative;aspect-ratio:1000/764;overflow:hidden;isolation:isolate;background:#462320}
+.photoBooth img{position:absolute;width:155%;left:0;top:-20%;max-width:none;height:auto}
+.photoBooth .titan{width:137%;top:9%;left:1%;filter:sepia(.23) saturate(1.35) drop-shadow(-.9cqw 1cqw 1.5cqw #260e107d)}
+.photoBooth .rail{clip-path:polygon(0 44.8%,12% 47.8%,47% 55.2%,68% 59.6%,100% 65%,100% 100%,0 100%)}
+.photoBooth:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 53% 42%,transparent 45%,#1a0d1940 95%),linear-gradient(125deg,#ffbf6217,transparent 57%,#fb671e22)}
+.snapshot .photoSources{display:table;margin:3.7% auto 0;padding:.5em;color:#f7e4c5;font:500 clamp(11px,2cqw,13px)/1.4 var(--sans)}
+.snapshot .photoSources:hover{text-decoration:underline}
 .snapshot figure{position:relative;rotate:2deg;padding:2.15% 2.15% 0;background:linear-gradient(118deg,#eadbbf,#fff5db 40%,#f4e6ce 92%,#e3d2b6);color:#2c293d;border-radius:2px;box-shadow:0 6px 17px #05030980,inset 0 0 0 1px #fffae2}
 .snapshot figure:before{content:"";position:absolute;top:0;left:6%;width:26%;height:6%;rotate:-13deg;opacity:.85;background:repeating-linear-gradient(94deg,#ffe8a31a 0 2px,transparent 2px 5px),#e2bd74bd;clip-path:polygon(0 3%,99% 0,98% 18%,100% 36%,98% 61%,100% 84%,99% 100%,0 97%,1% 82%,0 58%,2% 36%)}
 .snapshot figcaption{display:flex;gap:4%;align-items:center;justify-content:center;padding:3.2% 0 4%;font:600 5.7cqw/1.1 var(--hand);rotate:-1deg}
