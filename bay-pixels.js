@@ -98,50 +98,245 @@ function harbourDisplay(lcd){
    type('PRESS START',80,123,cream,1,true)
    type('BEST '+String(best).padStart(5,'0'),80,134,sea,1,true)
  }
- const tileColors=[null,[gold,'#c16428','#fff5a0'],['#69dcc1','#286d75','#b8ffdc'],['#9199fa','#494ba5','#cac6ff'],['#ff9183','#b44968','#ffd6a6'],['#6bb4ee','#325eaa','#b8ffff']]
- function tile(x,y,v,ghost=false){
-   const [main,dark,light]=tileColors[v]
-   if(ghost){
-     ctx.globalAlpha=.63
-     for(const a of [0,7])for(const b of [0,7])rect(x+a,y+b,3,3,main)
-     rect(x+1,y+1,8,8,'#102235');ctx.globalAlpha=1
-     return
+ const colors=[null,['#ffb539','#b9522b','#ffef93','#fffdca'],['#4bc9ad','#186666','#a0ffd6','#28938b'],['#9394f5','#484097','#e1cbff','#6565d2'],['#fa816a','#a13459','#ffd79f','#d5575f'],['#62b5f1','#345094','#b6f7ff','#3f80cb']]
+ // One pixel per LCD dot, even when a piece is moving at an angle.
+ const sprites=colors.map((palette,i)=>{
+   if(!i)return
+   const tile=document.createElement('canvas')
+   tile.width=tile.height=10
+   const pen=tile.getContext('2d')
+   const rows=i===1?[
+     '...2222...','..111111..','.20033000.','2003333000','2033333300',
+     '0033333320','0003333201','.10033001.','..111111..','....00....'
+   ]:[
+     '.22222220.','2200000001','2011111031','2013303031','2013033031',
+     '2010333031','2033333031','2000000031','0333333331','.11111111.'
+   ]
+   rows.forEach((line,y)=>[...line].forEach((n,x)=>{
+     if(n!=='.'){pen.fillStyle=palette[n];pen.fillRect(x,y,1,1)}
+   }))
+   return tile
+ })
+ function tile(x,y,v){ctx.drawImage(sprites[v],Math.round(x),Math.round(y))}
+ const px=x=>5+11*x,py=y=>6+11*y
+ function guide(x,y,v){
+   const c=v===1?gold:colors[v][0]
+   ctx.globalAlpha=.17
+   rect(x,y,10,10,c)
+   ctx.globalAlpha=.93
+   for(const i of [0,1])for(const j of [0,1]){
+     rect(x+i*7,y+j*9,3,1,c)
+     rect(x+i*9,y+j*7,1,3,c)
    }
-   rect(x,y,10,10,dark);rect(x,y,10,8,main);rect(x,y,9,1,light);rect(x,y,1,7,light)
-   if(v===1){rect(x+1,y+1,8,8,'#f78a32');star(x+5,y+4,cream,3);rect(x+4,y+3,3,3,'#ffffec')}
-   else{rect(x+2,y+2,6,1,dark);rect(x+2,y+3,1,4,dark);rect(x+6,y+4,1,2,light)}
+   if(v===1)star(x+5,y+5,cream,1)
+   ctx.globalAlpha=1
  }
- function play(s,t,replay){
-   rect(0,0,160,144,night);rect(3,4,91,135,'#346076');rect(4,5,89,133,'#0c1729')
-   for(let y=0;y<Bay.H;y++)for(let x=0;x<Bay.W;x++){
-     const v=s.grid[y*Bay.W+x]
-     if(v)tile(5+x*11,6+y*11,v)
-     else rect(9+x*11,10+y*11,1,1,'#304760')
+ function active(s,now,still,showGuide){
+   const floor=Bay.floor(s),rest=s.rest/22,m=s.motion
+   if(showGuide&&floor>s.y){
+     for(const [x,y,v] of Bay.cells(s,s.x,floor))guide(px(x),py(y),v)
    }
-   if(!s.finished){
-     for(const [x,y,v] of Bay.cells(s,s.x,Bay.floor(s)))tile(5+x*11,6+y*11,v,true)
-     for(const [x,y,v] of Bay.cells(s))tile(5+x*11,6+y*11,v)
+   let x=s.x,y=s.y,angle=0
+   if(m&&!still){
+     const dir=m.command==='turn'?1:m.command==='back'?-1:0
+     const dt=now-m.at*Bay.tick
+     if(dt>=0&&dt<90){
+       const left=Math.max(0,1-dt/(dir?90:43))**2
+       x+=(m.x-s.x)*left;y+=(m.y-s.y)*left
+       angle=-dir*Math.PI*.5*left
+     }
    }
-   const age=s.t-s.flash
-   if(s.fx.length&&age<17){
-     ctx.globalAlpha=1-age/17
-     for(const [x,y] of s.fx)star(10+11*x,11+11*y-age*.38,cream,Math.floor(1+age/4))
-     ctx.globalAlpha=1
+   const c=Math.cos(angle),d=Math.sin(angle)
+   if(angle){
+     // A thin arc shows which way the cargo is turning around the lamp.
+     for(const [dx,dy] of s.part.slice(1)){
+       for(let i=1;i<=4;i++){
+         const a=angle+Math.sign(angle)*i*.13
+         rect(px(x+dx*Math.cos(a)-dy*Math.sin(a))+5,py(y+dx*Math.sin(a)+dy*Math.cos(a))+5,1,1,i>2?'#657193':cream)
+       }
+     }
    }
-   type(replay?'REPLAY':'SCORE',127,7,sea,1,true)
-   type(String(s.score).padStart(5,'0'),127,18,cream,2,true)
-   type('NEXT',127,40,'#b5c6e0',1,true)
+   for(const [dx,dy,v] of s.part){
+     const a=px(x+dx*c-dy*d),b=py(y+dx*d+dy*c)
+     tile(a,b,v)
+     if(rest&&floor===s.y)rect(a,b+9,Math.ceil(10*rest),1,cream)
+   }
+ }
+ // Pixel fragments inherit the position and ink of the tile they came from.
+ // The same motion can be reproduced by stepping a saved voyage.
+ function spray(x,y,v,ms,power){
+   const u=ms/270
+   if(u<0||u>=1)return
+   const n=2+Math.floor(5*power)
+   for(let i=0;i<n;i++){
+     const seed=(x*7+y*11+i*37)%53,side=(i%2?1:-1)
+     const dx=side*u*(7+seed%16)*(power+.62),dy=u*(u*46-19-(seed%22))
+     const colour=i%3===0?cream:colors[v][i%2?2:0]
+     if(i===0&&u<.52&&power>.55)star(x+dx,y+dy,colour)
+     else rect(x+dx,y+dy,u<.38?2:1,1,colour)
+   }
+ }
+ function falling(hit,ms,settled){
+   const f=1+ms/hit.hit,left=hit.distance*(1-f*f)
+   const grid=hit.stages[0]?.before||settled
+   for(let i=0;i<grid.length;i++){
+     if(grid[i]&&!hit.locked.some(([x,y])=>x+y*Bay.W===i))tile(px(i%8),py(i>>3),grid[i])
+   }
+   for(const [x,y,v] of hit.locked){
+     const a=px(x),b=py(y-left)
+     const extent=Math.min(39,11*(hit.distance-left))
+     for(let j=0;j<4;j++){
+       const len=extent*(1-j*.24)
+       ctx.globalAlpha=.09+j*.13
+       rect(a+1,b-len,8,len,colors[v][0])
+       rect(a+1+(j%2)*6,b-len-3,1,len+3,cream)
+     }
+     ctx.globalAlpha=1;tile(a,b,v)
+   }
+ }
+ function contact(hit,ms){
+   if(ms>=270)return
+   const power=.21+.79*Math.min(1,hit.distance/10)
+   for(const [x,y,v] of hit.locked){
+     const a=px(x),b=py(y)
+     if(ms<92){
+       ctx.globalAlpha=.65*(1-ms/92)
+       rect(a,b+1,10,8,cream)
+       ctx.globalAlpha=1
+     }
+     if(ms<145){
+       const w=5+ms*.18*power
+       for(const sign of [-1,1])rect(a+5+sign*w-3,b+8-ms*.018,6,1,ms<70?cream:colors[v][2])
+     }
+     spray(a+5,b+8,v,ms,power)
+   }
+ }
+ function cascade(stage,ms,depth){
+   for(const [x,y,to,v] of stage.fall){
+     const u=Math.max(0,Math.min(1,(ms-119)/128))
+     const bounce=to!==y&&ms>=247?Math.sin((ms-247)*Math.PI/53)*1.6:0
+     tile(px(x),py(y+(to-y)*u*u)-bounce,v)
+   }
+   for(const i of stage.remove){
+     const x=px(i%8),y=py(i>>3),v=stage.before[i],delay=(i%8)*6
+     if(stage.lights&&ms<115&&v===1){
+       for(const k of [i+1,i+8]){
+         if(!stage.remove.has(k)||stage.before[k]!==1||k===i+1&&i%8===7)continue
+         rect(x+4,y+4,k===i+1?13:2,k===i+8?13:2,gold)
+       }
+     }
+     const t=ms-delay
+     if(t<95){
+       tile(x,y,v)
+       if(t>=0){
+         ctx.globalAlpha=Math.min(1,.2+t/65)
+         rect(x-1,y+1,12,8,cream)
+         rect(x,y,10,10,'#fff8bc')
+         ctx.globalAlpha=1
+         if(stage.lights&&v===1)star(x+5,y+4,'#fff',Math.floor(3+t/18))
+       }
+     }else{
+       const age=t-95
+       if(age<55)rect(x-1,y+4,12,Math.max(1,4-Math.floor(age/12)),age<35?cream:gold)
+       spray(x+5,y+5,v,age,1)
+     }
+   }
+   if(ms>=96&&ms<205){
+     const u=(ms-96)/109
+     let bottom=0
+     for(const i of stage.remove)bottom=Math.max(bottom,i>>3)
+     const y=Math.max(10,py(bottom)-4-u*13)
+     const label=depth>1?'X'+depth:'+'+stage.points
+     const w=label.length*6
+     rect(46-w/2,y-2,w+5,11,'#101934')
+     type(label,49,y+1,night,1,true)
+     type(label,49,y,cream,1,true)
+   }
+ }
+ function water(t){
+   rect(0,0,160,144,night)
+   rect(3,4,91,135,'#48708d')
+   rect(4,5,89,133,'#101934')
+   for(let y=0;y<12;y++){
+     if(y>4)rect(4,5+11*y,89,11,['#14203d','#172641','#1c2a49','#20314e','#273b56','#142b49','#122340'][y-5])
+     for(let x=0;x<8;x++)rect(9+11*x,10+11*y,1,1,'#344464')
+   }
+   for(let i=0;i<23;i++)rect(7+(i*31)%85,9+(i*47)%82,1,1,Math.sin(i+t*1.5)>.91?'#70859d':'#374765')
+   for(const [x,w,h] of [[17,13,7],[36,19,9],[59,20,14],[76,15,8]])hill(x,114,w,h,'#17243d')
+   for(let j=0;j<10;j++){
+     const x=5+j*8,h=3+j*7%10
+     rect(x,117-h,7,h,'#101d35')
+     rect(x+2,119-h,2,1,j%2?'#755259':'#96704d')
+     rect(x+2+Math.sin(t*1.3+j)*2,118+j*7%17,j%3+2,1,j%3?'#354564':'#544452')
+   }
+   for(let j=0;j<12;j++)rect(2,10+j*11,2,1,j%3?'#375068':sea)
+ }
+ function keeper(t,cheer){
+   const x=112,y=119-Math.round(cheer*6+Math.sin(t*3)*.8)
+   rect(x-3,132,8,2,night)
+   rect(x-4,y+5,8,6,'#d8753d');rect(x-3,y+6,5,4,gold)
+   for(const i of [-5,2])rect(x+i,y+11,4,2,'#bc7952')
+   rect(x,y-9,1,4,gold);rect(x-1,y-10,3,3,cream)
+   rect(x-6,y-5,13,10,gold);rect(x-8,y-2,17,5,'#f0933c')
+   rect(x-5,y-4,11,8,'#ffda80');rect(x-5,y-3,10,6,night)
+   for(const i of [-4,1]){
+     if(cheer>.24){rect(x+i,y-1,3,1,sea);rect(x+i,y,1,1,sea);rect(x+i+2,y,1,1,sea)}
+     else rect(x+i,y-1,2,Math.sin(t*2.2)>.977?1:3,sea)
+   }
+   rect(x-5,y+4,11,2,'#fe6143');rect(x+5,y+5,7,2,'#ff834c')
+   rect(x+11,y+4+Math.sin(t*6),3,2,'#fe6143')
+   for(const i of [-1,1])rect(x+i*6-1,y+6-cheer*5,3,3,gold)
+ }
+ function panel(s,t,replay,ms,depth,still){
+   const inClear=s.chain&&ms>=0&&ms<s.chain*Bay.stageMs+360
+   const cheer=inClear&&depth<s.chain?Math.sin(Math.PI*(ms%Bay.stageMs)/Bay.stageMs):0
+   const points=inClear?s.impact.stages[Math.min(depth,s.chain-1)].points:0
+   let score=s.score
+   if(ms<0)score-=s.last+5+(s.count===Bay.limit?300:0)
+   if(inClear){
+     const prev=s.impact.stages[depth-1]?.points||0
+     const roll=depth>=s.chain?1:Math.min(1,Math.max(0,(ms%Bay.stageMs-75)/155))
+     score-=s.last-prev-Math.round((points-prev)*roll)
+   }
+   type(replay?'REPLAY':'SCORE',127,6,sea,1,true)
+   type(String(score).padStart(5,'0'),127,18-cheer*2,inClear?gold:cream,2,true)
+   rect(100,38,54,1,'#374271')
+   type('NEXT',127,44,'#a6bedc',1,true)
    if(s.count+1<Bay.limit){
      const p=Bay.piece(s.count+1),xs=p.map(c=>c[0]),ys=p.map(c=>c[1])
-     const a=121-(Math.max(...xs)+Math.min(...xs))*5.5,b=63-(Math.max(...ys)+Math.min(...ys))*5.5
+     const a=122-(Math.max(...xs)+Math.min(...xs))*5.5,b=65-(Math.max(...ys)+Math.min(...ys))*5.5
      for(const [x,y,v] of p)tile(a+11*x,b+11*y,v)
-   }else type('DAWN',127,62,gold,1,true)
-   if(s.last&&age<45)type('+'+s.last,127,91,gold,1,true)
-   else type(s.count+' / 40',127,91,'#aec5dc',1,true)
-   ctx.save();ctx.beginPath();ctx.rect(97,99,63,45);ctx.clip()
-   rect(97,100,63,44,sky);hill(109,139,22,13,'#36486d');tower(145,139,t);hill(141,141,23,7,night)
-   rect(97,141,63,3,'#376b8b');rect(126+Math.sin(t)*5,142,14,1,gold)
+   }else type('DAWN',127,64,gold,1,true)
+   const combo=Math.min(s.chain,depth+1)
+   type(inClear?(combo>1?'CHAIN X'+combo:'+'+points):s.count+' / 40',127,87,inClear?gold:'#c1d4e9',1,true)
+   ctx.save();ctx.beginPath();ctx.rect(97,98,63,46);ctx.clip()
+   for(const [i,c] of ['#111b39','#233858','#55496b','#af5b65','#de7956','#1d395c'].entries())rect(97,98+7*i,63,11,c)
+   hill(109,132,20,11,'#3b3758');tower(145,135,t)
+   hill(142,137,22,7,night);hill(102,139,27,10,'#111a32')
+   for(let i=0;i<10;i++)rect(98+(i*23)%60+Math.sin(t+i)*2,137+i%6,3+i%5,1,i%3?'#3e6079':'#d97c51')
+   keeper(t,cheer)
+   if(!still&&inClear)for(let i=0;i<5;i++)star(99+i*8,106+Math.sin(t*6+i)*6,i%2?sea:gold,1)
    ctx.restore()
+ }
+ function play(s,t,replay,now,still){
+   const hit=s.impact,ms=hit&&!still?Math.max(0,now-hit.at*Bay.tick)-hit.hit:Infinity
+   const depth=Math.floor(ms/Bay.stageMs),stage=hit?.stages[depth]
+   water(t)
+   ctx.save();ctx.beginPath();ctx.rect(4,5,89,133);ctx.clip()
+   if(stage&&ms%Bay.stageMs>95&&ms%Bay.stageMs<185){
+     const u=(ms%Bay.stageMs-95)/90
+     ctx.translate(Math.round(Math.cos(u*9)*(1-u)*(depth?2:1)),0)
+   }else if(ms>=0&&ms<100&&hit.distance>1){
+     const power=Math.min(1,hit.distance/9)
+     ctx.translate(0,Math.round(power*2.7*Math.cos(ms*.057)*(1-ms/100)))
+   }
+   if(ms<0)falling(hit,ms,s.grid)
+   else if(stage)cascade(stage,ms%Bay.stageMs,depth+1)
+   else for(let i=0;i<s.grid.length;i++)if(s.grid[i])tile(px(i%8),py(i>>3),s.grid[i])
+   if(ms>=0&&ms<270)contact(hit,ms)
+   ctx.restore()
+   if(!s.finished&&(ms>=0||s.motion))active(s,now,still,!stage||s.motion||s.age>18)
+   panel(s,t,replay,ms,depth,still)
  }
  function banner(top,bottom){
    rect(9,47,142,51,'#060c20');rect(9,47,142,1,gold);rect(9,97,142,1,gold)
@@ -165,9 +360,13 @@ function harbourDisplay(lcd){
    for(let j=0;j<4;j++)if(t>100+70*j)type('SANS'[j],56+j*12,86,cream,2)
    for(let j=0;j<5;j++)if(t>390+47*j)type('COLOR'[j],66+j*6,107,['#f98198','#88a9ff','#a3e06b',gold,sea][j])
  }
- return (s,mode,t,best,replay,bootMs)=>{
+ return (s,mode,t,best,replay,bootMs,now=0,still=false)=>{
    if(mode==='boot'){boot(bootMs);return}
    if(mode==='title'){title(t,best);return}
+   if(mode==='done'&&!still&&s.impact&&now-s.impact.at*Bay.tick<s.impact.hit+220+s.chain*Bay.stageMs){
+     play(s,t,replay,now,still)
+     return
+   }
    if(mode==='done'){
      dusk(t)
      type(replay?'REPLAY':s.finished==='full'?'BAY FULL':'DAYBREAK',80,18,cream,2,true)
@@ -177,7 +376,7 @@ function harbourDisplay(lcd){
      type('SELECT / SCORES',80,134,sea,1,true)
      return
    }
-   play(s,t,replay)
+   play(s,t,replay,now,still)
    if(mode==='pause')banner('PAUSED','PRESS START')
  }
 }

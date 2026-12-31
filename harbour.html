@@ -7,6 +7,10 @@
 <title>Lantern Bay · Sans</title>
 <link rel="icon" href="assets/art/lantern-bay.webp">
 <link rel="stylesheet" href="harbour.css">
+<link rel="stylesheet" href="sound.css">
+<script defer src="sound.js"></script>
+<script defer src="bay-cart.js"></script>
+<script defer src="bay-effects.js"></script>
 <script defer src="vendor/bay-touch.js"></script>
 <script defer src="vendor/folio-input.js"></script>
 <script defer src="bay-engine.js"></script>
@@ -16,7 +20,7 @@
 <body class="cold">
 <header>
 <a class="return" href="index.html#player-two">← Player two</a>
-<div><button id="again" title="Insert cartridge again" aria-label="Insert cartridge again">↻</button><button id="zoom" aria-pressed="false" title="Enlarge the LCD">
+<div><button type="button" id="musicSwitch" aria-label="Play music" aria-pressed="false" title="Play music"><i></i><i></i><i></i><i></i><i></i></button><button id="again" title="Insert cartridge again" aria-label="Insert cartridge again">↻</button><button id="zoom" aria-pressed="false" title="Enlarge the LCD">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg>
 Zoom</button>
 <button class="scores">Scores ↗</button></div>
@@ -28,12 +32,17 @@ Zoom</button>
 <span>Play it again <svg viewBox="0 0 62 43" aria-hidden="true"><path d="M2 35Q55 47 50 3M39 16L50 3L59 18"/></svg></span>
 </button>
 <div class="console">
-<div class="bootCart" aria-hidden="true"><img src="assets/art/lantern-bay.webp" alt="" width="1199" height="1312"></div>
+<div class="bootCart" aria-hidden="true">
+  <div class="cartridge">
+    <div class="front face"><img src="assets/art/lantern-bay.webp" alt="" width="1199" height="1312"></div>
+    <div class="rear face"><img src="assets/art/lantern-bay-back.webp" alt="" width="1199" height="1312"><span>For player two.</span></div>
+  </div>
+</div>
 <div class="slot" aria-hidden="true"></div><i class="switch"></i>
 <img class="shell" fetchpriority="high" src="assets/art/emerald.webp" alt="" width="982" height="1602">
 <i class="power"></i>
-<canvas width="160" height="144" tabindex="0" aria-label="Lantern Bay. Tap to start. Drag to move, tap to rotate, swipe down to drop."></canvas>
-<button class="key left" data-key="left" title="Move left" aria-label="Move left"></button><button class="key right" data-key="right" title="Move right" aria-label="Move right"></button><button class="key up" data-key="up" title="Rotate" aria-label="Rotate"></button><button class="key down" data-key="down" title="Soft drop" aria-label="Soft drop"></button><button class="key a" data-key="a" title="A · Rotate" aria-label="A · Rotate"></button><button class="key b" data-key="b" title="B · Drop" aria-label="B · Drop"></button><button class="key select" data-key="select" title="Select · Scores" aria-label="Select · Scores"></button><button class="key start" data-key="start" title="Start · Pause" aria-label="Start · Pause"></button>
+<canvas width="160" height="144" tabindex="0" aria-label="Lantern Bay. Tap to start. Drag to move, tap left or right to rotate. Swipe vertically to drop."></canvas>
+<button class="key left" data-key="left" title="Move left" data-face="←" aria-label="Move left"></button><button class="key right" data-key="right" title="Move right" data-face="→" aria-label="Move right"></button><button class="key up" data-key="up" title="Hard drop" data-face="↑" aria-label="Hard drop"></button><button class="key down" data-key="down" title="Soft drop" data-face="↓" aria-label="Soft drop"></button><button class="key a" data-key="a" title="A · Clockwise" data-face="A" aria-label="A · Clockwise"></button><button class="key b" data-key="b" title="B · Counterclockwise" data-face="B" aria-label="B · Counterclockwise"></button><button class="key select" data-key="select" title="Select · Scores" data-face="Select" aria-label="Select · Scores"></button><button class="key start" data-key="start" title="Start · Pause" data-face="Start" aria-label="Start · Pause"></button>
 <button id="cat" aria-label="Pet the cat" tabindex="-1"></button><i id="heart" aria-hidden="true">♥</i>
 </div>
 <div class="record">
@@ -51,11 +60,12 @@ Zoom</button>
 <h2 id="how">Lantern Bay</h2>
 <p>Stack the deliveries by the lighthouse. Fill a row or connect three gold lights edge to edge. Watch for a second cascade as the crates fall.</p>
 <div class="keyline"><b>← →　↓</b><span>Move · soft drop</span></div>
-<div class="keyline"><b>A　↑</b><span>Rotate</span></div>
-<div class="keyline"><b>B　Space</b><span>Drop now</span></div>
+<div class="keyline"><b>A ↻　B ↺</b><span>Turn right · left</span></div>
+<div class="keyline"><b>↑　Space</b><span>Drop now</span></div>
 <div class="keyline"><b>Start　↵</b><span>Play · pause</span></div>
 <div class="keyline"><b>Select</b><span>Scores and replays</span></div>
-<p>On the glass, drag sideways, tap to rotate, swipe down to drop. Press F for fullscreen.</p>
+<p>Drag sideways. Tap the left half to turn left, the right half to turn right. Swipe up or down to drop. F toggles fullscreen, M toggles music.</p>
+<label class="keyline">Game sounds<input type="checkbox" id="effects" checked></label>
 <p class="small">5 per delivery, 100 per row and 30 per connected light. Cascades multiply the clear bonus. Deliver all 40 for 300 more.</p>
 </dialog>
 <dialog id="board" aria-labelledby="rank">

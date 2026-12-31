@@ -67,6 +67,7 @@ dialog :is(a,button){color:var(--mint);min-height:36px;text-underline-offset:4px
 dialog a,dialog button:hover{text-decoration:underline}
 .keyline,.top,.personal,#leaders button{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:41px;border-bottom:1px solid #46535577}
 .keyline b,#record,#leaders b{font:600 16px var(--mono);color:var(--sand)}
+@media(max-width:370px){.keyline,.keyline b{font-size:14px}}
 .small{font-size:14px;color:#b5c1c3;line-height:1.6;text-wrap:pretty}
 .top{margin-top:20px}
 #leaders{margin:0;padding:0;list-style:none}
@@ -93,53 +94,135 @@ dialog a,dialog button:hover{text-decoration:underline}
  header div{flex-direction:column;gap:3px}
  header{align-items:start}
 }
-.zoom .console{width:min(96vw,calc((100svh - 125px) * 1.07),720px);padding-top:0;aspect-ratio:1.111}
-.zoom .shell,.zoom .power,.zoom #heart,.zoom #cat,.zoom .key,.zoom .cart,.zoom .record{display:none}
+.zoom .console{width:min(92vw,calc((100svh - 300px - env(safe-area-inset-top)) * 1.08),600px);padding-top:0;aspect-ratio:1.111}
+.zoom .shell,.zoom .power,.zoom #heart,.zoom #cat,.zoom .cart,.zoom .record{display:none}
 .zoom canvas{inset:0;width:100%;height:100%;box-shadow:0 0 0 10px #21262c,0 0 0 12px #66857b,0 16px 45px #0009}
 .zoom main{display:flex;flex-direction:column;justify-content:center;gap:20px;padding:calc(58px + env(safe-area-inset-top)) 0 12px}
 .zoom #zoom{color:var(--sand)}
+.zoom canvas:focus-visible{outline:2px solid #a3e4c8;outline-offset:10px}
+#effects{accent-color:var(--mint);width:20px;height:20px;cursor:pointer}
+.zoom .playbar{margin-top:154px}
+.zoom .console{--unit:clamp(40px,12vw,50px);--cross:23%;--keys:100%;--mid:calc(var(--keys) + 98px)}
+.zoom .console .key{
+ display:grid;place-items:center;top:var(--mid);left:var(--cross);z-index:2;
+ width:var(--unit);height:var(--unit);border-radius:6px;font:600 22px/1 var(--mono);
+ background:linear-gradient(#34413e,#182221);color:var(--mint);
+ box-shadow:0 4px 0 #09100e,0 5px 7px #0007,inset 0 1px 0 #709283,inset 0 -2px 0 #111;
+}
+.zoom .key:after{content:attr(data-face)}
+.zoom .console:before{content:"";position:absolute;top:var(--mid);left:var(--cross);translate:-50% -50%;width:calc(var(--unit)*1.3);height:calc(var(--unit)*1.3);background:radial-gradient(circle,#111c1b 31%,#36453f 33%,#23312c 37%)}
+.zoom .console .key.up{top:calc(var(--mid) - var(--unit))}
+.zoom .console .key.down{top:calc(var(--mid) + var(--unit))}
+.zoom .console .key.left{left:calc(var(--cross) - var(--unit))}
+.zoom .console .key.right{left:calc(var(--cross) + var(--unit))}
+.zoom .console .key:is(.a,.b){width:calc(var(--unit)*1.24);height:calc(var(--unit)*1.24);border-radius:50%;color:var(--sand);font-size:24px;background:radial-gradient(circle at 50% 50%,#1d292a 12%,#243635 56%,#3b4d49 58%,#22312f 69%)}
+.zoom .console .key.a{left:87%;top:calc(var(--mid) - 18px)}
+.zoom .console .key.b{left:calc(87% - var(--unit)*1.4);top:calc(var(--mid) + 8px)}
+.zoom .console .key:is(.start,.select){display:none}
+.zoom .console .key:is(.pressed,:active){transform:translateY(3px);box-shadow:0 0 15px #99ecc93b,inset 0 4px 10px #000b;background:#243631;color:#ffffd0}
+@media(min-width:960px),(min-width:530px) and (orientation:landscape) and (max-height:590px){
+ .zoom .console{--cross:-103px;--mid:60%;--unit:50px;width:min(calc(100vw - 408px),calc((100svh - 144px)*1.1),720px)}
+ .zoom .console .key.a{left:calc(100% + 140px)}
+ .zoom .console .key.b{left:calc(100% + 70px)}
+ .zoom .playbar{margin-top:0}
+}
+@media(min-width:530px) and (max-height:520px) and (orientation:landscape){
+ .zoom main{padding:0;min-height:100svh}
+ .zoom .console{--cross:-82px;--mid:66%;--unit:42px;width:min(calc(100vw - 338px),calc((100svh - 45px)*1.1))}
+ .zoom .console .key.a{left:calc(100% + 118px)}
+ .zoom .console .key.b{left:calc(100% + 60px)}
+ .zoom header{padding:3px 2vw;pointer-events:none}
+ .zoom header :is(a,button){pointer-events:auto;min-height:35px}
+ .zoom header div{display:grid;grid-template-columns:auto auto;gap:3px 12px}
+ .zoom .playbar{top:48px;bottom:auto;left:0;width:155px;font-size:18px}
+ .zoom .playbar button{min-height:35px}
+}
+@media(max-width:529px) and (orientation:landscape){
+ .zoom .console{--unit:36px;--cross:23%;--mid:calc(100% + 86px);width:80vw}
+ .zoom main{padding-top:140px}
+ .zoom .playbar{position:static;flex-direction:row;margin-top:140px;width:100%}
+}
+@media(max-width:350px){header .return{font-size:16px}header div{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 main{perspective:1400px;overflow:clip}
 #again{font:400 25px/1 Archivo}
 .console{transform-style:preserve-3d;transform-origin:50% 0}
-.bootCart,.slot,.switch{position:absolute;pointer-events:none;opacity:0}
-.bootCart{width:75%;left:12.5%;top:-6%;transform-style:preserve-3d;z-index:-1}
-.bootCart img{height:auto;width:100%;display:block;filter:drop-shadow(0 6px 0 #222237) drop-shadow(0 13px 8px #030506bd)}
-.slot{width:77%;height:3%;left:11.5%;top:1%;z-index:-2;background:#061612;border-radius:6px;box-shadow:0 0 0 5px #1f8f51,0 -5px 0 4px #6feb99}
+/* All faces share one pivot. The outer perspective layer stays behind the
+   receiver throughout insertion, even when a corner of the cartridge swings forward. */
+.bootCart,.slot,.switch{position:absolute;pointer-events:none;visibility:hidden}
+body.boot :is(.bootCart,.slot,.switch){visibility:visible}
+.bootCart{width:65.8%;left:17.1%;top:2.2%;aspect-ratio:100/116.8;perspective:1150px;perspective-origin:50% 40%;container-type:inline-size;z-index:-1}
+.cartridge{width:100%;height:100%;position:relative;transform-style:preserve-3d}
+.cartridge>*{display:block;position:absolute;backface-visibility:hidden}
+.cartridge .face{inset:0;transform:translateZ(6cqw)}
+.cartridge .rear{transform:rotateY(180deg) translateZ(6cqw)}
+.cartridge .face img{position:absolute;display:block;left:-4.9%;top:-1.36%;width:110.45%;height:103%;pointer-events:none}
+.cartridge .rear img{left:-4.5%;width:109.5%;height:102.6%}
+.cartridge .rear span{position:absolute;top:29.1%;left:15%;width:70%;text-align:center;rotate:-4deg;font:600 8.5cqw/1.7 Caveat,cursive;color:#ffdeb0;opacity:.9;text-shadow:0 1px #372d3a}
+.cartridge .face:after{content:"";position:absolute;inset:0;border-radius:7% 7% 4% 4%;background:linear-gradient(110deg,transparent 34%,#ffe8be30 45%,#fff3d83d 51%,transparent 63%) 150% 50% / 330% 100% no-repeat}
+.cartridge .rim{
+ background:linear-gradient(#e9d8ff55,transparent 16%,#19162b99 42%,#141322 48%,#a69aae 52%,#221e36aa 61%,#f7dfed55 96%,#51425a),
+   linear-gradient(#a494b7aa,#9587aa99),#483c5d;
+ filter:brightness(calc(.67 + var(--light)*.46))
+}
+.cartridge .socket{background:#151623;box-shadow:inset 0 0 2cqw #03040b}
+.cartridge .edgePins,.cartridge .pads{background:repeating-linear-gradient(90deg,#5e4934 0 3%,#493822 3% 5%,#c38b42 5% 7%,#ffda7a 7% 8%) 0 0 / 40% 100%;box-shadow:inset 0 0 1.5cqw #3b1f15}
+.cartridge .pads{left:16%;width:68%;height:3.1cqw;bottom:1.6cqw}
+.slot{width:69.8%;height:3.6%;left:15.1%;top:1.25%;z-index:-2;background:linear-gradient(#022118,#091812 40%,#04060b);border-radius:6px;box-shadow:0 0 0 2px #205e44,0 -3px 0 3px #5bcc8c,0 -7px 8px #051b1470}
 .switch{top:6%;left:3.3%;width:2.2%;height:5.4%;border-radius:55%;background:repeating-linear-gradient(#111b1d 0 2px,#53655f 2px 3px);z-index:-1}
 body.cold .power,body.boot .power{background:#501b13;box-shadow:0 0 4px 3px #211519;width:2%;aspect-ratio:1;translate:-50% -50%;animation:none;opacity:1}
 body.cold .shell,body.boot .shell{filter:brightness(.78) drop-shadow(0 18px 23px #0008)}
 body.cold canvas,body.boot canvas{background:#08090c;box-shadow:none}
-body.boot .console{animation:receiver 2050ms both}
-body.boot .bootCart{animation:seat 2050ms both}
-body.boot .slot{animation:lip 2050ms both}
-body.boot .switch{animation:clickOn 2050ms both}
 body.cold .cart,body.boot .cart{opacity:0;pointer-events:none;transition:none}
 body.cold .console{visibility:hidden}
-body.boot .playbar{opacity:.12}
-body.boot .power{animation:ignition 2050ms both}
-body.boot .shell{animation:shellLight 2050ms both}
+body.boot .playbar{opacity:0;pointer-events:none}
 body.boot .key,body.boot #cat{pointer-events:none}
-@keyframes receiver{
- 0%{transform:translateY(57%) rotateX(-22deg) scale(.91)}
- 33%,52%{transform:translateY(54%) rotateX(-15deg) scale(.95)}
- 59%{transform:translateY(56%) rotateX(-14deg) scale(.95)}
- 65%{transform:translateY(53.6%) rotateX(-15deg) scale(.95)}
- 95%,100%{transform:none}
+body.boot{--seat:2600ms}
+body.boot .console{animation:bay-receiver var(--seat) both}
+body.boot .bootCart{animation:bay-seat var(--seat) both}
+body.boot .cartridge{animation:bay-flip var(--seat) both}
+body.boot .face:after{animation:bay-shine var(--seat) both}
+body.boot .slot{animation:bay-lip var(--seat) both}
+body.boot .switch{animation:bay-switch var(--seat) both}
+body.boot .power{animation:bay-ignition var(--seat) both}
+body.boot .shell{animation:bay-light var(--seat) both}
+@keyframes bay-receiver{
+ 0%{transform:translateY(59%) rotateX(-17deg) scale(.95)}
+ 34%{transform:translateY(58%) rotateX(-13deg) scale(.96)}
+ 56%,68%{transform:translateY(54%) rotateX(-13deg) scale(.96)}
+ 72%{transform:translateY(55.7%) rotateX(-12deg) scale(.96)}
+ 77%{transform:translateY(53.9%) rotateX(-13deg) scale(.96)}
+ 97%,100%{transform:none}
 }
-@keyframes seat{
- 0%{transform:translate3d(-70%,-95%,-26px) rotateY(25deg) rotateZ(-20deg);opacity:0}
- 12%{opacity:1}
- 29%{transform:translate3d(2%,-94%,-15px) rotateY(-5deg) rotateZ(2deg)}
- 39%{transform:translate3d(0,-89%,-13px)}
- 48%{transform:translate3d(0,-77%,-10px)}
- 59%{transform:translate3d(0,19%,-10px)}
- 63%{transform:translate3d(0,12%,-10px)}
- 68%,100%{transform:translate3d(0,15%,-10px);opacity:1}
+@keyframes bay-seat{
+ 0%{transform:translate3d(-21%,-104%,-22px);opacity:0}
+ 7%{opacity:1}
+ 17%{transform:translate3d(-7%,-110%,-22px)}
+ 33%{transform:translate3d(-4%,-111%,-21px)}
+ 49%{transform:translate3d(1.3%,-105%,-19px)}
+ 55%{transform:translate3d(0,-99%,-18px);animation-timing-function:ease-in}
+ 62%{transform:translate3d(0,-82%,-17px)}
+ 64%{transform:translate3d(0,-81%,-16px);animation-timing-function:cubic-bezier(.47,0,.79,.52)}
+ 72%{transform:translate3d(0,2%,-15px)}
+ 75%{transform:translate3d(0,-1%,-15px)}
+ 79%,100%{transform:translate3d(0,3%,-15px);opacity:1}
 }
-@keyframes lip{0%,61%{opacity:1;transform:translate3d(0,0,-19px) rotateX(42deg)}72%,100%{opacity:0}}
-@keyframes clickOn{0%,74%{opacity:1;transform:translateY(38%) translateZ(-3px)}81%{transform:translateY(-10%) translateZ(-3px);opacity:1}93%,100%{opacity:0}}
-@keyframes ignition{0%,79%{background:#501b13;box-shadow:0 0 4px 3px #211519}81%{background:#fffacc;box-shadow:0 0 15px 8px #ff7223}100%{background:#ffbe41;box-shadow:0 0 11px 2px #ff7325}}
-@keyframes shellLight{0%,78%{filter:brightness(.78) drop-shadow(0 18px 22px #0008)}100%{filter:brightness(1) drop-shadow(0 21px 21px #0009)}}
+@keyframes bay-flip{
+ 0%{transform:rotateZ(-12deg) rotateX(24deg) rotateY(-24deg)}
+ 15%{transform:rotateZ(-4deg) rotateX(15deg) rotateY(-8deg)}
+ 17%{transform:rotateZ(-4deg) rotateX(16deg) rotateY(-10deg);animation-timing-function:cubic-bezier(.44,0,.54,1)}
+ 49%{transform:rotateZ(2deg) rotateX(21deg) rotateY(184deg)}
+ 55%,100%{transform:rotateZ(0) rotateX(0) rotateY(180deg)}
+}
+@keyframes bay-shine{
+ 0%,12%{background-position:146% 50%}
+ 32%{background-position:0 50%}
+ 35%{background-position:120% 50%}
+ 56%,100%{background-position:-30% 50%}
+}
+@keyframes bay-lip{0%,72%{opacity:1;transform:translate3d(0,0,-26px) rotateX(48deg)}80%,100%{opacity:0}}
+@keyframes bay-switch{0%,78%{opacity:1;transform:translateY(38%) translateZ(-3px)}84%{transform:translateY(-10%) translateZ(-3px);opacity:1}95%,100%{opacity:0}}
+@keyframes bay-ignition{0%,83%{background:#501b13;box-shadow:0 0 4px 3px #211519}84%{background:#fffacc;box-shadow:0 0 15px 8px #ff7223}100%{background:#ffbe41;box-shadow:0 0 11px 2px #ff7325}}
+@keyframes bay-light{0%,82%{filter:brightness(.78) drop-shadow(0 18px 22px #0008)}100%{filter:brightness(1) drop-shadow(0 21px 21px #0009)}}
 @media(max-width:400px){header div{gap:11px}}
 @media(prefers-reduced-motion:reduce){.bootCart,.slot,.switch{display:none}}

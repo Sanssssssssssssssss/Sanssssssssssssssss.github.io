@@ -7,6 +7,10 @@
 <title>灯火湾 · Sans</title>
 <link rel="icon" href="assets/art/lantern-bay.webp">
 <link rel="stylesheet" href="harbour.css">
+<link rel="stylesheet" href="sound.css">
+<script defer src="sound.js"></script>
+<script defer src="bay-cart.js"></script>
+<script defer src="bay-effects.js"></script>
 <script defer src="vendor/bay-touch.js"></script>
 <script defer src="vendor/folio-input.js"></script>
 <script defer src="bay-engine.js"></script>
@@ -16,7 +20,7 @@
 <body class="cold">
 <header>
 <a class="return" href="index.zh.html#player-two">← 二号玩家</a>
-<div><button id="again" title="重看插卡开机" aria-label="重看插卡开机">↻</button><button id="zoom" aria-pressed="false" title="放大屏幕">
+<div><button type="button" id="musicSwitch" aria-label="播放音乐" aria-pressed="false" title="播放音乐"><i></i><i></i><i></i><i></i><i></i></button><button id="again" title="重看插卡开机" aria-label="重看插卡开机">↻</button><button id="zoom" aria-pressed="false" title="放大屏幕">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg>
 放大</button>
 <button class="scores">成绩榜 ↗</button></div>
@@ -28,12 +32,17 @@
 <span>再插一次 <svg viewBox="0 0 62 43" aria-hidden="true"><path d="M2 35Q55 47 50 3M39 16L50 3L59 18"/></svg></span>
 </button>
 <div class="console">
-<div class="bootCart" aria-hidden="true"><img src="assets/art/lantern-bay.webp" alt="" width="1199" height="1312"></div>
+<div class="bootCart" aria-hidden="true">
+  <div class="cartridge">
+    <div class="front face"><img src="assets/art/lantern-bay.webp" alt="" width="1199" height="1312"></div>
+    <div class="rear face"><img src="assets/art/lantern-bay-back.webp" alt="" width="1199" height="1312"><span>For player two.</span></div>
+  </div>
+</div>
 <div class="slot" aria-hidden="true"></div><i class="switch"></i>
 <img class="shell" fetchpriority="high" src="assets/art/emerald.webp" alt="" width="982" height="1602">
 <i class="power"></i>
-<canvas width="160" height="144" tabindex="0" aria-label="灯火湾。点击开始，左右拖动，轻点旋转，下滑直落。"></canvas>
-<button class="key left" data-key="left" title="左移" aria-label="左移"></button><button class="key right" data-key="right" title="右移" aria-label="右移"></button><button class="key up" data-key="up" title="旋转" aria-label="旋转"></button><button class="key down" data-key="down" title="加速下降" aria-label="加速下降"></button><button class="key a" data-key="a" title="A · 旋转" aria-label="A · 旋转"></button><button class="key b" data-key="b" title="B · 直接落下" aria-label="B · 直接落下"></button><button class="key select" data-key="select" title="Select · 成绩榜" aria-label="Select · 成绩榜"></button><button class="key start" data-key="start" title="Start · 暂停或继续" aria-label="Start · 暂停或继续"></button>
+<canvas width="160" height="144" tabindex="0" aria-label="灯火湾。点击开始，左右拖动，点左右半屏旋转，上滑或下滑直落。"></canvas>
+<button class="key left" data-key="left" title="左移" data-face="←" aria-label="左移"></button><button class="key right" data-key="right" title="右移" data-face="→" aria-label="右移"></button><button class="key up" data-key="up" title="直落到底" data-face="↑" aria-label="直落到底"></button><button class="key down" data-key="down" title="加速下降" data-face="↓" aria-label="加速下降"></button><button class="key a" data-key="a" title="A · 顺时针旋转" data-face="A" aria-label="A · 顺时针旋转"></button><button class="key b" data-key="b" title="B · 逆时针旋转" data-face="B" aria-label="B · 逆时针旋转"></button><button class="key select" data-key="select" title="Select · 成绩榜" data-face="Select" aria-label="Select · 成绩榜"></button><button class="key start" data-key="start" title="Start · 暂停或继续" data-face="Start" aria-label="Start · 暂停或继续"></button>
 <button id="cat" aria-label="摸摸猫" tabindex="-1"></button><i id="heart" aria-hidden="true">♥</i>
 </div>
 <div class="record">
@@ -51,11 +60,12 @@
 <h2 id="how">灯火湾</h2>
 <p>往灯塔下卸货。填满一行，或者让三盏金灯上下左右相连，就能消除。箱子落下来还能接着连消。</p>
 <div class="keyline"><b>← →　↓</b><span>移动 · 加速下降</span></div>
-<div class="keyline"><b>A　↑</b><span>旋转</span></div>
-<div class="keyline"><b>B　Space</b><span>直接落下</span></div>
+<div class="keyline"><b>A ↻　B ↺</b><span>顺时针 · 逆时针</span></div>
+<div class="keyline"><b>↑　Space</b><span>直接落下</span></div>
 <div class="keyline"><b>Start　↵</b><span>开始 · 暂停</span></div>
 <div class="keyline"><b>Select</b><span>成绩榜与回放</span></div>
-<p>在屏幕上左右拖动，轻点旋转，下滑直落。按 F 切换全屏。</p>
+<p>左右拖动，点左半屏逆时针转，点右半屏顺时针转。上滑或下滑直落。F 切换全屏，M 开关音乐。</p>
+<label class="keyline">游戏音效<input type="checkbox" id="effects" checked></label>
 <p class="small">每组货物 5 分，每行 100 分，连灯时每盏 30 分。消除分数乘以连锁层数。送完 40 组再加 300 分。</p>
 </dialog>
 <dialog id="board" aria-labelledby="rank">

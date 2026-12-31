@@ -1,0 +1,89 @@
+/* The tiny level meter is also a single-press mute switch. */
+#musicSwitch{display:flex;align-items:center;justify-content:center;gap:2px;color:inherit;min-width:30px;font-size:0}
+#musicSwitch i{display:block;width:2px;height:14px;border-radius:2px;background:currentColor;transform:scaleY(.24)}
+#musicSwitch i:nth-child(2){height:18px;animation-delay:-.49s}
+#musicSwitch i:nth-child(3){height:22px;animation-delay:-.17s}
+#musicSwitch i:nth-child(4){height:17px;animation-delay:-.63s}
+#musicSwitch i:nth-child(5){height:12px;animation-delay:-.28s}
+#musicSwitch.playing{color:var(--sand,#ffcf82)}
+#musicSwitch.playing i{transform:scaleY(.84);animation-name:meter;animation-duration:.92s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+#musicSwitch:hover{color:#93e1c5}
+@keyframes meter{0%,100%{transform:scaleY(.32)}30%{transform:scaleY(.96)}57%{transform:scaleY(.52)}76%{transform:scaleY(.75)}}
+@media(max-width:1100px){.mast .quick{gap:3px}}
+@media(max-width:410px){.mast .signature>a.by{display:none}.mast .quick{gap:1px}}
+@media(max-width:380px){header:has(.return) div{gap:8px}}
+
+/* Recessed tape transport. The label and hubs share the original 1586 × 992 coordinates. */
+#overlay:has(.tapes){
+ --keyMetal:linear-gradient(180deg,#fff2d2 0%,#d3b995 4%,#e9d8b9 52%,#fff1ce 95%,#ccb496 100%);
+ width:min(92vw,454px,88dvh);max-width:96vw;max-height:96dvh;
+ padding:0;border:0;border-radius:20px;overflow:visible;color:#ffedcf;background:transparent;
+ box-shadow:0 6px 0 #11181d,0 10px 1px #07090c,0 16px 50px 14px #000b;
+}
+#overlay:has(.tapes)::backdrop{background:radial-gradient(ellipse at 48% 46%,#15192140,#030609b8);backdrop-filter:blur(6px)}
+#overlay:has(.tapes) .pophead{position:absolute;right:2.7%;top:1.8%;margin:0;z-index:3}
+#overlay:has(.tapes) #dlgtitle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#overlay:has(.tapes) .pophead button{width:36px;height:36px;color:#f7e5be}
+#overlay:has(.tapes) .pophead button:hover{color:#ffb767;background:#0002}
+.tapes{
+ container-type:inline-size;position:relative;border-radius:20px;padding:0 4.4% 5.7%;
+ background:linear-gradient(120deg,#fff2,transparent 40%),
+   repeating-linear-gradient(0deg,#ffffff03 0 1px,#00000009 1px 2px),linear-gradient(#283337,#182429 68%,#253339);
+ box-shadow:inset 0 1px 1px #b9bfb9,inset 0 0 0 2px #92999445,inset 1px -4px 3px #0c1113,inset 8px 0 12px -10px #eae5c266;
+}
+.deckHead{display:flex;gap:2.5cqw;height:clamp(47px,14cqw,60px);align-items:center}
+.deckHead img{filter:brightness(0) invert(1) sepia(.45);width:19%;max-height:8.2cqw;object-fit:contain}
+.deckHead span,.dial b{font:700 clamp(9px,2.7cqw,12px)/1 Archivo,sans-serif;letter-spacing:.14em;color:#e8d8b8}
+.deckStripes{width:7.8%;height:3.3cqw;transform:skew(-24deg);background:linear-gradient(90deg,#e2714c 0 29%,transparent 29% 35%,#f8c071 35% 64%,transparent 64% 70%,#86bbac 70%)}
+.deckLight{background:#161917;width:7px;aspect-ratio:1;border-radius:50%;box-shadow:0 1px 1px #d2c8b94d,inset 0 1px 2px #000}
+.spinning .deckLight{background:#e2ffd8;box-shadow:0 0 4px 1px #84ffdb,0 0 10px 2px #95e9ae70}
+.grille{width:20%;height:4.8cqw;margin-left:auto;margin-right:15%;background:radial-gradient(#080d12 1px,#626861 1.6px,transparent 1.8px) 0 0/6px 6px}
+.bayGlass{position:relative;padding:1.9%;background:#06080a;border-radius:4cqw;box-shadow:0 1px 0 #8f8b736e,inset 0 3px 6px #000,0 -2px 0 #0c0e10}
+.bayGlass:after,.dialGlass:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(118deg,#c0ebfc14,transparent 35%,transparent 68%,#b2d3ff0e 68%,transparent 84%);box-shadow:inset 0 0 0 1px #040407a6,inset 0 0 0 3px #aec6cb13}
+.tapeLink{position:relative;display:block;isolation:isolate;cursor:alias;border-radius:3cqw}
+.tapes .hub{
+ position:absolute;top:45.5%;left:27.91%;width:10.85%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+ background:url('assets/art/up-cassette.webp') 25.25% 44.57% / 921.66% auto;pointer-events:none;
+ animation:deckTurn 2.4s linear infinite paused;
+}
+.tapes .takeup{left:71.64%;background-position:74.28% 44.57%}
+.tapes.spinning .hub{animation-play-state:running}
+@keyframes deckTurn{to{rotate:-360deg}}
+.tapes .track{position:absolute;inset:12% 11% auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;rotate:-1.5deg;background:#f0dbad;color:#252a32;padding:1% 2%;text-align:center;font:600 5.4cqw/1.25 Caveat,system-ui}
+.tapes .useUp{position:absolute;bottom:7%;left:39%;width:22%;height:14%;font:700 4cqw/1 var(--mono);color:#fff1cc;background:#10151a;border:1px solid #f1bc6b77;border-radius:4px}
+.dialGlass{position:relative;display:flex;align-items:center;justify-content:space-between;gap:3.1%;height:clamp(42px,13.25cqw,54px);padding:0 3.6%;margin:3.4% 0 4.3%;border-radius:1.5cqw;background:#080e0f;box-shadow:inset 0 4px 8px #000,0 1px 0 #93999a85,0 -1px 0 #080d11}
+.dialGlass output{font:500 clamp(12px,4cqw,17px)/1 var(--mono);color:#ffcc86;text-shadow:0 0 9px #ffaa476e;font-variant-numeric:tabular-nums}
+.dialGlass output.length{color:#abc7b8;text-shadow:none}
+.tapePath{flex:1;display:flex;align-items:center;height:100%;position:relative;--elapsed:0%}
+.tapePath svg{position:absolute;width:100%;height:64%;stroke:#526b63;stroke-width:1.7}
+.tapePath svg+svg{clip-path:inset(0 calc(100% - var(--elapsed)) 0 0);stroke:#ffbf74}
+.tapePath i{position:absolute;left:var(--elapsed);height:60%;width:2px;background:#ffdda0;box-shadow:0 0 6px #ffbc65;pointer-events:none}
+.personalTape .tapePath svg{height:12%;background:currentColor;color:#46655d}
+.personalTape .tapePath svg+svg{color:#ffbf74}
+.personalTape .tapePath path{display:none}
+#panel .tapes input{position:absolute;inset:0;opacity:0;cursor:pointer;touch-action:none;height:100%;width:100%;padding:0;border:none;margin:0}
+.tapes :is(.tapePath,.dial):has(:focus-visible){outline:2px solid #ffd18f;outline-offset:2px}
+.deckBottom{display:flex;align-items:center;justify-content:space-between;padding:0 1.4%}
+.piano{display:grid;grid-template-columns:1fr 1.25fr 1fr 1fr;width:75%;height:clamp(45px,15.8cqw,69px);gap:1%;padding:1% 1% 1.65%;background:#080b0c;border-radius:2cqw;box-shadow:inset 0 1px 4px #000,0 1px #858988}
+.piano button{
+ min-width:0;position:relative;top:-2px;border-radius:1.2cqw;background:var(--keyMetal);color:#302e2a;
+ box-shadow:0 4px 0 #776452,0 5px 2px #0008,inset 0 1px 2px #fff8cb,inset -1px 0 #50463d6b;transition:transform 90ms,box-shadow 90ms;
+}
+.piano .listen{background:linear-gradient(#f9b870,#e08042 8%,#ffa34f 75%,#ffbc6d);box-shadow:0 4px #8b4625,0 5px 2px #0009,inset 0 1px 2px #ffeab8}
+.piano button:hover{filter:brightness(1.08)}
+.piano button:active,.piano .listen[aria-pressed=true]{transform:translateY(3px);box-shadow:0 1px 0 #574132,inset 0 3px 4px #743c2055}
+.piano .listen[aria-pressed=true]:active{transform:translateY(4px)}
+.piano button:after{content:"";position:absolute;left:22%;width:56%;bottom:10%;height:3px;border-top:1px solid #866e5252;border-bottom:1px solid #866e5252}
+.piano svg{width:clamp(16px,5.8cqw,24px);height:auto;margin-bottom:6%}
+.listen svg+svg,.spinning .listen svg:first-child{display:none}
+.spinning .listen svg+svg{display:block}
+.dial{position:relative;display:grid;place-items:center;width:19.5%;aspect-ratio:1;--angle:-50deg}
+.dial i{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -140deg,#dec395 0 2deg,transparent 2deg 14deg);mask:conic-gradient(from -140deg,black 280deg,transparent 280deg)}
+.dial span{display:block;position:absolute;width:81%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 16%,#575d5b,#1c2227 68%);box-shadow:0 1px 2px 2px #050706,0 4px 6px #050707cf,inset 0 1px 2px #b8b2a9}
+.dial span:before{content:"";position:absolute;inset:8%;border-radius:50%;border:1px solid #181c1e;background:linear-gradient(145deg,#383f41,#151a1d);box-shadow:inset 0 1px 2px #ffffff2a}
+.dial span:after{content:"";position:absolute;inset:2% 47% 70%;background:#ffd592;transform-origin:50% 171.4%;rotate:var(--angle);border-radius:2px}
+.dial b{position:absolute;bottom:-7%;font-size:clamp(8px,2.3cqw,10px)}
+#panel .tapes .gain{cursor:grab}
+#panel .tapes .gain:active{cursor:grabbing}
+@media(max-height:490px){#overlay:has(.tapes){width:clamp(288px,74dvh,340px);max-height:93dvh;overflow-y:auto}}
+@media(prefers-reduced-motion:reduce){#musicSwitch.playing i,.tapes .hub{animation:none}}

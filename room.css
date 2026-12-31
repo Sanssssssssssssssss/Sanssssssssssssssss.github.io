@@ -137,9 +137,9 @@ html:has(.home){background:#040406}
 .world .board>i{left:49%;top:44%}.world .board>i:before{animation-delay:-4.4s}
 .world .board.playing:after{content:"";position:absolute;left:34%;top:47%;width:6px;height:6px;border-radius:50%;background:#bcffcd;box-shadow:0 0 12px 3px #72ffc6;animation:breathe 1s infinite alternate}
 @media(max-aspect-ratio:1/1){.world .board{--x:14.5%;--y:60.8%;--w:24%;--h:6.2%}}
-#overlay:has(.keepsake),#overlay:has(.tapes){background:#101419;border:1px solid #b99e6b55;overflow-x:hidden;color:var(--cream);padding:0;width:min(570px,94vw);box-shadow:0 15px 80px #040408dc}
-#overlay:is(:has(.keepsake),:has(.tapes)) .pophead{padding:12px 5%;font:600 clamp(22px,5.5vw,30px) var(--hand);margin:0}
-#overlay:is(:has(.keepsake),:has(.tapes)) .pophead button{width:36px;height:36px}
+ #overlay:has(.keepsake){background:#101419;border:1px solid #b99e6b55;overflow-x:hidden;color:var(--cream);padding:0;width:min(570px,94vw);box-shadow:0 15px 80px #040408dc}
+#overlay:has(.keepsake) .pophead{padding:12px 5%;font:600 clamp(22px,5.5vw,30px) var(--hand);margin:0}
+#overlay:has(.keepsake) .pophead button{width:36px;height:36px}
 #overlay:has(.keepsake){width:min(875px,97vw);max-width:97vw;border:none;border-radius:0;box-shadow:none;background:transparent;padding:18px 3.1% 1px;overflow-x:hidden}
 #overlay:has(.keepsake)::backdrop{background:#020409ce;backdrop-filter:blur(8px)}
 #overlay:has(.keepsake) .pophead{padding:0;justify-content:flex-end;margin:0 -3% 8px}
@@ -190,22 +190,6 @@ html:has(.home){background:#040406}
  .stamp{border-width:2px}
  .flipPrint{margin-top:14px}
 }
-.tapes button{color:#efc783;font:550 15px var(--sans);text-decoration:underline;text-underline-offset:5px}
-#overlay:has(.tapes){width:min(410px,93vw)}
-.tapes{text-align:center;padding:16px 8% 27px}
-.tapes p{font:17px/1.5 var(--story)}
-.tapes button{padding:10px}
-.tapeLink{display:block;text-decoration:none;color:#ffd48c;font:600 20px var(--sans);padding:9px 0 0}
-.tapeLink em{color:#82caba}
-.tapeLink:focus-visible{outline:2px dashed #ffdc94;outline-offset:5px}
-.tapes p{color:#c2cbd0;margin:12px auto 0;text-wrap:pretty}
-.tapes .cassette{position:relative;width:min(218px,86%);aspect-ratio:1.55;margin:0 auto 25px;border:2px solid #bda67f;rotate:-6deg;background:repeating-linear-gradient(105deg,#fff1 0px,transparent 1px 3px),linear-gradient(#28343e 0 36%,#82cbbc 36% 39%,#253644 39% 70%,#d58255 70% 77%,#2d3942 77%);box-shadow:0 4px 0 #776750,0 9px 12px #0007;border-radius:7px;display:block;transition:rotate .28s,translate .28s}
-.cassette b{position:absolute;inset:5% 4% auto;padding:0 5px;background:repeating-linear-gradient(#ebdcbd 0 9px,#9b978c 10px);text-align:left;border-radius:2px;color:#222f45;font:700 34px/1.15 var(--hand)}
-.cassette small{font-size:24px;float:right;rotate:3deg}
-.cassette:after{content:"";position:absolute;inset:82% 18% 0;background:radial-gradient(circle at 18% 60%,#0f151e 0 4%,transparent 4.8%),radial-gradient(circle at 82% 60%,#0f151e 0 4%,transparent 4.8%),#4a575b;clip-path:polygon(6% 0,94% 0,100% 100%,0 100%)}
-@media(prefers-reduced-motion:no-preference){.tapeLink:is(:hover,:focus-visible) .cassette{rotate:-2deg;translate:0 -5px}}
-@media(prefers-reduced-motion:reduce){.tapes .cassette{transition:none}}
-.cassette i{position:absolute;top:44%;left:16%;width:68%;height:21%;border-radius:14px;background:radial-gradient(circle at 13% 50%,#202325 4px,#e4d5ad 4.8px 8px,transparent 8.6px),radial-gradient(circle at 87% 50%,#202325 4px,#e4d5ad 4.8px 8px,transparent 8.6px),#0b1016}
 /* Match the controller in the 1710 x 570 drawer, independent of the postcard border. */
 .pictureFace{text-align:center}
 .padPicture{position:relative}

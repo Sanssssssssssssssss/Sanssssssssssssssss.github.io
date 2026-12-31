@@ -37,7 +37,7 @@ document.addEventListener('click',e=>{
  switch(b?.dataset.cmd){
   case 'rocket':openRocket();break
   case 'drawer':openDrawer();break
-  case 'music':soundSwitch();break
+  case 'music':showTape();break
   case 'tune':setChannel(channel+1);break
   case 'lamp':lamp();break
   case 'pause':paused=!paused;power();break
@@ -292,45 +292,87 @@ function openDrawer(){
  swipe(front,turn)
 }
 
-// Keep the listening link separate from locally selected audio.
-const pickOfTheNight='https://lnk.to/chilldspot_Up'
-const board=$('.board'),player=new Audio()
-let localTrack
-player.preload='none';player.loop=true;player.volume=.36
-function audioState(){
- const playing=!player.paused&&!player.error
- board.classList.toggle('playing',playing)
- board.setAttribute('aria-pressed',String(playing))
- board.title=playing?tr('Pause music','暂停音乐'):(player.src?tr('Resume music','继续播放'):tr('Up by chilldspot · Open the cassette','今晚的磁带 · chilldspot《Up》'))
- board.setAttribute('aria-label',board.title)
-}
-async function soundSwitch(){
- if(!player.paused){player.pause();return}
- if(!player.src||player.error)return showTape()
- try{await player.play()}catch(e){if(e.name!=='AbortError')tell(tr('Couldn’t play this file. Try another track.','这首歌无法播放，试试其他文件。'))}
-}
 function showTape(){
-   modal(tr('Tonight’s tape','今晚的磁带'),`<div class="tapes">
-     <a class="tapeLink" href="${pickOfTheNight}" target="_blank" rel="noopener noreferrer">
-       <span class="cassette" aria-hidden="true"><b>Up <small>chilldspot</small></b><i></i></span>
-       <span>chilldspot <em>·</em> Up ↗</span>
+ const sound=window.studioSound
+ const icon=d=>`<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`
+ const key=(cls,title,d)=>`<button class="${cls}" aria-label="${title}" title="${title}">${icon(d)}</button>`
+ // RMS of the supplied recording, in equal windows across the tape.
+ const envelope=[2,2,2,2,2,2,2,3,17,17,17,16,17,18,18,17,18,17,18,17,18,20,20,20,21,19,21,21,19,15,17,18,19,21,19,19,23,23,22,22,23,22,22,20,18,18,19,21,20,19,20,20,18,20,20,19,20,20,17,19,19,21,20,19,21,22,22,14,14,14,21,21,22,21,23,23,23,22,23,21,23,24,26,24,24,25,24,25,27,16,2,2]
+ const bars=envelope.map((h,i)=>`M${i*3+1} ${15-h/2}v${h}`).join('')
+ modal(tr('Tonight’s tape','今晚的磁带'),`<div class="tapes">
+   <div class="deckHead">
+     <img src="assets/art/sans.webp" alt="Sans">
+     <i class="deckStripes"></i><span>STEREO</span><i class="deckLight"></i>
+     <i class="grille"></i>
+   </div>
+   <div class="bayGlass">
+     <a class="tapeLink" href="https://lnk.to/chilldspot_Up" target="_blank" rel="noopener noreferrer" aria-label="chilldspot · UP ↗" title="chilldspot · UP ↗">
+       <img src="assets/art/up-cassette.webp" alt="chilldspot · UP" width="1110" height="694">
+       <i class="hub supply"></i><i class="hub takeup"></i>
      </a>
-     <p>${tr('Open the tape to listen on your music service. To play a file here, pick one from your device.','点磁带去音乐平台听。想留在小屋里播放，可以选一首本机的歌。')}</p>
-     <button>${tr('Choose a local track','选择本机音频')}</button>
-   </div>`)
-   const input=el('input');input.type='file';input.accept='audio/*'
-   $('.tapes button').onclick=()=>input.click()
-   input.onchange=()=>{
-     const file=input.files?.[0];if(!file)return
-     if(localTrack)URL.revokeObjectURL(localTrack)
-     localTrack=URL.createObjectURL(file);player.src=localTrack;dlg.close();soundSwitch()
+     <span class="track" hidden></span>
+     <button class="useUp" hidden>↶ UP</button>
+   </div>
+   <div class="dialGlass">
+     <output class="played">0:00</output>
+     <label class="tapePath">
+       <svg viewBox="0 0 276 30" preserveAspectRatio="none" aria-hidden="true"><path d="${bars}"/></svg>
+       <svg viewBox="0 0 276 30" preserveAspectRatio="none" aria-hidden="true"><path d="${bars}"/></svg>
+       <i></i>
+       <input class="seek" aria-label="${tr('Seek','播放进度')}" type="range" min="0" step="0.1" value="0">
+     </label>
+     <output class="length">3:35</output>
+   </div>
+   <div class="deckBottom">
+     <div class="piano">
+       ${key('rew',tr('Back 10 seconds','后退 10 秒'),'M11 5v14L1 12Zm11 0v14l-10-7Z')}
+       <button class="listen">${icon('M5 3v18l15-9Z')}${icon('M5 4h5v16H5zM14 4h5v16h-5z')}</button>
+       ${key('fwd',tr('Forward 10 seconds','前进 10 秒'),'M2 5v14l10-7Zm11 0v14l10-7Z')}
+       ${key('chooseTrack',tr('Load local audio','换一盘本机音乐'),'M3 14l9-11 9 11ZM3 17h18v3H3Z')}
+     </div>
+     <label class="dial" title="${tr('Volume','音量')}">
+       <i></i><span></span><b>VOL</b>
+       <input type="range" class="gain" min="0" max="100" aria-label="${tr('Volume','音量')}">
+     </label>
+   </div>
+ </div>`)
+ const deck=$('.tapes'),gain=$('.gain',deck)
+ const input=el('input');input.type='file';input.accept='audio/*'
+ $('.chooseTrack',deck).onclick=()=>input.click()
+ $('.listen',deck).onclick=sound.toggle
+ $('.rew',deck).onclick=()=>sound.jump(-10)
+ $('.fwd',deck).onclick=()=>sound.jump(10)
+ $('.seek',deck).oninput=e=>sound.seek(+e.target.value)
+ $('.useUp',deck).onclick=()=>sound.change()
+ input.onchange=()=>{if(input.files?.[0])sound.change(input.files[0])}
+ // Drag vertically or sideways. A tap sets the knob to the indicated angle.
+ let drag
+ gain.onpointerdown=e=>{
+   e.preventDefault()
+   gain.setPointerCapture(e.pointerId)
+   drag={x:e.clientX,y:e.clientY,start:+gain.value,moved:false}
+ }
+ gain.onpointermove=e=>{
+   if(!drag||!gain.hasPointerCapture(e.pointerId))return
+   const d=e.clientX-drag.x+drag.y-e.clientY
+   if(Math.abs(d)>2)drag.moved=true
+   if(drag.moved)sound.setVolume((drag.start+d*.77)/100)
+ }
+ gain.onpointerup=e=>{
+   if(!drag)return
+   if(!drag.moved){
+     const r=gain.getBoundingClientRect()
+     const a=Math.atan2(e.clientX-r.x-r.width/2,r.y+r.height/2-e.clientY)
+     sound.setVolume(.5+a*180/Math.PI/280)
    }
+   drag=null
+ }
+ gain.onpointercancel=()=>{drag=null}
+ gain.onwheel=e=>{e.preventDefault();sound.setVolume((+gain.value-Math.sign(e.deltaY)*4)/100)}
+ gain.oninput=()=>sound.setVolume(+gain.value/100)
+ sound.show()
 }
-for(const event of ['playing','pause','error'])player.addEventListener(event,audioState)
-window.addEventListener('pagehide',()=>player.pause())
-audioState()
 
-// The local contact sheet can open either keepsake directly. A link never starts audio.
 function openKeepsake(){
  if(location.hash==='#player-two'&&!dlg.open)openDrawer()
  if(location.hash==='#snap')openRocket()

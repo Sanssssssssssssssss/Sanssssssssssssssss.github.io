@@ -3,19 +3,49 @@
  const q=sel=>document.querySelector(sel),zh=document.documentElement.lang.startsWith('zh'),t=(en,cn)=>zh?cn:en
  const lcd=q('canvas'),paint=harbourDisplay(lcd),board=q('#board'),guide=q('#guide')
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
- const onKey={left:'left',right:'right',up:'turn',down:'down',a:'turn',b:'drop',start:'start',select:'scores'}
- const keyMap={ArrowLeft:'left',ArrowRight:'right',ArrowDown:'down',ArrowUp:'up',KeyA:'a',KeyB:'b',KeyZ:'a',KeyX:'b',Space:'b',Enter:'start',KeyP:'start',KeyS:'select'}
+ const effects=bayEffects(q('#effects')),cart=bayCartridge(q('.bootCart'))
+ const onKey={left:'left',right:'right',up:'drop',down:'down',a:'turn',b:'back',start:'start',select:'scores'}
+ const keyMap={ArrowLeft:'left',ArrowRight:'right',ArrowDown:'down',ArrowUp:'up',KeyA:'a',KeyB:'b',KeyZ:'b',KeyX:'a',Space:'up',Enter:'start',KeyP:'start',KeyS:'select'}
  const held=new Map(),local='sans.lantern-bay.v1'
- let state=Bay.start(),record=null,mode='title',replay=null,log=[],elapsed=0,carry=0,storage=true,playIndex=0
- let clock=0,previous=null,booting=false,bootMs=0
+ let state=Bay.start(true),record=null,mode='title',replay=null,log=[],elapsed=0,carry=0,storage=true,playIndex=0
+ let clock=0,finishMs=0,previous=null,booting=false,bootMs=0
  try{record=Bay.decode(localStorage.getItem(local))}catch{storage=false}
  const best=()=>record?.score||0
  const describe=()=>t('Score ','得分 ')+state.score+' · '+state.count+'/40'
  const status=s=>{q('#live').textContent=s}
  const blocked=()=>board.open||guide.open
+ // Music has its own clock. Impact sounds follow the animation clock, including pauses.
+ const simTime=()=>state.t*Bay.tick+carry+finishMs
+ const age=()=>state.impact?simTime()-state.impact.at*Bay.tick:Infinity
+ function playImpact(){
+   const hit=state.impact
+   if(!hit||mode==='pause')return
+   const ms=age()-hit.hit
+   if(ms<0)return
+   if(!hit.heard){
+     if(ms<90)effects.hit(hit.distance)
+     hit.heard=true
+   }
+   const i=Math.floor(ms/Bay.stageMs),stage=hit.stages[i]
+   if(!stage)return
+   const localMs=ms-i*Bay.stageMs
+   if(localMs>=96&&!stage.heard){
+     if(localMs<195)effects.clear(i+1,stage.remove.size)
+     stage.heard=true
+   }
+   if(localMs>=247&&!stage.landed){
+     if(stage.fall.some(([,from,to])=>from!==to))effects.fall()
+     stage.landed=true
+   }
+ }
  function draw(){
-   if(booting){paint(state,'boot',0,best(),false,bootMs);return}
-   paint(state,mode,reduce.matches?0:elapsed/1000,best(),!!replay)
+   if(booting){
+     if(bootMs<cart.end)cart.pose(bootMs)
+     paint(state,'boot',0,best(),false,bootMs-520)
+     return
+   }
+   playImpact()
+   paint(state,mode,reduce.matches?0:elapsed/1000,best(),!!replay,0,simTime(),reduce.matches)
    const label=mode==='title'?t('Press Start','按下开始'):mode==='pause'?t('Resume','继续'):mode==='play'?t('Pause','暂停'):replay?t('Back','返回'):t('Play again','再玩一局')
    if(q('#begin').textContent!==label)q('#begin').textContent=label
  }
@@ -27,13 +57,20 @@
  function release(id){
    const h=held.get(id)
    if(h){
+     const resume=horizontal()===h
      held.delete(id)
+     if(resume&&horizontal())horizontal().next=clock+1
      if(![...held.values()].some(k=>k.key===h.key))q('.key.'+h.key)?.classList.remove('pressed')
    }
  }
+ function horizontal(){
+   let recent
+   for(const h of held.values())if(h.key==='left'||h.key==='right')recent=h
+   return recent
+ }
  function releaseAll(){for(const id of held.keys())release(id)}
  function newRun(run=null){
-   releaseAll();state=Bay.start();log=[];replay=run;playIndex=0;carry=0;mode='play'
+   releaseAll();state=Bay.start(true);log=[];replay=run;playIndex=0;finishMs=carry=0;mode='play';last=performance.now()
    status(run?t('Replay','回放'):t('First delivery','第一组货物'));draw()
  }
  function finish(){
@@ -49,10 +86,22 @@
    }
    status(describe());draw()
  }
+ function apply(command){
+   const {x,y}=state
+   if(!Bay.act(state,command))return false
+   if(command==='drop'){
+     state.impact.at+=carry/Bay.tick
+     if(state.impact.distance>1)effects.rush()
+   }else{
+     state.motion={at:state.t+carry/Bay.tick,command,x,y}
+     effects.button(command)
+   }
+   return true
+ }
  function move(command){
    if(mode!=='play'||replay)return
    if(log.length>=Bay.maxMoves)return
-   if(Bay.act(state,command)){
+   if(apply(command)){
      log.push([state.t,command])
      if(state.finished)finish()
    }
@@ -63,16 +112,16 @@
  function toggle(){
    if(booting||document.body.classList.contains('cold'))skipBoot()
    if(mode==='play'){pause();return}
-   if(mode==='pause'){mode='play';carry=0;draw();return}
+   if(mode==='pause'){mode='play';last=performance.now();draw();return}
    if(mode==='done'&&replay){
-     state=previous.state;mode=previous.mode;log=previous.log;previous=null;replay=null;draw();return
+     state=previous.state;mode=previous.mode;log=previous.log;finishMs=previous.finishMs;carry=previous.carry;previous=null;replay=null;draw();return
    }
    newRun()
  }
  function watch(run){
    if(!run)return
-   if(!replay)previous={state,mode,log}
-   board.close();newRun(run)
+   if(!replay)previous={state,mode,log,finishMs,carry}
+   board.close();lcd.focus({preventScroll:true});newRun(run)
  }
  function stopReplay(){
    if(!replay)return
@@ -86,7 +135,7 @@
    else if(replay){if(key==='b')stopReplay();else if(key==='a')toggle();return}
    else move(onKey[key])
    if(mode==='play'&&!blocked()){
-     held.set(id,{key,next:clock+(key==='down'?5:10)})
+     held.set(id,{key,next:clock+(key==='down'?3:7)})
      q('.key.'+key)?.classList.add('pressed')
    }
    draw()
@@ -95,11 +144,11 @@
    clock++
    if(mode!=='play')return
    if(replay){
-     while(playIndex<replay.log.length&&replay.log[playIndex][0]===state.t)Bay.act(state,replay.log[playIndex++][1])
+     while(playIndex<replay.log.length&&replay.log[playIndex][0]===state.t)apply(replay.log[playIndex++][1])
      if(state.finished){finish();return}
    }else for(const h of held.values()){
-     if(clock>=h.next&&['left','right','down'].includes(h.key)){
-       move(onKey[h.key]);h.next=clock+(h.key==='down'?2:4)
+     if(clock>=h.next&&(h.key==='down'||h===horizontal())){
+       move(onKey[h.key]);h.next=clock+(h.key==='down'?1:2)
      }
    }
    Bay.step(state)
@@ -107,27 +156,37 @@
  }
  function advance(ms){
    if(booting){
+     const from=bootMs
      bootMs+=ms
-     if(bootMs>=2050)document.body.classList.remove('boot')
-     if(bootMs>=3000)skipBoot()
+     if(from<cart.end*.72&&bootMs>=cart.end*.72&&ms<130)effects.latch()
+     if(from<cart.end*.84&&bootMs>=cart.end*.84&&ms<130)effects.button('left')
+     if(from<cart.end&&bootMs>=cart.end){cart.stop();document.body.classList.remove('boot')}
+     if(bootMs>=3520)skipBoot()
      draw()
      return
    }
-   elapsed+=ms;carry+=ms
-   while(carry>=Bay.tick){carry-=Bay.tick;step()}
+   if(mode==='pause')return
+   elapsed+=ms
+   if(mode==='done')finishMs+=ms
+   else{
+     carry+=ms
+     while(carry>=Bay.tick&&mode!=='done'){carry-=Bay.tick;step()}
+     if(mode==='done'){finishMs+=carry;carry=0}
+   }
    draw()
  }
  let last=performance.now(),manual=false
  function tick(now){
    const ms=Math.min(100,now-last)
-   if(!manual&&!document.hidden&&ms>=(booting||mode==='play'?16:mode==='title'&&!reduce.matches?50:250)){
+   const animating=booting||mode==='play'||(mode==='done'&&finishMs<600+state.chain*Bay.stageMs)
+   if(!manual&&!document.hidden&&(animating||mode==='title'&&!reduce.matches&&ms>=50)){
      last=now
-     if(booting||mode==='play'||mode==='title'&&!reduce.matches)advance(ms)
+     advance(ms)
    }
    requestAnimationFrame(tick)
  }
  window.advanceTime=ms=>{manual=true;advance(Math.max(0,Math.min(18000,Number(ms)||0)))}
- window.render_game_to_text=()=>JSON.stringify({mode,booting,replay:!!replay,dialog:board.open?'scores':guide.open?'help':null,coordinates:'8x12. Origin top left, +x right, +y down. 0 empty, 1 lantern, 2-5 crates.',grid:Array.from({length:Bay.H},(_,i)=>state.grid.slice(i*Bay.W,(i+1)*Bay.W).join('')),active:mode==='title'?[]:Bay.cells(state),landingY:Bay.floor(state),next:state.count+1<Bay.limit?Bay.piece(state.count+1):[],score:state.score,best:best(),deliveries:state.count,limit:Bay.limit,lines:state.lines,lights:state.lights,chain:state.chain,tick:state.t,rest:state.rest,end:state.finished})
+ window.render_game_to_text=()=>JSON.stringify({mode,booting,bootMs,replay:!!replay,dialog:board.open?'scores':guide.open?'help':null,coordinates:'8x12. Origin top left, +x right, +y down. 0 empty, 1 lantern, 2-5 crates.',grid:Array.from({length:Bay.H},(_,i)=>state.grid.slice(i*Bay.W,(i+1)*Bay.W).join('')),active:mode==='title'?[]:Bay.cells(state),landingY:Bay.floor(state),next:state.count+1<Bay.limit?Bay.piece(state.count+1):[],score:state.score,best:best(),deliveries:state.count,limit:Bay.limit,lines:state.lines,lights:state.lights,chain:state.chain,impact:state.impact?{distance:state.impact.distance,elapsed:Math.floor(age()),hit:state.impact.hit,clears:state.chain}:null,tick:state.t,rest:state.rest,end:state.finished})
  for(const btn of document.querySelectorAll('[data-key]')){
    const key=btn.dataset.key
    bayTouch(btn,(phase,pos,ts,e)=>{
@@ -154,8 +213,8 @@
    }
    if(phase==='end'){
      if(!finger.started||replay)toggle()
-     else if(pos.y-finger.y>.16)move('drop')
-     else if(!finger.moved)move('turn')
+     else if(Math.abs(pos.y-finger.y)>.16)move('drop')
+     else if(!finger.moved)move(pos.x<.5?'back':'turn')
      draw()
    }
    if(phase==='end'||phase==='cancel')finger=null
@@ -176,6 +235,7 @@
  window.addEventListener('keydown',e=>{
    if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||blocked())return
    if(e.code==='Escape'){if(replay)stopReplay();else if(document.body.classList.contains('zoom'))zoom();else pause();return}
+   if(e.code==='KeyM'){e.preventDefault();if(!e.repeat)window.studioSound?.toggle();return}
    if(e.code==='KeyF'){e.preventDefault();if(!e.repeat)fullscreen();return}
    if(e.target.matches('a,button')&&['Space','Enter'].includes(e.code)&&e.target.matches(':focus-visible'))return
    const key=keyMap[e.code]
@@ -189,6 +249,7 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden)leave()})
  window.addEventListener('pagehide',leave)
  for(const d of [board,guide])d.addEventListener('close',()=>lcd.focus({preventScroll:true}))
+ q('#musicSwitch').addEventListener('click',e=>{if(e.detail&&mode==='play')lcd.focus({preventScroll:true})})
  q('#zoom').onclick=zoom
  q('#begin').onclick=()=>{toggle();lcd.focus({preventScroll:true})}
  q('.help').onclick=()=>{skipBoot();leave();guide.showModal()}
@@ -284,7 +345,7 @@
  })
  recordDisplay()
  function skipBoot(){
-   booting=false;bootMs=0
+   cart.stop();booting=false;bootMs=0
    document.body.classList.remove('cold','boot')
    last=performance.now();carry=0;draw()
  }
@@ -296,17 +357,29 @@
    q('#begin').textContent=t('Skip','跳过')
    void q('.console').offsetWidth
    document.body.classList.add('boot')
-   booting=true;draw()
+   cart.start();booting=true;draw()
  }
- q('#again').onclick=q('.cart').onclick=()=>booting?skipBoot():powerOn()
+ q('#again').onclick=q('.cart').onclick=e=>{
+   if(booting)skipBoot()
+   else powerOn()
+   if(e.detail)lcd.focus({preventScroll:true})
+ }
  lcd.addEventListener('keydown',e=>{if(e.code==='Enter'||e.code==='Space')e.preventDefault()})
  q('.console').addEventListener('pointerdown',e=>{
    if(booting&&e.target!==lcd){skipBoot();e.preventDefault()}
  })
  reduce.addEventListener('change',()=>{if(booting)skipBoot()})
  // Keep the insertion and LED timing aligned even with an empty image cache.
- const ready=Promise.allSettled([q('.shell').decode(),q('.bootCart img').decode()])
- ready.then(()=>{
+ // Hidden faces can defer decode until their first visible frame. Load the
+ // bytes first and let the compositor decode when the model comes on stage.
+ function imageReady(img){
+   return img.complete||new Promise(done=>{
+     img.addEventListener('load',done,{once:true})
+     img.addEventListener('error',done,{once:true})
+   })
+ }
+ const ready=Promise.all(Array.from(document.querySelectorAll('.shell,.face img'),imageReady))
+ Promise.race([ready,new Promise(done=>setTimeout(done,3500))]).then(()=>{
    if(document.body.classList.contains('cold')&&mode==='title')powerOn()
    else document.body.classList.remove('cold')
    last=performance.now();requestAnimationFrame(tick)
