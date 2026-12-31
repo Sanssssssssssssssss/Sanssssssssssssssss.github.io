@@ -41,8 +41,8 @@
 <div class="slot" aria-hidden="true"></div><i class="switch"></i>
 <img class="shell" fetchpriority="high" src="assets/art/emerald.webp" alt="" width="982" height="1602">
 <i class="power"></i>
-<canvas width="160" height="144" tabindex="0" aria-label="灯火湾。点击开始，左右拖动，点左右半屏旋转，上滑或下滑直落。"></canvas>
-<button class="key left" data-key="left" title="左移" data-face="←" aria-label="左移"></button><button class="key right" data-key="right" title="右移" data-face="→" aria-label="右移"></button><button class="key up" data-key="up" title="直落到底" data-face="↑" aria-label="直落到底"></button><button class="key down" data-key="down" title="加速下降" data-face="↓" aria-label="加速下降"></button><button class="key a" data-key="a" title="A · 顺时针旋转" data-face="A" aria-label="A · 顺时针旋转"></button><button class="key b" data-key="b" title="B · 逆时针旋转" data-face="B" aria-label="B · 逆时针旋转"></button><button class="key select" data-key="select" title="Select · 成绩榜" data-face="Select" aria-label="Select · 成绩榜"></button><button class="key start" data-key="start" title="Start · 暂停或继续" data-face="Start" aria-label="Start · 暂停或继续"></button>
+<canvas width="160" height="144" tabindex="0" aria-label="灯火湾。左右选 1 至 15 级，点击开始，左右拖动，点左右半屏旋转，上滑或下滑直落。"></canvas>
+<button class="key left" data-key="left" title="左移或降低起始等级" data-face="←" aria-label="左移或降低起始等级"></button><button class="key right" data-key="right" title="右移或提高起始等级" data-face="→" aria-label="右移或提高起始等级"></button><button class="key up" data-key="up" title="直落到底" data-face="↑" aria-label="直落到底"></button><button class="key down" data-key="down" title="加速下降" data-face="↓" aria-label="加速下降"></button><button class="key a" data-key="a" title="A · 顺时针旋转" data-face="A" aria-label="A · 顺时针旋转"></button><button class="key b" data-key="b" title="B · 逆时针旋转" data-face="B" aria-label="B · 逆时针旋转"></button><button class="key select" data-key="select" title="Select · 回封面" data-face="Select" aria-label="Select · 回封面"></button><button class="key start" data-key="start" title="Start · 暂停或继续" data-face="Start" aria-label="Start · 暂停或继续"></button>
 <button id="cat" aria-label="摸摸猫" tabindex="-1"></button><i id="heart" aria-hidden="true">♥</i>
 </div>
 <div class="record">
@@ -58,21 +58,24 @@
 <dialog id="guide" aria-labelledby="how">
 <form method="dialog"><button aria-label="关闭">×</button></form>
 <h2 id="how">灯火湾</h2>
-<p>往灯塔下卸货。填满一行，或者让三盏金灯上下左右相连，就能消除。箱子落下来还能接着连消。</p>
+<p>在标题画面按左右键，或点屏幕下方的箭头，选好 1 到 15 级再按 Start。每得 2,000 分升一级。到 15 级就一直按最快速度下落，堆满才结束。按 Select 会结束这局，回到封面。</p>
+<p>横向填满 10 格，或把至少三盏金灯横着连成一排。竖排和拐角会留下来。箱子落下时还能连消。</p>
 <div class="keyline"><b>← →　↓</b><span>移动 · 加速下降</span></div>
 <div class="keyline"><b>A ↻　B ↺</b><span>顺时针 · 逆时针</span></div>
 <div class="keyline"><b>↑　Space</b><span>直接落下</span></div>
 <div class="keyline"><b>Start　↵</b><span>开始 · 暂停</span></div>
-<div class="keyline"><b>Select</b><span>成绩榜与回放</span></div>
+<div class="keyline"><b>Select　S</b><span>回封面</span></div>
 <p>左右拖动，点左半屏逆时针转，点右半屏顺时针转。上滑或下滑直落。F 切换全屏，M 开关音乐。</p>
 <label class="keyline">游戏音效<input type="checkbox" id="effects" checked></label>
-<p class="small">每组货物 5 分，每行 100 分，连灯时每盏 30 分。消除分数乘以连锁层数。送完 40 组再加 300 分。</p>
+<a class="keyline rom" href="assets/game/LanternBay-Endless.gbc" download="LanternBay-Endless.gbc"><b>↓ .GBC</b><span>下载掌机版 · 128 KB</span></a>
+<p class="small">每组货物 5 分，每行 100 分，连灯时每盏 30 分。消除分数乘以连锁层数。从哪一级起步，分数都从零开始。</p>
 </dialog>
 <dialog id="board" aria-labelledby="rank">
 <form method="dialog"><button aria-label="关闭">×</button></form>
 <h2 id="rank">成绩榜</h2>
-<div class="personal"><span>本机最高 <strong id="record"></strong></span><button id="watchMine">回放 ▷</button></div>
-<div id="submit">
+<div class="runs"><button id="long" aria-pressed="true">无尽</button><button id="old" aria-pressed="false">40 组 · 旧版</button></div>
+<div class="personal"><span>本机最高<strong id="record"></strong><small id="runFacts"></small></span><button id="watchMine" hidden>回放 ▷</button></div>
+<div id="submit" hidden>
 <p class="small">复制最佳对局码，到 GitHub 成绩帖评论，单独贴一行。用户名、分数和回放都会公开。</p>
 <button id="copy">复制对局码</button>
 <textarea id="slip" rows="3" readonly hidden aria-label="对局码"></textarea>

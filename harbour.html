@@ -41,8 +41,8 @@ Zoom</button>
 <div class="slot" aria-hidden="true"></div><i class="switch"></i>
 <img class="shell" fetchpriority="high" src="assets/art/emerald.webp" alt="" width="982" height="1602">
 <i class="power"></i>
-<canvas width="160" height="144" tabindex="0" aria-label="Lantern Bay. Tap to start. Drag to move, tap left or right to rotate. Swipe vertically to drop."></canvas>
-<button class="key left" data-key="left" title="Move left" data-face="←" aria-label="Move left"></button><button class="key right" data-key="right" title="Move right" data-face="→" aria-label="Move right"></button><button class="key up" data-key="up" title="Hard drop" data-face="↑" aria-label="Hard drop"></button><button class="key down" data-key="down" title="Soft drop" data-face="↓" aria-label="Soft drop"></button><button class="key a" data-key="a" title="A · Clockwise" data-face="A" aria-label="A · Clockwise"></button><button class="key b" data-key="b" title="B · Counterclockwise" data-face="B" aria-label="B · Counterclockwise"></button><button class="key select" data-key="select" title="Select · Scores" data-face="Select" aria-label="Select · Scores"></button><button class="key start" data-key="start" title="Start · Pause" data-face="Start" aria-label="Start · Pause"></button>
+<canvas width="160" height="144" tabindex="0" aria-label="Lantern Bay. Choose level 1 to 15 with left or right. Tap to start. Drag to move, tap left or right to rotate. Swipe vertically to drop."></canvas>
+<button class="key left" data-key="left" title="Left · lower starting level" data-face="←" aria-label="Left · lower starting level"></button><button class="key right" data-key="right" title="Right · raise starting level" data-face="→" aria-label="Right · raise starting level"></button><button class="key up" data-key="up" title="Hard drop" data-face="↑" aria-label="Hard drop"></button><button class="key down" data-key="down" title="Soft drop" data-face="↓" aria-label="Soft drop"></button><button class="key a" data-key="a" title="A · Clockwise" data-face="A" aria-label="A · Clockwise"></button><button class="key b" data-key="b" title="B · Counterclockwise" data-face="B" aria-label="B · Counterclockwise"></button><button class="key select" data-key="select" title="Select · Return to title" data-face="Select" aria-label="Select · Return to title"></button><button class="key start" data-key="start" title="Start · Pause" data-face="Start" aria-label="Start · Pause"></button>
 <button id="cat" aria-label="Pet the cat" tabindex="-1"></button><i id="heart" aria-hidden="true">♥</i>
 </div>
 <div class="record">
@@ -58,21 +58,24 @@ Zoom</button>
 <dialog id="guide" aria-labelledby="how">
 <form method="dialog"><button aria-label="Close">×</button></form>
 <h2 id="how">Lantern Bay</h2>
-<p>Stack the deliveries by the lighthouse. Fill a row or connect three gold lights edge to edge. Watch for a second cascade as the crates fall.</p>
+<p>Choose level 1–15 with left or right on the title screen, then press Start. Every 2,000 points increases the speed by one level. At level 15, keep playing until the bay fills up. Select returns to the title and ends the run.</p>
+<p>Fill a row of ten or line up three or more gold lamps horizontally. Cascades can start as the crates fall.</p>
 <div class="keyline"><b>← →　↓</b><span>Move · soft drop</span></div>
 <div class="keyline"><b>A ↻　B ↺</b><span>Turn right · left</span></div>
 <div class="keyline"><b>↑　Space</b><span>Drop now</span></div>
 <div class="keyline"><b>Start　↵</b><span>Play · pause</span></div>
-<div class="keyline"><b>Select</b><span>Scores and replays</span></div>
+<div class="keyline"><b>Select　S</b><span>Return to title</span></div>
 <p>Drag sideways. Tap the left half to turn left, the right half to turn right. Swipe up or down to drop. F toggles fullscreen, M toggles music.</p>
 <label class="keyline">Game sounds<input type="checkbox" id="effects" checked></label>
-<p class="small">5 per delivery, 100 per row and 30 per connected light. Cascades multiply the clear bonus. Deliver all 40 for 300 more.</p>
+<a class="keyline rom" href="assets/game/LanternBay-Endless.gbc" download="LanternBay-Endless.gbc"><b>↓ .GBC</b><span>Chromatic cartridge · 128 KB</span></a>
+<p class="small">5 per delivery, 100 per row and 30 per connected light. Cascades multiply the clear bonus. Every run starts with zero points.</p>
 </dialog>
 <dialog id="board" aria-labelledby="rank">
 <form method="dialog"><button aria-label="Close">×</button></form>
 <h2 id="rank">High scores</h2>
-<div class="personal"><span>On this device <strong id="record"></strong></span><button id="watchMine">Watch ▷</button></div>
-<div id="submit">
+<div class="runs"><button id="long" aria-pressed="true">Endless</button><button id="old" aria-pressed="false">40 · Archive</button></div>
+<div class="personal"><span>Personal best<strong id="record"></strong><small id="runFacts"></small></span><button id="watchMine" hidden>Watch ▷</button></div>
+<div id="submit" hidden>
 <p class="small">Copy your best run and paste the code on a line by itself in a GitHub comment. Your username, score and replay will be public.</p>
 <button id="copy">Copy replay</button>
 <textarea id="slip" rows="3" readonly hidden aria-label="Replay code"></textarea>

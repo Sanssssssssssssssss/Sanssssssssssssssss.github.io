@@ -53,8 +53,9 @@ function harbourDisplay(lcd){
    rect(x,y-40,1,5,'#eea864')
    if(Math.sin(t*3)>0)star(x-5,y-28,cream,2)
  }
- function dusk(t){
-   const shades=['#090f2b','#101e46','#172a54','#1a3861','#234976','#37547c','#59587a','#8b596b','#ca6b60','#f49968']
+ function dusk(t,result=''){
+   const dawn=result==='dawn'
+   const shades=dawn?['#0d1d43','#162851','#233363','#34436c','#594c71','#8e5a72','#c56c61','#eb8959','#ffa65c','#ffc575']:['#090f2b','#101e46','#172a54','#1a3861','#234976','#37547c','#59587a','#8b596b','#ca6b60','#f49968']
    shades.forEach((c,i)=>rect(0,10*i,160,10,c))
    for(let i=1;i<=58;i++){
      const x=(i*37)%160,y=(i*23+i*i)%82
@@ -62,18 +63,19 @@ function harbourDisplay(lcd){
      if(k>.94&&i%3===0)star(x,y,cream)
      else rect(x,y,1,1,k>0?'#ffdf92':'#a5c4f1')
    }
-   for(let h=-12;h<=12;h++){
-     const w=Math.round(Math.sqrt(144-h*h))
-     rect(127-w,26+h,w*2+1,1,'#ffda86')
+   const sx=dawn?110:result?144:127,sy=dawn?82:result?43:26,r=result&&!dawn?8:12
+   for(let h=-r;h<=r;h++){
+     const w=Math.round(Math.sqrt(r*r-h*h))
+     rect(sx-w,sy+h,w*2+1,1,dawn?'#fff0ad':'#ffda86')
    }
-   rect(95,32,47,1,'#9c7790');rect(113,34,15,1,'#d88a6f')
+   rect(sx-32,sy+6,47,1,dawn?'#ffb975':'#9c7790');rect(sx-14,sy+8,15,1,'#d88a6f')
    for(const [x,w,h] of [[5,30,15],[38,32,11],[88,32,14],[122,22,12],[155,27,23]])hill(x,100,w,h,'#593e61')
-   rect(0,99,160,45,'#183559')
+   rect(0,99,160,45,dawn?'#51446d':'#183559')
    for(let k=0;k<100;k++){
      const x=(k*57+Math.round(3*Math.sin(t+k)))%160,y=100+(k*k*3+7*k)%43
-     rect(x,y,k%7+1,1,Math.abs(x-124)<9?(k%2?'#ffbe6d':'#d97760'):'#29547c')
+     rect(x,y,k%7+1,1,Math.abs(x-(sx-3))<9?(k%2?'#ffbe6d':'#d97760'):'#29547c')
    }
-   tower(132,95,t)
+   tower(result?147:132,95,t)
    hill(131,101,29,9,night);hill(151,101,16,14,night)
    for(let j=0;j<6;j++){
      const x=7+j*12,h=5+(j*7)%9,y=104-h
@@ -85,9 +87,17 @@ function harbourDisplay(lcd){
      const x=(18+j*41)%159,y=72+((j*17)%40)+Math.sin(t+j)*2
      rect(x,y,4,5,'#ff9350');rect(x+1,y,2,4,cream);rect(x+1,y+5,2,1,'#b44344')
    }
+   if(dawn){
+     ctx.save();ctx.translate(-31,-15);keeper(t,.76);ctx.restore()
+     for(let i=0;i<3;i++){
+       const x=158-((t*14+i*14)%180),y=81+Math.sin(i+t)*2+i*3
+       const lift=Math.sin(5*t+i)>0?1:-1
+       rect(x,y,1,1,night);rect(x-2,y-lift,2,1,night);rect(x+1,y-lift,2,1,night)
+     }
+   }
    rect(0,119,160,25,night)
  }
- function title(t,best){
+ function title(t,level){
    dusk(t)
    for(const [word,x,y,n] of [['LANTERN',52,17,2],['BAY',53,37,4]]){
      type(word,x+2,y+3,'#101124',n,true)
@@ -95,8 +105,11 @@ function harbourDisplay(lcd){
      type(word,x,y,word==='BAY'?gold:cream,n,true)
    }
    if(Math.sin(4*t)>-.5)star(98,14,cream,2)
-   type('PRESS START',80,123,cream,1,true)
-   type('BEST '+String(best).padStart(5,'0'),80,134,sea,1,true)
+   rect(0,120,160,24,night)
+   const pulse=Math.round(1.3*Math.sin(t*5))
+   for(const sign of [-1,1])for(let i=-3;i<=3;i++)rect(79+sign*(54+pulse-Math.abs(i)),128+i,3,1,gold)
+   type('LEVEL '+String(level).padStart(2,'0'),80,124,cream,1,true)
+   type('START / ENDLESS',80,135,sea,1,true)
  }
  const colors=[null,['#ffb539','#b9522b','#ffef93','#fffdca'],['#4bc9ad','#186666','#a0ffd6','#28938b'],['#9394f5','#484097','#e1cbff','#6565d2'],['#fa816a','#a13459','#ffd79f','#d5575f'],['#62b5f1','#345094','#b6f7ff','#3f80cb']]
  // One pixel per LCD dot, even when a piece is moving at an angle.
@@ -118,7 +131,9 @@ function harbourDisplay(lcd){
    return tile
  })
  function tile(x,y,v){ctx.drawImage(sprites[v],Math.round(x),Math.round(y))}
- const px=x=>5+11*x,py=y=>6+11*y
+ // The side panel stays put. Archive replays centre their narrower field.
+ let columns=Bay.W,edge=3
+ const px=x=>edge+10*x,py=y=>12+10*y
  function guide(x,y,v){
    const c=v===1?gold:colors[v][0]
    ctx.globalAlpha=.17
@@ -132,7 +147,7 @@ function harbourDisplay(lcd){
    ctx.globalAlpha=1
  }
  function active(s,now,still,showGuide){
-   const floor=Bay.floor(s),rest=s.rest/22,m=s.motion
+   const floor=Bay.floor(s),rest=s.rest/(s.legacy?22:Bay.lock(s.level)),m=s.motion
    if(showGuide&&floor>s.y){
      for(const [x,y,v] of Bay.cells(s,s.x,floor))guide(px(x),py(y),v)
    }
@@ -180,11 +195,11 @@ function harbourDisplay(lcd){
    const f=1+ms/hit.hit,left=hit.distance*(1-f*f)
    const grid=hit.stages[0]?.before||settled
    for(let i=0;i<grid.length;i++){
-     if(grid[i]&&!hit.locked.some(([x,y])=>x+y*Bay.W===i))tile(px(i%8),py(i>>3),grid[i])
+     if(grid[i]&&!hit.locked.some(([x,y])=>x+y*columns===i))tile(px(i%columns),py(Math.floor(i/columns)),grid[i])
    }
    for(const [x,y,v] of hit.locked){
      const a=px(x),b=py(y-left)
-     const extent=Math.min(39,11*(hit.distance-left))
+     const extent=Math.min(39,10*(hit.distance-left))
      for(let j=0;j<4;j++){
        const len=extent*(1-j*.24)
        ctx.globalAlpha=.09+j*.13
@@ -218,11 +233,11 @@ function harbourDisplay(lcd){
      tile(px(x),py(y+(to-y)*u*u)-bounce,v)
    }
    for(const i of stage.remove){
-     const x=px(i%8),y=py(i>>3),v=stage.before[i],delay=(i%8)*6
+     const x=px(i%columns),y=py(Math.floor(i/columns)),v=stage.before[i],delay=(i%columns)*6
      if(stage.lights&&ms<115&&v===1){
-       for(const k of [i+1,i+8]){
-         if(!stage.remove.has(k)||stage.before[k]!==1||k===i+1&&i%8===7)continue
-         rect(x+4,y+4,k===i+1?13:2,k===i+8?13:2,gold)
+       for(const k of columns===8?[i+1,i+columns]:[i+1]){
+         if(!stage.remove.has(k)||stage.before[k]!==1||k===i+1&&i%columns===columns-1)continue
+         rect(x+4,y+4,k===i+1?13:2,k===i+columns?13:2,gold)
        }
      }
      const t=ms-delay
@@ -244,32 +259,34 @@ function harbourDisplay(lcd){
    if(ms>=96&&ms<205){
      const u=(ms-96)/109
      let bottom=0
-     for(const i of stage.remove)bottom=Math.max(bottom,i>>3)
+     for(const i of stage.remove)bottom=Math.max(bottom,Math.floor(i/columns))
      const y=Math.max(10,py(bottom)-4-u*13)
      const label=depth>1?'X'+depth:'+'+stage.points
      const w=label.length*6
-     rect(46-w/2,y-2,w+5,11,'#101934')
-     type(label,49,y+1,night,1,true)
-     type(label,49,y,cream,1,true)
+     rect(50-w/2,y-2,w+5,11,'#101934')
+     type(label,53,y+1,night,1,true)
+     type(label,53,y,cream,1,true)
    }
  }
  function water(t){
    rect(0,0,160,144,night)
-   rect(3,4,91,135,'#48708d')
-   rect(4,5,89,133,'#101934')
+   const width=columns*10
+   rect(edge-2,10,width+4,124,'#4d728d')
+   rect(edge-1,11,width+2,122,'#101934')
    for(let y=0;y<12;y++){
-     if(y>4)rect(4,5+11*y,89,11,['#14203d','#172641','#1c2a49','#20314e','#273b56','#142b49','#122340'][y-5])
-     for(let x=0;x<8;x++)rect(9+11*x,10+11*y,1,1,'#344464')
+     if(y>4)rect(edge,py(y),width,10,['#14203d','#172641','#1c2a49','#20314e','#273b56','#142b49','#122340'][y-5])
+     for(let x=0;x<columns;x++)rect(px(x)+4,py(y)+4,1,1,'#344464')
    }
-   for(let i=0;i<23;i++)rect(7+(i*31)%85,9+(i*47)%82,1,1,Math.sin(i+t*1.5)>.91?'#70859d':'#374765')
-   for(const [x,w,h] of [[17,13,7],[36,19,9],[59,20,14],[76,15,8]])hill(x,114,w,h,'#17243d')
-   for(let j=0;j<10;j++){
-     const x=5+j*8,h=3+j*7%10
-     rect(x,117-h,7,h,'#101d35')
-     rect(x+2,119-h,2,1,j%2?'#755259':'#96704d')
-     rect(x+2+Math.sin(t*1.3+j)*2,118+j*7%17,j%3+2,1,j%3?'#354564':'#544452')
+   for(let i=0;i<23;i++)rect(edge+(i*31)%width,14+(i*47)%78,1,1,Math.sin(i+t*1.5)>.91?'#70859d':'#374765')
+   for(const [x,w,h] of [[22,13,7],[42,19,9],[64,20,14],[81,12,8]])hill(x,111,w,h,'#17243d')
+   for(let j=0;j<columns;j++){
+     const x=px(j)+1,h=3+j*7%10
+     rect(x,114-h,8,h,'#101d35')
+     rect(x+2,116-h,2,1,j%2?'#755259':'#96704d')
+     rect(x+2+Math.sin(t*1.3+j)*2,115+j*7%15,j%3+2,1,j%3?'#354564':'#544452')
    }
-   for(let j=0;j<12;j++)rect(2,10+j*11,2,1,j%3?'#375068':sea)
+   for(let j=0;j<12;j++)rect(edge-3,py(j)+4,2,1,j%3?'#375068':sea)
+   for(const x of [edge-2,edge+width-1])for(const y of [10,131])rect(x,y,3,3,gold)
  }
  function keeper(t,cheer){
    const x=112,y=119-Math.round(cheer*6+Math.sin(t*3)*.8)
@@ -292,24 +309,51 @@ function harbourDisplay(lcd){
    const cheer=inClear&&depth<s.chain?Math.sin(Math.PI*(ms%Bay.stageMs)/Bay.stageMs):0
    const points=inClear?s.impact.stages[Math.min(depth,s.chain-1)].points:0
    let score=s.score
-   if(ms<0)score-=s.last+5+(s.count===Bay.limit?300:0)
+   if(ms<0)score-=s.last+5+(s.legacy&&s.count===40?300:0)
    if(inClear){
      const prev=s.impact.stages[depth-1]?.points||0
      const roll=depth>=s.chain?1:Math.min(1,Math.max(0,(ms%Bay.stageMs-75)/155))
      score-=s.last-prev-Math.round((points-prev)*roll)
    }
-   type(replay?'REPLAY':'SCORE',127,6,sea,1,true)
-   type(String(score).padStart(5,'0'),127,18-cheer*2,inClear?gold:cream,2,true)
-   rect(100,38,54,1,'#374271')
-   type('NEXT',127,44,'#a6bedc',1,true)
-   if(s.count+1<Bay.limit){
+   type(replay?'REPLAY':'SCORE',133,6,sea,1,true)
+   const digits=String(score).padStart(4,'0')
+   // Draw the counter on whole pixels. Five and six digits keep the same
+   // height as four, with narrower strokes as the score grows.
+   if(digits.length>6)type(digits,133,21,inClear?gold:cream,1,true)
+   else{
+     const w=digits.length===4?10:digits.length===5?9:7
+     const left=133-Math.floor((digits.length*(w+1)-1)/2)
+     for(let i=0;i<digits.length;i++){
+       const glyph=glyphs[chars.indexOf(digits[i])]
+       for(let y=0;y<7;y++)for(let x=0;x<w;x++){
+         const col=Math.round(x*4/(w-1))
+         if(glyph[y]&(16>>col))rect(left+i*(w+1)+x,18+y*2-cheer*2,1,2,inClear||y>4?gold:cream)
+       }
+     }
+   }
+   const promoted=!s.legacy&&s.t-s.promotedAt<50
+   rect(109,37,48,2,'#374271')
+   if(!s.legacy){
+     const max=s.level===Bay.maxLevel
+     const fill=max?48:Math.floor(score%Bay.perLevel*48/Bay.perLevel)
+     rect(109,37,fill,2,max?gold:sea)
+     if(fill>0)rect(108+fill,37,1,2,cream)
+   }
+   type(promoted?'LEVEL UP':'NEXT',133,44,promoted?gold:'#a6bedc',1,true)
+   if(!s.legacy||s.count<39){
      const p=Bay.piece(s.count+1),xs=p.map(c=>c[0]),ys=p.map(c=>c[1])
-     const a=122-(Math.max(...xs)+Math.min(...xs))*5.5,b=65-(Math.max(...ys)+Math.min(...ys))*5.5
+     const a=128-(Math.max(...xs)+Math.min(...xs))*5.5,b=65-(Math.max(...ys)+Math.min(...ys))*5.5
      for(const [x,y,v] of p)tile(a+11*x,b+11*y,v)
-   }else type('DAWN',127,64,gold,1,true)
+   }else type('DAWN',133,64,gold,1,true)
    const combo=Math.min(s.chain,depth+1)
-   type(inClear?(combo>1?'CHAIN X'+combo:'+'+points):s.count+' / 40',127,87,inClear?gold:'#c1d4e9',1,true)
-   ctx.save();ctx.beginPath();ctx.rect(97,98,63,46);ctx.clip()
+   const label=s.legacy?s.count+' / 40':'LEVEL '+String(s.level).padStart(2,'0')
+   type(inClear&&!promoted?(combo>1?'CHAIN '+combo:'+'+points):label,133,87,inClear||promoted||s.level===Bay.maxLevel?gold:sea,1,true)
+   shoreline(t,cheer,inClear,still)
+ }
+ function shoreline(t,cheer,inClear,still,cartridge=false){
+   const start=cartridge?96:106
+   ctx.save();ctx.beginPath();ctx.rect(start,98,160-start,46);ctx.clip()
+   if(!cartridge)ctx.translate(5,0)
    for(const [i,c] of ['#111b39','#233858','#55496b','#af5b65','#de7956','#1d395c'].entries())rect(97,98+7*i,63,11,c)
    hill(109,132,20,11,'#3b3758');tower(145,135,t)
    hill(142,137,22,7,night);hill(102,139,27,10,'#111a32')
@@ -321,8 +365,9 @@ function harbourDisplay(lcd){
  function play(s,t,replay,now,still){
    const hit=s.impact,ms=hit&&!still?Math.max(0,now-hit.at*Bay.tick)-hit.hit:Infinity
    const depth=Math.floor(ms/Bay.stageMs),stage=hit?.stages[depth]
+   columns=s.width;edge=53-columns*5
    water(t)
-   ctx.save();ctx.beginPath();ctx.rect(4,5,89,133);ctx.clip()
+   ctx.save();ctx.beginPath();ctx.rect(edge-1,11,columns*10+2,122);ctx.clip()
    if(stage&&ms%Bay.stageMs>95&&ms%Bay.stageMs<185){
      const u=(ms%Bay.stageMs-95)/90
      ctx.translate(Math.round(Math.cos(u*9)*(1-u)*(depth?2:1)),0)
@@ -332,7 +377,7 @@ function harbourDisplay(lcd){
    }
    if(ms<0)falling(hit,ms,s.grid)
    else if(stage)cascade(stage,ms%Bay.stageMs,depth+1)
-   else for(let i=0;i<s.grid.length;i++)if(s.grid[i])tile(px(i%8),py(i>>3),s.grid[i])
+   else for(let i=0;i<s.grid.length;i++)if(s.grid[i])tile(px(i%columns),py(Math.floor(i/columns)),s.grid[i])
    if(ms>=0&&ms<270)contact(hit,ms)
    ctx.restore()
    if(!s.finished&&(ms>=0||s.motion))active(s,now,still,!stage||s.motion||s.age>18)
@@ -361,22 +406,41 @@ function harbourDisplay(lcd){
    for(let j=0;j<5;j++)if(t>390+47*j)type('COLOR'[j],66+j*6,107,['#f98198','#88a9ff','#a3e06b',gold,sea][j])
  }
  return (s,mode,t,best,replay,bootMs,now=0,still=false)=>{
+   if(mode==='keeper'){rect(0,0,160,144,night);shoreline(t,s.cheer,!!s.cheer,false,true);return}
+   if(mode==='skyline'){dusk(t);return}
    if(mode==='boot'){boot(bootMs);return}
-   if(mode==='title'){title(t,best);return}
+   if(mode==='title'){title(t,s.startLevel);return}
    if(mode==='done'&&!still&&s.impact&&now-s.impact.at*Bay.tick<s.impact.hit+220+s.chain*Bay.stageMs){
      play(s,t,replay,now,still)
      return
    }
    if(mode==='done'){
-     dusk(t)
-     type(replay?'REPLAY':s.finished==='full'?'BAY FULL':'DAYBREAK',80,18,cream,2,true)
-     type(String(s.score).padStart(5,'0'),80,42,gold,3,true)
-     type(s.lines+' ROWS / '+s.lights+' LIGHTS',80,75,cream,1,true)
-     type(replay?'START / BACK':'START / AGAIN',80,123,cream,1,true)
-     type('SELECT / SCORES',80,134,sea,1,true)
+     dusk(t,s.finished)
+     const title=replay?'REPLAY':s.newBest?'NEW BEST':'BAY FULL'
+     const etched=(label,x,y,c,n=1)=>{
+       type(label,x+1,y+1,night,n,true);type(label,x,y,c,n,true)
+     }
+     const elapsed=now-(s.impact?.at||0)*Bay.tick-(s.impact?.hit||0)-220-s.chain*Bay.stageMs
+     const f=still?1:Math.max(0,Math.min(1,elapsed/460))
+     const points=String(Math.round(s.score*(1-(1-f)**3))).padStart(5,'0')
+     const size=points.length>9?1:points.length>6?2:3
+     for(const x of [39,121]){
+       rect(x-7,10,15,1,'#845d52')
+       star(x,10,s.newBest?gold:sea,Math.sin(t*6)>0?2:1)
+     }
+     etched(title,80,7,s.newBest?gold:sea)
+     type(points,80,24,'#813c30',size,true)
+     type(points,80,21,cream,size,true)
+     if(s.newBest&&f===1)star(80+points.length*size*3,23+2*Math.sin(t*5),gold,2)
+     const line=s.legacy?s.count+' / 40':'LV '+s.startLevel+'-'+s.level+'   '+s.count+' LOADS'
+     etched(line,80,51,sea)
+     etched(s.lines+' ROWS   '+s.lights+' LAMPS',80,63,cream)
+     if(s.newBest){ctx.save();ctx.translate(-26,-14);keeper(t,.56+.44*Math.cos(t*4));ctx.restore()}
+     type(replay?'START  BACK':'START  RETRY',80,123,cream,1,true)
+     type('SELECT  TITLE',80,134,sea,1,true)
      return
    }
    play(s,t,replay,now,still)
-   if(mode==='pause')banner('PAUSED','PRESS START')
+   if(mode==='pause')banner('PAUSED','START PLAY  SELECT TITLE')
  }
 }

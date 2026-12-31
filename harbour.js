@@ -4,14 +4,25 @@
  const lcd=q('canvas'),paint=harbourDisplay(lcd),board=q('#board'),guide=q('#guide')
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  const effects=bayEffects(q('#effects')),cart=bayCartridge(q('.bootCart'))
- const onKey={left:'left',right:'right',up:'drop',down:'down',a:'turn',b:'back',start:'start',select:'scores'}
+ const onKey={left:'left',right:'right',up:'drop',down:'down',a:'turn',b:'back',start:'start',select:'title'}
  const keyMap={ArrowLeft:'left',ArrowRight:'right',ArrowDown:'down',ArrowUp:'up',KeyA:'a',KeyB:'b',KeyZ:'b',KeyX:'a',Space:'up',Enter:'start',KeyP:'start',KeyS:'select'}
- const held=new Map(),local='sans.lantern-bay.v1'
+ const held=new Map(),local='sans.lantern-bay.v3',oldKey='sans.lantern-bay.v1'
  let state=Bay.start(true),record=null,mode='title',replay=null,log=[],elapsed=0,carry=0,storage=true,playIndex=0
+ let startLevel=1,archive=null,showOld=false,ranking=[new Map(),new Map()]
+ const personal=()=>showOld?archive:record
  let clock=0,finishMs=0,previous=null,booting=false,bootMs=0
- try{record=Bay.decode(localStorage.getItem(local))}catch{storage=false}
+ function readBest(value){
+   if(!value?.startsWith('LOCAL:'))return Bay.decode(value)
+   // Very long runs can outgrow a public comment. Keep the score on this device.
+   const score=Number(value.slice(6))
+   return Number.isSafeInteger(score)&&score>0?{score}:null
+ }
+ try{
+   archive=Bay.decode(localStorage.getItem(oldKey))
+   record=readBest(localStorage.getItem(local))
+ }catch{storage=false}
  const best=()=>record?.score||0
- const describe=()=>t('Score ','得分 ')+state.score+' · '+state.count+'/40'
+ const describe=()=>t('Score ','得分 ')+state.score+' · '+ (state.legacy?state.count+'/40':t('Level ','等级 ')+state.level)
  const status=s=>{q('#live').textContent=s}
  const blocked=()=>board.open||guide.open
  // Music has its own clock. Impact sounds follow the animation clock, including pauses.
@@ -50,9 +61,14 @@
    if(q('#begin').textContent!==label)q('#begin').textContent=label
  }
  function recordDisplay(){
-   q('#best').textContent=q('#record').textContent=String(best()).padStart(5,'0')
-   q('#watchMine').hidden=q('#submit').hidden=!record
-   q('#notice').textContent=!storage?t('Storage is disabled. Your best only lasts for this tab.','浏览器限制了存储，最高分只保留到关闭本页。'):''
+   q('#best').textContent=String(best()).padStart(5,'0')
+   const run=personal()
+   q('#record').textContent=String(run?.score||0).padStart(5,'0')
+   q('#runFacts').textContent=run?.code?(showOld?'':'Lv '+run.startLevel+' → '+run.level+'  ·  ')+run.count+t(' loads',' 组'):''
+   q('#watchMine').hidden=q('#submit').hidden=!personal()?.code
+   q('#old').setAttribute('aria-pressed',String(showOld))
+   q('#long').setAttribute('aria-pressed',String(!showOld))
+   q('#notice').textContent=!storage?t('Storage is disabled. Your best only lasts for this tab.','浏览器限制了存储，最高分只保留到关闭本页。'):personal()&&!personal().code?t('This run exceeds the replay limit. Your score is saved here.','这局超过了回放长度，本机最高分已保存。'):''
  }
  function release(id){
    const h=held.get(id)
@@ -69,20 +85,27 @@
    return recent
  }
  function releaseAll(){for(const id of held.keys())release(id)}
+ function chooseLevel(direction){
+   releaseAll()
+   startLevel=(startLevel-1+direction+Bay.maxLevel)%Bay.maxLevel+1
+   state=Bay.start(true,false,startLevel);mode='title';carry=finishMs=0
+   if(direction)effects.button(direction<0?'left':'right')
+   lcd.focus({preventScroll:true})
+   status(t('Start at level ','起始等级 ')+startLevel);draw()
+ }
  function newRun(run=null){
-   releaseAll();state=Bay.start(true);log=[];replay=run;playIndex=0;finishMs=carry=0;mode='play';last=performance.now()
-   status(run?t('Replay','回放'):t('First delivery','第一组货物'));draw()
+   releaseAll();state=Bay.start(true,run?.code.startsWith('BAY1:'),run?.startLevel??startLevel);log=[];replay=run;playIndex=0;finishMs=carry=0;mode='play';last=performance.now()
+   status(run?t('Replay','回放'):t('Level ','第 ')+state.level+t('',' 级'));draw()
  }
  function finish(){
    if(mode==='done')return
    mode='done';releaseAll()
    if(!replay&&state.score>best()){
-     const entry=Bay.decode(Bay.encode(state,log))
-     if(entry){
-       record=entry
-       try{localStorage.setItem(local,entry.code)}catch{storage=false}
-       recordDisplay()
-     }
+     state.newBest=true
+     const code=Bay.encode(state,log)
+     record=Bay.decode(code)||{score:state.score}
+     try{localStorage.setItem(local,record.code||'LOCAL:'+record.score)}catch{storage=false}
+     recordDisplay()
    }
    status(describe());draw()
  }
@@ -100,9 +123,8 @@
  }
  function move(command){
    if(mode!=='play'||replay)return
-   if(log.length>=Bay.maxMoves)return
    if(apply(command)){
-     log.push([state.t,command])
+     if(log.length<=Bay.maxMoves)log.push([state.t,command])
      if(state.finished)finish()
    }
  }
@@ -130,7 +152,14 @@
  function press(key,id){
    if(held.has(id)||blocked())return
    if(booting)skipBoot()
-   if(key==='select'){openBoard();return}
+   if(key==='select'){
+     replay=previous=finger=null;log=[];playIndex=0
+     chooseLevel(0);return
+   }
+   if(mode==='title'&&(key==='left'||key==='right')){
+     chooseLevel(key==='left'?-1:1);return
+   }
+   if(mode==='done'&&!replay&&key==='b'){chooseLevel(0);return}
    if(key==='start'||mode!=='play'&&(key==='a'||key==='b'))toggle()
    else if(replay){if(key==='b')stopReplay();else if(key==='a')toggle();return}
    else move(onKey[key])
@@ -179,14 +208,14 @@
  function tick(now){
    const ms=Math.min(100,now-last)
    const animating=booting||mode==='play'||(mode==='done'&&finishMs<600+state.chain*Bay.stageMs)
-   if(!manual&&!document.hidden&&(animating||mode==='title'&&!reduce.matches&&ms>=50)){
+   if(!manual&&!document.hidden&&(animating||(mode==='title'||mode==='done')&&!reduce.matches&&ms>=50)){
      last=now
      advance(ms)
    }
    requestAnimationFrame(tick)
  }
  window.advanceTime=ms=>{manual=true;advance(Math.max(0,Math.min(18000,Number(ms)||0)))}
- window.render_game_to_text=()=>JSON.stringify({mode,booting,bootMs,replay:!!replay,dialog:board.open?'scores':guide.open?'help':null,coordinates:'8x12. Origin top left, +x right, +y down. 0 empty, 1 lantern, 2-5 crates.',grid:Array.from({length:Bay.H},(_,i)=>state.grid.slice(i*Bay.W,(i+1)*Bay.W).join('')),active:mode==='title'?[]:Bay.cells(state),landingY:Bay.floor(state),next:state.count+1<Bay.limit?Bay.piece(state.count+1):[],score:state.score,best:best(),deliveries:state.count,limit:Bay.limit,lines:state.lines,lights:state.lights,chain:state.chain,impact:state.impact?{distance:state.impact.distance,elapsed:Math.floor(age()),hit:state.impact.hit,clears:state.chain}:null,tick:state.t,rest:state.rest,end:state.finished})
+ window.render_game_to_text=()=>JSON.stringify({mode,booting,bootMs,replay:!!replay,dialog:board.open?'scores':guide.open?'help':null,coordinates:state.width+'x12. Origin top left, +x right, +y down. 0 empty, 1 lantern, 2-5 crates.',grid:Array.from({length:Bay.H},(_,i)=>state.grid.slice(i*state.width,(i+1)*state.width).join('')),active:mode==='title'?[]:Bay.cells(state),landingY:Bay.floor(state),next:!state.finished&&(!state.legacy||state.count<39)?Bay.piece(state.count+1):[],score:state.score,best:best(),deliveries:state.count,limit:state.legacy?40:null,startLevel:state.startLevel,level:state.level,nextLevelAt:state.legacy||state.level===Bay.maxLevel?null:(state.level-state.startLevel+1)*Bay.perLevel,fallMs:(state.legacy?42-Math.floor(state.count/5)*4:Bay.gravity(state.level))*Bay.tick,lines:state.lines,lights:state.lights,chain:state.chain,impact:state.impact?{distance:state.impact.distance,elapsed:Math.floor(age()),hit:state.impact.hit,clears:state.chain}:null,tick:state.t,rest:state.rest,end:state.finished})
  for(const btn of document.querySelectorAll('[data-key]')){
    const key=btn.dataset.key
    bayTouch(btn,(phase,pos,ts,e)=>{
@@ -194,7 +223,10 @@
      if(phase==='start'){press(key,id);btn.blur()}
      if(phase==='end'||phase==='cancel')release(id)
    })
-   btn.onclick=e=>{if(!e.detail){press(key,'assist');release('assist')}}
+   btn.onclick=e=>{
+     if(!e.detail){press(key,'assist');release('assist')}
+     if(!blocked())lcd.focus({preventScroll:true})
+   }
  }
  let finger=null
  bayTouch(lcd,(phase,pos,ts,e)=>{
@@ -212,7 +244,8 @@
      }
    }
    if(phase==='end'){
-     if(!finger.started||replay)toggle()
+     if(mode==='title'&&!booting&&pos.y>.7&&(pos.x<.33||pos.x>.67))chooseLevel(pos.x<.5?-1:1)
+     else if(!finger.started||replay)toggle()
      else if(Math.abs(pos.y-finger.y)>.16)move('drop')
      else if(!finger.moved)move(pos.x<.5?'back':'turn')
      draw()
@@ -233,7 +266,15 @@
    }catch{zoom()}
  }
  window.addEventListener('keydown',e=>{
-   if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||blocked())return
+   if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return
+   if(blocked()){
+     if(e.code==='KeyS'&&!e.repeat&&!e.target.matches('textarea,input')){
+       if(board.open)board.close()
+       if(guide.open)guide.close()
+       press('select','KeyS')
+     }
+     return
+   }
    if(e.code==='Escape'){if(replay)stopReplay();else if(document.body.classList.contains('zoom'))zoom();else pause();return}
    if(e.code==='KeyM'){e.preventDefault();if(!e.repeat)window.studioSound?.toggle();return}
    if(e.code==='KeyF'){e.preventDefault();if(!e.repeat)fullscreen();return}
@@ -275,13 +316,15 @@
  }
  let fetching=false,lastFetch=0
  const info=q('#net'),leaders=q('#leaders')
- function list(entries){
+ function list(){
+   const entries=ranking[Number(showOld)]
+   if(!fetching||lastFetch)info.textContent=entries.size?t('Top 20 · Choose a score to watch.','最高 20 位，点分数看回放。'):t('The first place is still open.','第一名还空着。')
    const rows=Array.from(entries.values()).sort((a,b)=>b.score-a.score||a.id-b.id).slice(0,20)
    leaders.replaceChildren()
    rows.forEach((run,i)=>{
      const row=document.createElement('li'),button=document.createElement('button'),name=document.createElement('span'),score=document.createElement('b')
      name.textContent=(i+1)+'. '+run.user
-     score.textContent=run.score+'  ▷'
+     score.textContent=run.score+' · '+(showOld?run.count:'L'+run.startLevel+'→'+run.level)+'  ▷'
      button.setAttribute('aria-label',t('Replay ','回放 ')+run.user+' · '+run.score)
      button.append(name,score);button.onclick=()=>watch(run)
      row.append(button);leaders.append(row)
@@ -289,7 +332,7 @@
  }
  async function loadScores(){
    if(fetching)return
-   const entries=new Map(),refresh=q('#refresh')
+   const groups=[new Map(),new Map()],refresh=q('#refresh')
    fetching=refresh.disabled=true
    const was=leaders.childElementCount
    info.textContent=t('Reading the logbook…','正在翻成绩册…')
@@ -307,39 +350,51 @@
        for(let i=0;i<rows.length;i++){
          const comment=rows[i]
          if(i&&i%10===0)await new Promise(ok=>setTimeout(ok,0))
-         const match=typeof comment.body==='string'&&comment.body.match(/^[ \t]*(BAY1:[\w-]{2,9000})[ \t]*\r?$/m)
+         const match=typeof comment.body==='string'&&comment.body.match(/^[ \t]*(BAY[13]:[\w-]{2,62000})[ \t]*\r?$/m)
          if(!match||!comment.user?.login||comment.user.type==='Bot')continue
          const run=Bay.decode(match[1]),id=comment.user.id
+         const entries=groups[Number(match[1].startsWith('BAY1:'))]
          if(!run||entries.get(id)?.score>=run.score)continue
          entries.set(id,{...run,user:comment.user.login,id:comment.id})
        }
        if(rows.length<100)break
        if(page===30)throw Error('Page budget')
      }
-     list(entries);lastFetch=Date.now()
-     info.textContent=entries.size?t('Top 20 · Choose a score to watch.','最高 20 位，点分数看回放。'):t('The first place is still open.','第一名还空着。')
+     ranking=groups;lastFetch=Date.now();list()
    }catch{
      info.textContent=was?t('Showing the last scores. GitHub is unavailable.','暂时连不上 GitHub，显示上次的榜单。'):t('The board is offline. Local scores still work.','暂时连不上成绩帖，本机纪录照常保存。')
    }finally{fetching=refresh.disabled=false}
  }
  function openBoard(){
-   skipBoot();leave();recordDisplay();board.showModal();board.scrollTop=0
+   skipBoot();leave();showOld=state.legacy;recordDisplay()
+   if(!board.style.getPropertyValue('--bay')){
+     const still=document.createElement('canvas');still.width=160;still.height=144
+     harbourDisplay(still)(state,'skyline',.42)
+     board.style.setProperty('--bay','url('+still.toDataURL()+')')
+   }
+   board.showModal();board.scrollTop=0
+   if(lastFetch)list()
    q('#slip').hidden=true
    q('#copy').textContent=t('Copy replay','复制对局码')
    if(Date.now()-lastFetch>45000)loadScores()
  }
  for(const b of document.querySelectorAll('.scores'))b.onclick=openBoard
  q('#refresh').onclick=loadScores
- q('#watchMine').onclick=()=>watch(record)
+ for(const id of ['long','old'])q('#'+id).onclick=()=>{
+   showOld=id==='old';q('#slip').hidden=true;q('#slip').value=''
+   q('#copy').textContent=t('Copy replay','复制对局码')
+   recordDisplay();list()
+ }
+ q('#watchMine').onclick=()=>watch(personal())
  q('#copy').onclick=async()=>{
    const slip=q('#slip')
-   slip.value=record.code
-   try{await navigator.clipboard.writeText(record.code);q('#copy').textContent=t('Copied ✓','复制好了 ✓')}
+   slip.value=personal().code
+   try{await navigator.clipboard.writeText(slip.value);q('#copy').textContent=t('Copied ✓','复制好了 ✓')}
    catch{slip.hidden=false;slip.focus();slip.select()}
  }
  window.addEventListener('storage',e=>{
    if(e.key===local){
-     const next=Bay.decode(e.newValue)
+     const next=readBest(e.newValue)
      if(next&&next.score>best()){record=next;recordDisplay()}
    }
  })

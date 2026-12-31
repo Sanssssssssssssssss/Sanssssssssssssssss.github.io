@@ -226,3 +226,30 @@ body.boot .shell{animation:bay-light var(--seat) both}
 @keyframes bay-light{0%,82%{filter:brightness(.78) drop-shadow(0 18px 22px #0008)}100%{filter:brightness(1) drop-shadow(0 21px 21px #0009)}}
 @media(max-width:400px){header div{gap:11px}}
 @media(prefers-reduced-motion:reduce){.bootCart,.slot,.switch{display:none}}
+.runs{display:flex;gap:1.4em;margin-bottom:12px;border-bottom:1px solid #46535577}
+.runs button{color:#abbab7;border-bottom:2px solid transparent}
+.runs button[aria-pressed=true]{color:var(--sand);border-color:currentColor}
+/* The same lighthouse, at the bottom of the score book. */
+#board{background:#0b1322;border:1px solid #32425a}
+#board h2{margin:1px 0 13px}
+#board .runs{margin:0}
+#board .runs button{min-height:44px}
+#board .personal{position:relative;isolation:isolate;padding:18px 14px 24px;min-height:140px;overflow:hidden;border:0;margin:12px 0;font:600 14px/1.25 var(--mono);color:#c5e4f9;text-shadow:0 2px #0b102b}
+.personal:before,.personal:after{content:'';position:absolute;inset:0;z-index:-1}
+.personal:before{background:var(--bay) 50% 69% / 100% auto no-repeat;image-rendering:pixelated}
+.personal:after{background:linear-gradient(100deg,#09102deb,transparent 99%)}
+#record{display:block;font-size:clamp(29px,8vw,42px);color:#ffdb80;letter-spacing:.05em;margin:5px 0}
+#runFacts{white-space:nowrap;font-size:13px}
+#watchMine{align-self:flex-end;min-height:40px;padding:0 12px;border:1px solid #ffdc8c88;background:#0c1530ee;color:#fff0b5;text-decoration:none}
+#watchMine:hover,#watchMine:focus-visible{background:#263554}
+#board .top{border-bottom-color:#405167}
+#leaders button{min-height:44px;gap:10px}
+#leaders b{font-size:clamp(12px,3.6vw,16px);white-space:nowrap}
+#leaders span{min-width:0}
+#leaders li:first-child span{color:var(--sand)}
+#leaders button:hover{background:#122339;text-decoration:none}
+#issue{float:right;line-height:36px}
+#submit{display:contents}
+#submit[hidden]{display:none}
+#board .top{clear:both}
+@media(max-width:380px){#record{font-size:26px}#watchMine{padding-inline:6px}#runFacts{font-size:11px}}
