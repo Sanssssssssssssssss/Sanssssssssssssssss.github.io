@@ -232,7 +232,7 @@ body.boot .shell{animation:bay-light var(--seat) both}
 /* The same lighthouse, at the bottom of the score book. */
 #board{background:#0b1322;border:1px solid #32425a}
 #board h2{margin:1px 0 13px}
-#board .runs{margin:0}
+#board .runs{margin:0;gap:clamp(8px,3.7vw,19px);flex-wrap:wrap}
 #board .runs button{min-height:44px}
 #board .personal{position:relative;isolation:isolate;padding:18px 14px 24px;min-height:140px;overflow:hidden;border:0;margin:12px 0;font:600 14px/1.25 var(--mono);color:#c5e4f9;text-shadow:0 2px #0b102b}
 .personal:before,.personal:after{content:'';position:absolute;inset:0;z-index:-1}

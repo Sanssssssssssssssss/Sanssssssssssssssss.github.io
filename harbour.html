@@ -6,16 +6,16 @@
 <meta name="theme-color" content="#091014">
 <title>Lantern Bay · Sans</title>
 <link rel="icon" href="assets/art/lantern-bay.webp">
-<link rel="stylesheet" href="harbour.css">
+<link rel="stylesheet" href="harbour.css?v=downbeat1">
 <link rel="stylesheet" href="sound.css">
 <script defer src="sound.js"></script>
 <script defer src="bay-cart.js"></script>
-<script defer src="bay-effects.js"></script>
+<script defer src="bay-effects.js?v=downbeat1"></script>
 <script defer src="vendor/bay-touch.js"></script>
 <script defer src="vendor/folio-input.js"></script>
-<script defer src="bay-engine.js"></script>
-<script defer src="bay-pixels.js"></script>
-<script defer src="harbour.js"></script>
+<script defer src="bay-engine.js?v=downbeat1"></script>
+<script defer src="bay-pixels.js?v=downbeat1"></script>
+<script defer src="harbour.js?v=downbeat1"></script>
 </head>
 <body class="cold">
 <header>
@@ -59,7 +59,7 @@ Zoom</button>
 <form method="dialog"><button aria-label="Close">×</button></form>
 <h2 id="how">Lantern Bay</h2>
 <p>Choose level 1–15 with left or right on the title screen, then press Start. Every 2,000 points increases the speed by one level. At level 15, keep playing until the bay fills up. Select returns to the title and ends the run.</p>
-<p>Fill a row of ten or line up three or more gold lamps horizontally. Cascades can start as the crates fall.</p>
+<p>Fill a row of ten or line up at least three gold lamps across. Crates can bridge a gap if one end has support. Lamps fall through on their own. Keep sliding or turning to adjust a landing.</p>
 <div class="keyline"><b>← →　↓</b><span>Move · soft drop</span></div>
 <div class="keyline"><b>A ↻　B ↺</b><span>Turn right · left</span></div>
 <div class="keyline"><b>↑　Space</b><span>Drop now</span></div>
@@ -67,14 +67,14 @@ Zoom</button>
 <div class="keyline"><b>Select　S</b><span>Return to title</span></div>
 <p>Drag sideways. Tap the left half to turn left, the right half to turn right. Swipe up or down to drop. F toggles fullscreen, M toggles music.</p>
 <label class="keyline">Game sounds<input type="checkbox" id="effects" checked></label>
-<a class="keyline rom" href="assets/game/LanternBay-Endless.gbc?v=last-ferry" download="LanternBay-Endless.gbc"><b>↓ .GBC</b><span>Chromatic cartridge · 128 KB</span></a>
+<a class="keyline rom" href="assets/game/LanternBay-Downbeat.gbc" download="LanternBay-Downbeat.gbc"><b>↓ .GBC</b><span>Downbeat · Chromatic · 128 KB</span></a>
 <p class="small">The cartridge plays Last Ferry. Use ↑ and ↓ on the title or pause screen to adjust the music. Sound effects stay on.</p>
-<p class="small">5 per delivery, 100 per row and 30 per connected light. Cascades multiply the clear bonus. Every run starts with zero points.</p>
+<p class="small">Each delivery earns 5 points. Clear one, two or three rows at once for 100, 300 or 600 points. Each linked lamp adds 30. A second wave pays double, a third pays triple.</p>
 </dialog>
 <dialog id="board" aria-labelledby="rank">
 <form method="dialog"><button aria-label="Close">×</button></form>
 <h2 id="rank">High scores</h2>
-<div class="runs"><button id="long" aria-pressed="true">Endless</button><button id="old" aria-pressed="false">40 · Archive</button></div>
+<div class="runs"><button id="long" aria-pressed="true">Downbeat</button><button id="classic" aria-pressed="false">Classic</button><button id="old" aria-pressed="false">40 loads</button></div>
 <div class="personal"><span>Personal best<strong id="record"></strong><small id="runFacts"></small></span><button id="watchMine" hidden>Watch ▷</button></div>
 <div id="submit" hidden>
 <p class="small">Copy your best run and paste the code on a line by itself in a GitHub comment. Your username, score and replay will be public.</p>

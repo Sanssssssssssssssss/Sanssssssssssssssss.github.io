@@ -6,16 +6,16 @@
 <meta name="theme-color" content="#091014">
 <title>灯火湾 · Sans</title>
 <link rel="icon" href="assets/art/lantern-bay.webp">
-<link rel="stylesheet" href="harbour.css">
+<link rel="stylesheet" href="harbour.css?v=downbeat1">
 <link rel="stylesheet" href="sound.css">
 <script defer src="sound.js"></script>
 <script defer src="bay-cart.js"></script>
-<script defer src="bay-effects.js"></script>
+<script defer src="bay-effects.js?v=downbeat1"></script>
 <script defer src="vendor/bay-touch.js"></script>
 <script defer src="vendor/folio-input.js"></script>
-<script defer src="bay-engine.js"></script>
-<script defer src="bay-pixels.js"></script>
-<script defer src="harbour.js"></script>
+<script defer src="bay-engine.js?v=downbeat1"></script>
+<script defer src="bay-pixels.js?v=downbeat1"></script>
+<script defer src="harbour.js?v=downbeat1"></script>
 </head>
 <body class="cold">
 <header>
@@ -59,7 +59,7 @@
 <form method="dialog"><button aria-label="关闭">×</button></form>
 <h2 id="how">灯火湾</h2>
 <p>在标题画面按左右键，或点屏幕下方的箭头，选好 1 到 15 级再按 Start。每得 2,000 分升一级。到 15 级就一直按最快速度下落，堆满才结束。按 Select 会结束这局，回到封面。</p>
-<p>横向填满 10 格，或把至少三盏金灯横着连成一排。竖排和拐角会留下来。箱子落下时还能连消。</p>
+<p>填满一行，或把三盏以上的金灯横着排在一起，就能消掉。成排的箱子只要一头搭得住，就能架在空隙上。金灯会自己掉下去，刚好能补个洞。落地后还可以挪一挪、转一转。</p>
 <div class="keyline"><b>← →　↓</b><span>移动 · 加速下降</span></div>
 <div class="keyline"><b>A ↻　B ↺</b><span>顺时针 · 逆时针</span></div>
 <div class="keyline"><b>↑　Space</b><span>直接落下</span></div>
@@ -67,14 +67,14 @@
 <div class="keyline"><b>Select　S</b><span>回封面</span></div>
 <p>左右拖动，点左半屏逆时针转，点右半屏顺时针转。上滑或下滑直落。F 切换全屏，M 开关音乐。</p>
 <label class="keyline">游戏音效<input type="checkbox" id="effects" checked></label>
-<a class="keyline rom" href="assets/game/LanternBay-Endless.gbc?v=last-ferry" download="LanternBay-Endless.gbc"><b>↓ .GBC</b><span>下载掌机版 · 128 KB</span></a>
+<a class="keyline rom" href="assets/game/LanternBay-Downbeat.gbc" download="LanternBay-Downbeat.gbc"><b>↓ .GBC</b><span>掌机版 Downbeat · 128 KB</span></a>
 <p class="small">掌机版配乐是《Last Ferry》。在封面或暂停画面按 ↑ ↓ 调节音乐，关掉配乐也能听见落地和连消。</p>
-<p class="small">每组货物 5 分，每行 100 分，连灯时每盏 30 分。消除分数乘以连锁层数。从哪一级起步，分数都从零开始。</p>
+<p class="small">每组落地得 5 分。一次消掉一行、两行、三行，分别得 100、300、600 分。连起来的灯每盏再加 30 分。第二波消除得双倍分，第三波得三倍。</p>
 </dialog>
 <dialog id="board" aria-labelledby="rank">
 <form method="dialog"><button aria-label="关闭">×</button></form>
 <h2 id="rank">成绩榜</h2>
-<div class="runs"><button id="long" aria-pressed="true">无尽</button><button id="old" aria-pressed="false">40 组 · 旧版</button></div>
+<div class="runs"><button id="long" aria-pressed="true">Downbeat</button><button id="classic" aria-pressed="false">旧版无尽</button><button id="old" aria-pressed="false">40 组</button></div>
 <div class="personal"><span>本机最高<strong id="record"></strong><small id="runFacts"></small></span><button id="watchMine" hidden>回放 ▷</button></div>
 <div id="submit" hidden>
 <p class="small">复制最佳对局码，到 GitHub 成绩帖评论，单独贴一行。用户名、分数和回放都会公开。</p>

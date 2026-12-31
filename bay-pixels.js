@@ -147,7 +147,7 @@ function harbourDisplay(lcd){
    ctx.globalAlpha=1
  }
  function active(s,now,still,showGuide){
-   const floor=Bay.floor(s),rest=s.rest/(s.legacy?22:Bay.lock(s.level)),m=s.motion
+   const floor=Bay.floor(s),rest=s.rest/(s.legacy?22:Bay.lock(s.level,s.version)),m=s.motion
    if(showGuide&&floor>s.y){
      for(const [x,y,v] of Bay.cells(s,s.x,floor))guide(px(x),py(y),v)
    }
@@ -177,18 +177,79 @@ function harbourDisplay(lcd){
      if(rest&&floor===s.y)rect(a,b+9,Math.ceil(10*rest),1,cream)
    }
  }
- // Pixel fragments inherit the position and ink of the tile they came from.
- // The same motion can be reproduced by stepping a saved voyage.
- function spray(x,y,v,ms,power){
-   const u=ms/270
-   if(u<0||u>=1)return
-   const n=2+Math.floor(5*power)
-   for(let i=0;i<n;i++){
-     const seed=(x*7+y*11+i*37)%53,side=(i%2?1:-1)
-     const dx=side*u*(7+seed%16)*(power+.62),dy=u*(u*46-19-(seed%22))
-     const colour=i%3===0?cream:colors[v][i%2?2:0]
-     if(i===0&&u<.52&&power>.55)star(x+dx,y+dy,colour)
-     else rect(x+dx,y+dy,u<.38?2:1,1,colour)
+ // Same eight-dot sprites as the Downbeat cartridge (impact.cjs).
+ // Paint them once at LCD size. Transparent ink stays transparent.
+ const cellsFX={
+   WAKE0:'0123321001233210102332101123322021233221222333222233333223333333',
+   WAKE1:'0023200100232101012321000123210001233100012331000123321001233210',
+   WAKE2:'1013200010132010101320100013201000132000001320000023200000232001',
+   WAKE3:'0012200000122000001220000012200000132000101320001013200010132000',
+   WAKE4:'0002100000021000001210000012101000121000001220000012200000122000',
+   WAKE5:'0001100000011000000210000002100000021000000210000002100000021000',
+   WAKE6:'0000000000010000000100000001000000010000000100000001100000011000',
+   WAKE7:'0000000000000000000000000001000000000000000000000001000000010000',
+   ECHO0:'0003100001031000000310200003200000032000101320001023301000233200',
+   ECHO1:'0002000000020000000200000002000000030000000300000003000000030000',
+   ECHO2:'0000000000010000000100000001000000020000000200000002000000020000',
+   ECHO3:'0000000000000000000000000000000000000000000100000001000000010000',
+   RAIL:'1111111112222221222222223333333333333333222222221222222111111111',
+   HOT:'1122222322222333223333333333333333333333223333332222233311222223',
+   BLADE:'0000001200001223012223333333333333333333012223330000122300000012',
+   FLARE:'0002010000032000012332102233333233333333012332100002300000012000',
+   NEEDLE:'0000000000000000011100002222222233333333000011110000000000000000',
+   SPLIT:'0000020002001000000000000112222322233333000000120000200000100000',
+   DUST:'0000200000200000000000020000300001000021000000000002000001000002',
+   SLASH:'0000002300000232000023200002320000232000023200001320000021000000',
+   CROSS:'0003000000030000002320003333333300232000000300000003000000030000',
+   STAR:'0000000000020000000300000233320000030000000200000000000000000000',
+   GEM:'0000000000000000000300000023200000030000000000000000000000000000',
+   FLECK:'0000000000000000000000000003000000001000000000000000000000000000',
+   POINT:'0000000000000000000000000002000000000000000000000000000000000000',
+   HALF:'0000000000000000000000000001000000000000000000000000000000000000',
+   KICK:'2000000002000000003000000003200001003200002223310000023300000012',
+   KICK2:'0000000001000000002000000000000000000000020000000022100000000000',
+   KICK3:'1000000000000000000000000000000000000000000000000000000000000000'
+ }
+ const inkFX=[
+   ['#b34226','#ffac2d','#fffbd8'],
+   ['#1a6199','#20dae8','#dcffff'],
+   ['#a83362','#ff7890','#fff1c9']
+ ]
+ const stamps=new Map()
+ function stamp(name,x,y,ink=0,flip=false){
+   const key=name+ink+Number(flip)
+   let image=stamps.get(key)
+   if(!image){
+     image=document.createElement('canvas')
+     image.width=image.height=10
+     const pen=image.getContext('2d'),bits=cellsFX[name]
+     for(let j=0;j<10;j++)for(let i=0;i<10;i++){
+       const u=Math.floor((i+.5)*.8),v=Math.floor((j+.5)*.8)
+       const c=+bits[v*8+(flip?7-u:u)]
+       if(c){pen.fillStyle=inkFX[ink][c-1];pen.fillRect(i,j,1,1)}
+     }
+     stamps.set(key,image)
+   }
+   ctx.drawImage(image,Math.round(x),Math.round(y))
+ }
+ // Draw only behind the highest box in each column, clipped at its true origin.
+ function wake(hit,left,ms){
+   if(!hit.distance||ms>=86)return
+   const travel=hit.distance-left
+   const middle=hit.locked[0][0]
+   for(const [x,y,v] of hit.locked){
+     if(hit.locked.some(([a,b])=>a===x&&b<y))continue
+     const top=py(y-left),ink=x===middle?0:v===3||v===4?2:1
+     const fade=ms>0?ms/86:0
+     const length=Math.min(10*travel,80*(1-fade))
+     if(length<1)continue
+     ctx.save();ctx.beginPath();ctx.rect(px(x),Math.round(top-length),10,Math.ceil(length));ctx.clip()
+     ctx.globalAlpha=1-fade*fade
+     for(let i=0;i<Math.ceil(length/10);i++){
+       const name=ms<26?'WAKE'+i:'ECHO'+Math.min(3,i+Math.floor((ms-26)/22))
+       stamp(name,px(x),top-10*(i+1),ink,x>middle)
+     }
+     ctx.restore()
    }
  }
  function falling(hit,ms,settled){
@@ -197,75 +258,70 @@ function harbourDisplay(lcd){
    for(let i=0;i<grid.length;i++){
      if(grid[i]&&!hit.locked.some(([x,y])=>x+y*columns===i))tile(px(i%columns),py(Math.floor(i/columns)),grid[i])
    }
-   for(const [x,y,v] of hit.locked){
-     const a=px(x),b=py(y-left)
-     const extent=Math.min(39,10*(hit.distance-left))
-     for(let j=0;j<4;j++){
-       const len=extent*(1-j*.24)
-       ctx.globalAlpha=.09+j*.13
-       rect(a+1,b-len,8,len,colors[v][0])
-       rect(a+1+(j%2)*6,b-len-3,1,len+3,cream)
-     }
-     ctx.globalAlpha=1;tile(a,b,v)
-   }
+   wake(hit,left,ms)
+   for(const [x,y,v] of hit.locked)tile(px(x),py(y-left),v)
  }
  function contact(hit,ms){
-   if(ms>=270)return
-   const power=.21+.79*Math.min(1,hit.distance/10)
-   for(const [x,y,v] of hit.locked){
-     const a=px(x),b=py(y)
-     if(ms<92){
-       ctx.globalAlpha=.65*(1-ms/92)
-       rect(a,b+1,10,8,cream)
-       ctx.globalAlpha=1
-     }
-     if(ms<145){
-       const w=5+ms*.18*power
-       for(const sign of [-1,1])rect(a+5+sign*w-3,b+8-ms*.018,6,1,ms<70?cream:colors[v][2])
-     }
-     spray(a+5,b+8,v,ms,power)
+   if(ms>=150)return
+   if(hit.stages.length&&ms>=40)return
+   wake(hit,0,ms)
+   const [x,y]=hit.locked[0]
+   if(ms<35)stamp('STAR',px(x),py(y))
+   const row=Math.max(...hit.locked.map(p=>p[1]))
+   for(const side of [-1,1]){
+     const end=side<0?Math.min:Math.max
+     const col=end(...hit.locked.map(p=>p[0]))
+     const name=ms<30?'KICK':ms<58?'KICK2':ms<90?'GEM':ms<122?'FLECK':'POINT'
+     stamp(name,px(col)+side*(9+ms*.052),py(row)-ms*.066,0,side===1)
    }
  }
- function cascade(stage,ms,depth){
-   for(const [x,y,to,v] of stage.fall){
-     const u=Math.max(0,Math.min(1,(ms-119)/128))
-     const bounce=to!==y&&ms>=247?Math.sin((ms-247)*Math.PI/53)*1.6:0
-     tile(px(x),py(y+(to-y)*u*u)-bounce,v)
-   }
+ function bars(stage){
+   const result=[]
    for(const i of stage.remove){
-     const x=px(i%columns),y=py(Math.floor(i/columns)),v=stage.before[i],delay=(i%columns)*6
-     if(stage.lights&&ms<115&&v===1){
-       for(const k of columns===8?[i+1,i+columns]:[i+1]){
-         if(!stage.remove.has(k)||stage.before[k]!==1||k===i+1&&i%columns===columns-1)continue
-         rect(x+4,y+4,k===i+1?13:2,k===i+columns?13:2,gold)
-       }
-     }
-     const t=ms-delay
-     if(t<95){
-       tile(x,y,v)
-       if(t>=0){
-         ctx.globalAlpha=Math.min(1,.2+t/65)
-         rect(x-1,y+1,12,8,cream)
-         rect(x,y,10,10,'#fff8bc')
-         ctx.globalAlpha=1
-         if(stage.lights&&v===1)star(x+5,y+4,'#fff',Math.floor(3+t/18))
-       }
-     }else{
-       const age=t-95
-       if(age<55)rect(x-1,y+4,12,Math.max(1,4-Math.floor(age/12)),age<35?cream:gold)
-       spray(x+5,y+5,v,age,1)
-     }
+     const x=i%columns,y=Math.floor(i/columns)
+     if(x&&stage.remove.has(i-1))continue
+     let n=1
+     while(x+n<columns&&stage.remove.has(i+n))n++
+     result.push({x,y,n})
    }
-   if(ms>=96&&ms<205){
-     const u=(ms-96)/109
-     let bottom=0
-     for(const i of stage.remove)bottom=Math.max(bottom,Math.floor(i/columns))
-     const y=Math.max(10,py(bottom)-4-u*13)
-     const label=depth>1?'X'+depth:'+'+stage.points
-     const w=label.length*6
-     rect(50-w/2,y-2,w+5,11,'#101934')
-     type(label,53,y+1,night,1,true)
-     type(label,53,y,cream,1,true)
+   return result
+ }
+ const sweep=[
+   ['HOT','RAIL','RAIL','RAIL','RAIL'],
+   ['FLARE','BLADE','NEEDLE','NEEDLE','NEEDLE'],
+   ['DUST','SPLIT','FLARE','BLADE','NEEDLE'],
+   [null,'DUST','DUST','SPLIT','FLARE']
+ ]
+ function cascade(stage,ms,depth){
+   stage.bars??=bars(stage)
+   for(const [x,y,to,v] of stage.fall){
+     const u=Math.max(0,Math.min(1,(ms-104)/129))
+     tile(px(x),py(y+(to-y)*u*u),v)
+   }
+   if(ms<40){
+     for(const i of stage.remove)tile(px(i%columns),py(Math.floor(i/columns)),stage.before[i])
+     return
+   }
+   const phase=ms<82?0:ms<108?1:ms<134?2:3
+   for(const [row,{x,y,n}] of stage.bars.entries()){
+     const ink=n<columns||depth>1||stage.lines>=3||row%2?0:1
+     const half=(n-1)/2
+     if(ms<160){
+       for(let j=0;j<n;j++){
+         const d=Math.floor(Math.abs(j-half)*10/n)
+         const tileName=sweep[phase][d]
+         if(tileName)stamp(tileName,px(x+j),py(y),ink,j>half)
+       }
+     }
+     if(ms<126)continue
+     const t=(ms-126)/124
+     const mid=px(x+half),width=n*5
+     for(const side of [-1,1])for(let i=0;i<3;i++){
+       const a=mid+side*((.7-.22*i)*width+(12+i*3)*t)
+       const b=py(y)-t*(22+i*11)+14*t*t
+       const spark=['CROSS','STAR','GEM','FLECK','POINT','HALF'][Math.min(5,Math.floor(t*6)+i)]
+       stamp(spark,a,b,i===1?1-ink:ink)
+     }
    }
  }
  function water(t){
@@ -312,7 +368,7 @@ function harbourDisplay(lcd){
    if(ms<0)score-=s.last+5+(s.legacy&&s.count===40?300:0)
    if(inClear){
      const prev=s.impact.stages[depth-1]?.points||0
-     const roll=depth>=s.chain?1:Math.min(1,Math.max(0,(ms%Bay.stageMs-75)/155))
+     const roll=depth>=s.chain?1:Math.min(1,Math.max(0,(ms%Bay.stageMs-40)/156))
      score-=s.last-prev-Math.round((points-prev)*roll)
    }
    type(replay?'REPLAY':'SCORE',133,6,sea,1,true)
@@ -327,7 +383,7 @@ function harbourDisplay(lcd){
        const glyph=glyphs[chars.indexOf(digits[i])]
        for(let y=0;y<7;y++)for(let x=0;x<w;x++){
          const col=Math.round(x*4/(w-1))
-         if(glyph[y]&(16>>col))rect(left+i*(w+1)+x,18+y*2-cheer*2,1,2,inClear||y>4?gold:cream)
+         if(glyph[y]&(16>>col))rect(left+i*(w+1)+x,18+y*2,1,2,inClear||y>4?gold:cream)
        }
      }
    }
@@ -368,13 +424,6 @@ function harbourDisplay(lcd){
    columns=s.width;edge=53-columns*5
    water(t)
    ctx.save();ctx.beginPath();ctx.rect(edge-1,11,columns*10+2,122);ctx.clip()
-   if(stage&&ms%Bay.stageMs>95&&ms%Bay.stageMs<185){
-     const u=(ms%Bay.stageMs-95)/90
-     ctx.translate(Math.round(Math.cos(u*9)*(1-u)*(depth?2:1)),0)
-   }else if(ms>=0&&ms<100&&hit.distance>1){
-     const power=Math.min(1,hit.distance/9)
-     ctx.translate(0,Math.round(power*2.7*Math.cos(ms*.057)*(1-ms/100)))
-   }
    if(ms<0)falling(hit,ms,s.grid)
    else if(stage)cascade(stage,ms%Bay.stageMs,depth+1)
    else for(let i=0;i<s.grid.length;i++)if(s.grid[i])tile(px(i%columns),py(Math.floor(i/columns)),s.grid[i])

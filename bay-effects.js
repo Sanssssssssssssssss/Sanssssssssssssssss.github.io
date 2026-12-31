@@ -1,6 +1,11 @@
 // Short mechanical sounds only. Never sample the music or the replay.
 function bayEffects(control){
  let ctx,noise,bus
+ const pending=new Set()
+ function cancel(){
+   for(const tone of pending)tone.stop()
+   pending.clear()
+ }
  try{control.checked=localStorage.getItem('sans.bay.foley')!=='off'}catch{}
  const active=()=>control.checked&&ctx?.state==='running'&&!document.hidden
  function unlock(){
@@ -19,10 +24,11 @@ function bayEffects(control){
  control.onchange=()=>{
    try{localStorage.setItem('sans.bay.foley',control.checked?'on':'off')}catch{}
    unlock()
+   if(!control.checked)cancel()
    if(bus)bus.gain.value=control.checked ? .52 : 0
  }
  for(const e of ['pointerdown','keydown','touchend'])document.addEventListener(e,unlock,{capture:true,passive:true})
- function pulse(delay,frequency,life,level,crack=false,pan=0){
+ function pulse(delay,frequency,life,level,crack=false,pan=0,ring=false){
    if(!active())return
    const start=ctx.currentTime+delay,env=ctx.createGain()
    env.gain.setValueAtTime(.0001,start)
@@ -35,15 +41,16 @@ function bayEffects(control){
      f.type='bandpass';f.frequency.value=frequency;f.Q.value=1.1
      src.connect(f);f.connect(env)
    }else{
-     src.type='triangle'
+     src.type=ring?'sine':'triangle'
      src.frequency.setValueAtTime(frequency,start)
-     src.frequency.exponentialRampToValueAtTime(frequency*.24,start+life*.8)
+     src.frequency.exponentialRampToValueAtTime(frequency*(ring ? .992 : .24),start+life*.8)
      src.connect(env)
    }
    if(ctx.createStereoPanner){
      const p=ctx.createStereoPanner();p.pan.value=pan;env.connect(p);p.connect(bus)
    }else env.connect(bus)
-   src.start(start);src.stop(start+life+.005)
+   src.onended=()=>pending.delete(src)
+   src.start(start);src.stop(start+life+.005);pending.add(src)
  }
  function button(key){
    if(key==='turn'||key==='back'){
@@ -58,15 +65,20 @@ function bayEffects(control){
    pulse(.002,700,.07,.3,true)
    pulse(.012,3700,.065,.1+.1*power,true)
  }
- function clear(chain,n){
-   const size=Math.min(1,n/8)
-   pulse(0,245,.15,.23+.1*size)
-   for(let i=0;i<5;i++)pulse(i*.013,1300+i*630+chain*220,.096,.18,true,(i-2)*.25)
+ // A short percussive chime, with a separate transient on each accent.
+ // Schedule on the audio clock. A late animation frame must not swallow a note.
+ function accent(index,total,chain,delay){
+   const pitch=[440,659.25,880,1108.73][index]*(chain>1?1.125:1)
+   const last=index===total-1,pan=index?(index%2 ? .21 : -.21):0
+   if(!index)pulse(delay,220,.11,.28)
+   pulse(delay,pitch,last ? .19 : .085,last ? .32 : .26,false,pan,true)
+   pulse(delay,pitch*2.012,.056,.08,false,pan,true)
+   pulse(delay,1800+index*580,.043,index ? .14 : .23,true,pan)
  }
  function latch(){
    pulse(0,910,.07,.25,true)
    pulse(.015,216,.097,.32)
    pulse(.043,2610,.05,.15,true)
  }
- return {button,hit,clear,latch,fall:()=>pulse(0,610,.085,.19,true),rush:()=>pulse(0,2100,.082,.11,true)}
+ return {button,hit,accent,cancel,latch,fall:()=>pulse(0,610,.085,.19,true),rush:()=>pulse(0,2100,.082,.11,true)}
 }

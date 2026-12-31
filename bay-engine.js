@@ -1,11 +1,13 @@
-// Lantern Bay. Live runs are endless. BAY1 replays keep their 40-delivery rules.
+// BAY4 uses the Downbeat cartridge rules. BAY1 and BAY3 slips keep their original simulations.
 // Inputs and gravity share a 50 Hz clock with the Chromatic cartridge.
 const Bay=(()=>{
- const W=10,H=12,tick=20,stageMs=300,maxTime=32000,maxMoves=24000
- const rates=[40,34,29,25,21,18,15,13,11,9,8,7,6,5,4]
+ const W=10,H=12,tick=20,stageMs=250,maxTime=32000,maxMoves=24000
+ const oldRates=[40,34,29,25,21,18,15,13,11,9,8,7,6,5,4]
+ // Eighths of a 50 Hz tick, as in the cartridge.
+ const rates=[96,86,77,69,62,56,51,46,42,38,34,31,28,25,22]
  const maxLevel=rates.length,perLevel=2000
- const gravity=level=>rates[level-1]
- const lock=level=>22-Math.floor((level-1)*3/4)
+ const gravity=(level,version=4)=>version===4?rates[level-1]/8:oldRates[level-1]
+ const lock=(level,version=4)=>version===4?25:22-Math.floor((level-1)*3/4)
  const strides=[1,11,19,3,7,17,13,9]
  const moves=['left','right','turn','down','drop']
  // Old BAY1 slips use every integer through 5 * maxTime + 4. Use the disjoint
@@ -46,12 +48,35 @@ const Bay=(()=>{
    s.part=piece(s.count);s.x=s.width/2-1;s.y=-Math.min(...s.part.map(p=>p[1]))
    if(!fits(s,s.x,s.y)){s.finished='full';s.part=[]}
  }
- function start(visual=false,legacy=false,startLevel=1){
+ function start(visual=false,legacy=false,startLevel=1,version=legacy?1:4){
    if(!Number.isInteger(startLevel)||startLevel<1||startLevel>maxLevel)throw RangeError('Invalid starting level')
    const width=legacy?8:W
-   const s={visual,legacy,width,startLevel,level:startLevel,impact:null,grid:Array(width*H).fill(0),t:0,score:0,count:0,lines:0,lights:0,finished:'',last:0,chain:0}
+   const s={visual,legacy,version,width,startLevel,level:startLevel,impact:null,grid:Array(width*H).fill(0),t:0,score:0,count:0,lines:0,lights:0,finished:'',last:0,chain:0}
    spawn(s)
    return s
+ }
+ // Resolve supports from the floor upwards. Crates next to one another
+ // share their supports. A gold lamp always falls on its own.
+ function settle(s,stage){
+   const W=s.width,g=s.grid
+   for(let row=H-1;row>=0;row--){
+     for(let x=0;x<W;){
+       const a=row*W+x
+       if(!g[a]){x++;continue}
+       const left=x++
+       if(g[a]!==1)while(x<W&&g[row*W+x]>1)x++
+       let to=row
+       below:while(to<H-1){
+         for(let col=left;col<x;col++)if(g[(to+1)*W+col])break below
+         to++
+       }
+       for(let col=left;col<x;col++){
+         const pos=row*W+col,value=g[pos]
+         if(stage)stage.fall.push([col,row,to,value])
+         if(row!==to){g[to*W+col]=value;g[pos]=0}
+       }
+     }
+   }
  }
  function resolve(s,impact){
    const W=s.width
@@ -95,13 +120,14 @@ const Bay=(()=>{
        }
      }
      if(!remove.size)break
-     chain++;points+=chain*(lines*100+lights*30)
+     chain++;points+=chain*((s.version===4?50*lines*(lines+1):lines*100)+lights*30)
      s.lines+=lines;s.lights+=lights
      // Capture actual positions before clearing, so the renderer can follow
      // each survivor through a cascade. Score verification skips these copies.
      const stage=impact&&{before:s.grid.slice(),remove,lines,lights,fall:[],points}
      for(const k of remove)s.grid[k]=0
-     for(let x=0;x<W;x++){
+     if(s.version===4)settle(s,stage)
+     else for(let x=0;x<W;x++){
        let write=H-1
        for(let y=H-1;y>=0;y--){
          const v=s.grid[y*W+x]
@@ -120,7 +146,7 @@ const Bay=(()=>{
    const locked=cells(s)
    for(const [x,y,v] of locked)s.grid[y*s.width+x]=v
    s.count++;s.score+=5
-   const impact=s.visual?{locked,distance,stages:[],at:s.t,hit:distance?Math.min(60,16+4*distance):0}:null
+   const impact=s.visual?{locked,distance,stages:[],at:s.t,hit:distance?Math.min(82,26+5*distance):0}:null
    resolve(s,impact)
    if(!s.legacy){
      const level=Math.min(maxLevel,s.startLevel+Math.floor(s.score/perLevel))
@@ -138,7 +164,7 @@ const Bay=(()=>{
      const dir=key==='turn'?1:-1
      const p=s.part.map(([x,y,v])=>[-dir*y,dir*x,v])
      for(const [dx,dy] of [[0,0],[-1,0],[1,0],[0,-1],[0,1],[-2,0],[2,0],[0,2],[0,-2]]){
-       if(fits(s,s.x+dx,s.y+dy,p)){s.x+=dx;s.y+=dy;s.part=p;return true}
+       if(fits(s,s.x+dx,s.y+dy,p)){s.x+=dx;s.y+=dy;s.part=p;if(s.version===4)s.rest=0;return true}
      }
      return false
    }
@@ -146,14 +172,20 @@ const Bay=(()=>{
    if((x===s.x&&y===s.y)||!fits(s,x,y))return false
    s.x=x;s.y=y
    if(key==='down')s.age=0
+   else if(s.version===4)s.rest=0
    return true
  }
  function step(s){
    if(s.finished)return
    s.t++
    if(!fits(s,s.x,s.y+1)){
-     if(++s.rest>=(s.legacy?22:lock(s.level)))land(s)
-   }else if(++s.age>=(s.legacy?42-Math.floor(s.count/5)*4:gravity(s.level))){
+     if(++s.rest>=(s.legacy?22:lock(s.level,s.version)))land(s)
+   }else if(s.version===4){
+     s.rest=0
+     s.age++
+     const every=gravity(s.level)
+     if(s.age>=every){s.age-=every;s.y++}
+   }else if(++s.age>=(s.legacy?42-Math.floor(s.count/5)*4:gravity(s.level,s.version))){
      s.age=0;s.y++
    }
    if(s.legacy&&s.t>=maxTime&&!s.finished){s.finished='dawn';s.part=[]}
@@ -173,12 +205,12 @@ const Bay=(()=>{
      else put(delta*modern.length+modern.indexOf(key))
      last=t
    }
-   return (s.legacy?'BAY1:':'BAY3:')+btoa(bytes).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+   return ('BAY'+s.version+':')+btoa(bytes).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
  }
  function decode(code){
-   if(typeof code!=='string'||!/^BAY[13]:[\w-]{2,62000}$/.test(code))return null
+   if(typeof code!=='string'||!/^BAY[134]:[\w-]{2,62000}$/.test(code))return null
    try{
-     const legacy=code.startsWith('BAY1:')
+     const version=Number(code[3]),legacy=version===1
      if(legacy&&code.length>9005)return null
      const bytes=atob(code.slice(5).replaceAll('-','+').replaceAll('_','/'))
      let index=0,time=0
@@ -200,14 +232,14 @@ const Bay=(()=>{
        if(time>end||log.length>=(legacy?2200:maxMoves))return null
        log.push([time,back?'back':keys[v%keys.length]])
      }
-     const s=start(false,legacy,startLevel)
+     const s=start(false,legacy,startLevel,version)
      for(const [t,key] of log){
        while(!s.finished&&s.t<t)step(s)
        if(!act(s,key))return null
      }
      while(!s.finished&&s.t<end)step(s)
      if(!s.finished||s.t!==end||encode(s,log)!==code)return null
-     return {startLevel,level:s.level,score:s.score,lines:s.lines,lights:s.lights,count:s.count,end,log,code}
+     return {version,startLevel,level:s.level,score:s.score,lines:s.lines,lights:s.lights,count:s.count,end,log,code}
    }catch{return null}
  }
  return {W,H,maxLevel,perLevel,tick,stageMs,maxMoves,gravity,lock,start,step,act,floor,cells,piece,encode,decode}
