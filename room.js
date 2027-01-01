@@ -2,21 +2,54 @@
 const room=$('#atelier'),tv=$('.television'),avatar=$('.robot')
 const navigation=all('nav a')
 let mode='',channel=0,paused=reduce.matches
-function setChannel(i){
+const channelStatus=el('span','sr')
+channelStatus.setAttribute('role','status')
+tv.after(channelStatus)
+let channelTimer,tuneRequest=0,showing=0
+function canRotate(){
+ return !paused&&!mode&&!document.hidden&&!dlg.open&&!tv.matches(':hover,:focus')
+}
+function scheduleChannel(){
+ clearTimeout(channelTimer)
+ if(!paused)channelTimer=setTimeout(()=>{
+   if(canRotate())setChannel(channel+1,true)
+   else scheduleChannel()
+ },8400)
+}
+async function setChannel(i,automatic=false){
+ // The dial can run ahead of the glass while a cover loads.
+ clearTimeout(channelTimer)
+ const request=++tuneRequest
  channel=wrap(i,posts.length)
- const p=posts[channel],pic=$('img',tv)
- pic.src='assets/'+p.id+'/small.webp'
+ const p=posts[channel],pic=new Image()
  pic.alt=tr('Read ','阅读')+p.title
- tv.href=page(p.id)
- if(!reduce.matches)pic.animate([{opacity:.35,filter:'brightness(2)'},{opacity:1}],{duration:420})
+ pic.src='assets/'+p.id+'/small.webp'
+ try{
+   await pic.decode()
+ }catch{
+   if(request!==tuneRequest)return
+   if(!automatic)tell(tr('No signal. Try the next channel.','没收到信号，再拧一格试试。'))
+   scheduleChannel()
+   return
+ }
+ if(request!==tuneRequest)return
+ if(automatic&&!canRotate())channel=showing
+ else{
+   showing=channel
+   $('.inset',tv).replaceChildren(pic,el('i','sweep'))
+   tv.href=page(p.id)
+   if(!automatic)channelStatus.textContent=pic.alt
+ }
+ scheduleChannel()
 }
 function power(){
  const b=$('.power')
  b.innerHTML=ic(paused?'start':'pause')
  b.title=paused?tr('Play TV','让电视轮播'):tr('Pause TV','暂停电视轮播');b.setAttribute('aria-label',b.title)
+ scheduleChannel()
 }
 function roomKey(e,d){
- if(d){e.preventDefault();setChannel(channel+d)}
+ if(d&&!mode&&!e.defaultPrevented){e.preventDefault();setChannel(channel+d)}
 }
 function wink(){if(reduce.matches||avatar.classList.contains("blinking"))return;avatar.classList.add('wink');setTimeout(()=>avatar.classList.remove('wink'),320)}
 function lamp(){
@@ -28,7 +61,7 @@ avatar.addEventListener('pointerenter',wink)
 function prints(){
  const track=$('.line')
  for(const i of [0,2]){
-  const b=el('button'),im=imageFor(i)
+  const b=el('button'),im=imageFor(i,true)
   b.append(im);b.onclick=()=>{photo=i;lightbox(i)};track.append(b)
  }
 }
@@ -46,11 +79,12 @@ document.addEventListener('click',e=>{
 new IntersectionObserver(([e])=>{mode=e.isIntersecting?'':'about';document.dispatchEvent(new Event('roomview'))}).observe(room)
 reduce.addEventListener('change',e=>{if(e.matches){paused=true;power()}})
 prints();power()
-setInterval(()=>{if(!mode&&!document.hidden&&!paused&&!dlg.open&&!tv.matches(':hover,:focus'))setChannel(channel+1)},8400)
 function blink(){
- if(!mode&&!document.hidden&&!reduce.matches&&!dlg.open&&!avatar.classList.contains('wink')){
+ if(!mode&&!document.hidden&&!reduce.matches&&!dlg.open&&!avatar.matches('.wink,.blinking')){
+   const sleepy=(new Date().getHours()<5||document.body.classList.contains('dimmed'))&&Math.random()<.34
+   avatar.classList.toggle('sleepy',sleepy)
    avatar.classList.add('blinking')
-   setTimeout(()=>avatar.classList.remove('blinking'),300)
+   setTimeout(()=>avatar.classList.remove('blinking','sleepy'),sleepy?1660:300)
  }
 }
 function breathe(){
@@ -150,6 +184,10 @@ const layouts=[
    hit.append(document.createElementNS(svg.namespaceURI,'path'));n.append(hit)
    return hit
  })
+ const pointer=document.createElementNS(svg.namespaceURI,'g')
+ pointer.classList.add('pencilClue')
+ pointer.innerHTML='<path d="M-69 -16Q-58 -35 -43 -27C-32 -21 -46 -10 -50 -20S-35 -35 -22 -18Q-12 -5 0 0M-10 -1L1 0L-3 -10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-75 -10v10m-5 -5h10" stroke-linecap="round"/>'
+ $('.selection',svg).append(pointer)
  const routes=new Map(navigation.map(n=>[n.dataset.route,n]))
  const links=new Map(navigation.map(n=>[n,$('.spot.'+n.dataset.route)]))
  const maskPaths=screens.map((n,i)=>{
@@ -161,9 +199,9 @@ const layouts=[
    inside.style.clipPath='url(#edge'+i+')'
    return cp.firstChild
  })
- let layout,active
+ let layout,active,guided
  function select(item){
-   const target=links.get(item)||item
+   const target=guided||links.get(item)||item
    if(active===target)return
    active?.classList.remove('lit')
    routes.get(names.get(active))?.classList.remove('marked')
@@ -178,6 +216,11 @@ const layouts=[
    const size=Math.max(w,h)
    pool.setAttribute('cx',x+w/2);pool.setAttribute('cy',y+h/2);pool.setAttribute('r',Math.max(188,1.56*size))
    rays.setAttribute('transform','translate('+(x+w+4)+' '+(y+3)+') scale('+Math.min(1.35,.56+size/340)+')')
+   if(guided){
+     const unit=layout.width/world.offsetWidth,side=x+w/2>layout.width/2?1:-1
+     const bottom=key==='rocket'&&!portrait.matches
+     pointer.setAttribute('transform','translate('+(side===1?x-6*unit:x+w+6*unit)+' '+(y+h/2)+') scale('+(unit*side)+' '+(unit*(bottom?-1:1))+')')
+   }
    svg.classList.add('drawing')
  }
  function fit(){
@@ -200,7 +243,7 @@ const layouts=[
      hit.setAttribute('viewBox',bounds.join(' '))
      hit.firstChild.setAttribute('d',layout.outlines[names.get(n)])
    })
-   const prev=active;select(null);select(prev)
+   const prev=active;active=null;select(prev)
  }
  // Keyboard focus takes precedence until the pointer moves into another object.
  for(const n of [...items,...navigation]){
@@ -215,6 +258,87 @@ const layouts=[
  document.addEventListener('pointercancel',()=>select(null))
  window.addEventListener('blur',()=>select(null))
  window.addEventListener('pagehide',()=>select(null))
+ // The guide points to the same objects people can tap without a hint.
+ // Their silhouette and target stay registered when the room changes crop.
+ const touch=matchMedia('(max-width:780px), (any-pointer:coarse)')
+ const trail=el('div','fireflies')
+ const title=tr('Find secrets','找彩蛋')
+ const sigil=`<svg class="littleLight" viewBox="0 0 55 32" fill="none" aria-hidden="true">
+   <path d="M1 23C15 31 30 6 21 7C12 8 20 32 37 18" stroke="currentColor" stroke-width="1.5" stroke-dasharray="1 4" stroke-linecap="round"/>
+   <path class="sparkWing" d="M41 4Q42 14 51 15Q43 16 41 26Q40 16 31 15Q40 14 41 4Z" fill="#ffde88"/>
+   <path d="M50 2v7m-3-3h6M32 19v6m-3-3h6" stroke="#fff2c9" stroke-linecap="round"/></svg>`
+ trail.innerHTML=`<button class="findSecrets" aria-expanded="false" aria-controls="clues">${sigil}<span>${title}</span></button>
+   <div id="clues" hidden role="group" aria-label="${title}">
+     <button aria-label="${tr('Previous clue','上一件')}">${ic('left')}</button>
+     <button class="follow"><span aria-live="polite"></span>${ic('upRight')}</button>
+     <button aria-label="${tr('Next clue','下一件')}">${ic('right')}</button>
+     <button aria-label="${tr('Put the clues away','收起提示')}">${ic('close')}</button>
+   </div>`
+ room.append(trail)
+ const launcher=$('.findSecrets',trail),strip=$('#clues',trail)
+ const [previous,follow,next,close]=all('button',strip)
+ const stops=[
+   ['key','Red key','红钥匙'],['terminal','Little whale','屏幕里的小鲸'],
+   ['rocket','Toy rocket','窗边的火箭'],['gbc','Pocket console','透明掌机'],
+   ['notes','Open book','摊开的书'],['board','Circuit board','桌上的电路板'],
+   ['dial','TV dial','电视旋钮'],['lamp','Desk lamp','小台灯']
+ ].map(([key,en,zh])=>({key,node:$('.spot.'+key,world),label:tr(en,zh)}))
+ let cursor=0
+ function show(i){
+   cursor=wrap(i,stops.length)
+   const {node,label,key}=stops[cursor]
+   guided=node
+   room.classList.add('seeking')
+   launcher.setAttribute('aria-expanded','true')
+   launcher.hidden=true
+   strip.hidden=false
+   $('span',follow).textContent=label
+   const action=node.getAttribute('aria-label')
+   follow.setAttribute('aria-label',action&&!action.includes(label)?label+' · '+action:action||label)
+   select(node)
+   // Start a new pencil stroke even after the previous one has finished.
+   if(!paused&&!reduce.matches)trace.animate([{strokeDasharray:1,strokeDashoffset:1},{strokeDasharray:1,strokeDashoffset:0}],{duration:330,easing:'ease-out'})
+   svg.classList.toggle('tinyFind',key==='dial'||key==='key')
+ }
+ function fold(restore=false){
+   if(!guided)return
+   guided=null
+   cursor=wrap(cursor+1,stops.length)
+   room.classList.remove('seeking')
+   svg.classList.remove('tinyFind')
+   strip.hidden=true;launcher.hidden=false
+   launcher.setAttribute('aria-expanded','false')
+   select(null)
+   if(restore&&touch.matches)launcher.focus({preventScroll:true})
+ }
+ function move(step){show(cursor+step)}
+ launcher.onclick=()=>{
+   const j=stops.findIndex((_,offset)=>!stops[wrap(cursor+offset,stops.length)].node.classList.contains('found'))
+   show(cursor+Math.max(0,j))
+   follow.focus({preventScroll:true})
+ }
+ previous.onclick=()=>move(-1)
+ next.onclick=()=>move(1)
+ close.onclick=()=>fold(true)
+ follow.onclick=()=>{
+   const target=guided
+   if(!target)return
+   fold(true)
+   target.click()
+ }
+ swipe(strip,move)
+ strip.onkeydown=e=>{
+   if(e.key==='Escape')fold(true)
+   else if(e.key==='ArrowLeft'||e.key==='ArrowRight')move(e.key==='ArrowLeft'?-1:1)
+   else return
+   e.preventDefault();e.stopPropagation()
+ }
+ document.addEventListener('click',e=>{if(guided&&!trail.contains(e.target))fold()},true)
+ document.addEventListener('focusin',e=>{if(guided&&!trail.contains(e.target))fold()})
+ document.addEventListener('roomview',()=>{if(mode)fold()})
+ touch.addEventListener('change',()=>{if(!touch.matches)fold()})
+ window.addEventListener('pagehide',()=>fold())
+
  portrait.addEventListener('change',fit);fit()
 })()
 
@@ -234,8 +358,9 @@ function openRocket(){
 
 // A postcard from the desk. Links are reachable only when the card is face down.
 function openDrawer(){
- const title=tr('For Player Two','给二号玩家')
- const caption=tr('I saved you the yellow one.','黄色的手柄，给你留着。')
+ const title=tr('For Player Two','写给 2P')
+ const best=get('bay-score',0)
+ const caption=Number.isSafeInteger(best)&&best>0?tr('Your best at Lantern Bay · ','灯火湾，最高分还在 · ')+best.toLocaleString():tr('I saved you the yellow one.','给你留了个黄色的手柄。')
  const invite=tr('Turn it over','翻到背面'),back=tr('See the picture','看正面')
  modal(title,
   '<div class="keepsake"><div class="turntable">'+
@@ -249,13 +374,15 @@ function openDrawer(){
     '</svg></a></div><span>'+caption+'</span><i aria-hidden="true"></i>'+
     '<button class="turnPhoto" aria-label="'+caption+' '+invite+'"></button></div>'+
    '<div class="letterFace" inert><div class="stamp"><img alt="" src="assets/art/leica.webp"><svg viewBox="0 0 124 60" aria-hidden="true"><path d="M3 19C25 34 40 1 65 17M3 27C25 42 40 9 65 25M3 35C25 50 40 17 65 33"/><circle cx="85" cy="28" r="25"/><circle cx="85" cy="28" r="22"/></svg></div>'+
-   '<strong>'+tr('Dear Player Two,','二号玩家，')+'</strong>'+
-   '<p>'+tr('Your pick. I’m still browsing the ','你来挑游戏吧。我光是翻')+
+   '<strong>'+tr('Dear Player Two,','嘿，2P，')+'</strong>'+
+   '<p>'+tr('Your pick. I’m still browsing the ','今晚你挑吧。要我来，光翻')+
     '<a href="'+page('cartlane')+'">'+tr('cartridge covers','卡带封面')+'</a>'+tr('.','就能翻一晚上。')+'</p>'+
    '<p>'+tr('Before we quit, ','关机前记得')+'<a href="'+page('museum')+'">'+tr('leave a note','留张纸条')+'</a>'+tr(' for tomorrow. “Back to the docks for the key.”','，写一句「明天回码头拿钥匙」。')+'</p>'+
-   '<p><a href="'+page('coop')+'">'+tr('Same time tomorrow?','明天还这个点联机？')+'</a></p>'+
+   '<p><a href="'+page('coop')+'">'+tr('Same time tomorrow?','明晚还这个点儿？')+'</a></p>'+
    '<img class="autograph" alt="Sans" src="assets/art/sans.webp"></div>'+
-  '</div><button class="flipPrint"><span>'+invite+'</span><svg viewBox="0 0 42 26" aria-hidden="true"><path d="M2 5 Q26 34 39 5 M27 10 L39 4 40 18"/></svg></button></div>')
+  '</div><div class="postcardActions"><a class="playCard" href="'+page('harbour')+'">'+
+   '<svg viewBox="0 0 36 24" fill="none" aria-hidden="true"><path d="M5 7Q7 1 14 4Q18 5 22 4Q29 1 31 7L34 18Q34 24 28 20L24 16H12L8 20Q2 24 2 18Z" fill="#ffd477" stroke="#ffedbb" stroke-width="1.3"/><path d="M10 7V13M7 10H13" stroke="#33271a" stroke-linecap="round" stroke-width="2.2"/><circle cx="22" cy="11" r="1.65" fill="#703f22"/><circle cx="26" cy="8" r="1.65" fill="#703f22"/></svg>'+
+   tr('Play Lantern Bay','玩灯火湾')+'</a><button class="flipPrint"><span>'+invite+'</span><svg viewBox="0 0 42 26" aria-hidden="true"><path d="M2 5 Q26 34 39 5 M27 10 L39 4 40 18"/></svg></button></div></div>')
  const scene=$('.keepsake'),front=$('.pictureFace'),letter=$('.letterFace'),flip=$('.flipPrint')
  function turn(){
    resetPad()
@@ -281,6 +408,7 @@ function openDrawer(){
    pad.classList.add('starting')
    timer=setTimeout(()=>{if(dlg.open&&pad.isConnected&&!front.inert)location.assign(pad.href);else resetPad()},440)
  }
+ $('.playCard',scene).onclick=e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();pad.click()}}
  window.addEventListener('pageshow',resetPad)
  $('.turnPhoto',front).onclick=flip.onclick=turn
  letter.onclick=e=>{if(!e.target.closest('a'))turn()}
@@ -374,9 +502,17 @@ function showTape(){
 }
 
 function openKeepsake(){
- if(location.hash==='#player-two'&&!dlg.open)openDrawer()
- if(location.hash==='#snap')openRocket()
- if(location.hash==='#tape')showTape()
+ const hash=location.hash
+ if(hash==='#player-two'&&!dlg.open)openDrawer()
+ else if(hash==='#snap')openRocket()
+ else if(hash==='#tape')showTape()
+ else return
+ // A dismissed keepsake should stay closed on reload or language change.
+ dlg.addEventListener('close',()=>{
+   if(!dlg.open&&location.hash===hash){
+     try{history.replaceState(history.state,'',location.href.split('#')[0])}catch{}
+   }
+ },{once:true})
 }
 window.addEventListener('hashchange',openKeepsake)
 openKeepsake()

@@ -79,21 +79,46 @@ dlg.addEventListener('close',()=>{
  if(dlg.open)return
  panel.replaceChildren(); light=false;
 })
+function bookplate(kind){
+ const art=el('span','bookplate '+kind),pic=el('img')
+ art.setAttribute('aria-hidden','true')
+ pic.width=3;pic.height=2;pic.alt='';pic.src='assets/art/'+kind+'.webp'
+ art.append(pic,el('i'))
+ return art
+}
 function library(only=false){
  light=false
  modal(only?tr('Bookmarks','收藏夹'):tr('Field notes','查找手记'),(only?'':'<input aria-label="'+tr('Search notes','搜索文章')+'" autocomplete="off" placeholder="'+tr('Title, project or subject…','标题、项目名、分区…')+'" id="query">')+'<div class="hits"></div>')
  const list=$('.hits'),input=$('#query')
+ const words=s=>s.normalize('NFKC').toLowerCase().replace(/[-_\/·]+/g,' ').trim()
+ const vocabulary={games:'games handheld 游戏 掌机',hardware:'hardware 硬件',ai:'ai computation 计算 人工智能',photos:'film 摄影 胶片'}
+ const index=posts.map(p=>words([p.title,p.id,p.name,p.repo,p.description,topics[p.topic],vocabulary[p.topic],
+   {jingy:'小鲸 gingy jingy',bindery:'manga loader 漫画',ecg:'心电 心电图',mri:'磁共振',museum:'像素馆'}[p.id]].join(' ')))
  function fill(){
-   list.replaceChildren();
-   for(const p of posts){
+   const query=words(input?.value||'').split(/\s+/).filter(Boolean)
+   if(query.length&&$('.lost',list)&&!index.some(line=>query.every(w=>line.includes(w))))return
+   list.replaceChildren()
+   for(const [i,p] of posts.entries()){
      if(only&&!saved.includes(p.id))continue;
-     if(input&&![p.title,p.id,p.name,p.repo,p.description,topics[p.topic]].join(' ').toLowerCase().includes(input.value.trim().toLowerCase()))continue;
+     if(!query.every(w=>index[i].includes(w)))continue
      const a=el('a');a.href=page(p.id);const pic=el('img');pic.src='assets/'+p.id+'/small.webp';pic.alt='';a.append(pic,el('span','',p.title));list.append(a)
    }
-   if(!list.childElementCount)list.append(el('p','',only?tr('Tap the bookmark beside a story to keep it here.','读到喜欢的文章，就按一下书签。'):tr('Try another word.','换个词试试。')))
+   if(!list.childElementCount&&!only){
+     const lost=el('div','lost'),copy=el('div'),message=el('strong','',tr('No trace of that one.','猫也没翻到。'))
+     message.setAttribute('role','status')
+     const reset=el('button','ink-link',tr('See all notes','翻翻全部手记'))
+     reset.type='button'
+     reset.onclick=()=>{input.value='';fill();input.focus()}
+     copy.append(message,reset)
+     lost.append(bookplate('lost-note'),copy);list.append(lost)
+   }
  }
  if(input){input.addEventListener('input',fill);input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();list.querySelector('a')?.click()}});input.focus()}
  fill()
+ if(only){
+   document.dispatchEvent(new Event('showmarks'))
+   if(!panel.querySelector('.shelf')&&!list.childElementCount)list.append(el('p','',tr('Tap the bookmark on a note to keep it here.','喜欢哪篇，点一下文章上的书签。')))
+ }
 }
 function swipe(n,action){
  let start=null,ignore=false;
